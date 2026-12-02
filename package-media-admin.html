@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JKTour24 · Package Media Manager</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#071a35;--gold:#e5b957;--cream:#fff8e8;--ink:#172033}*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font-family:Arial,'Noto Sans Devanagari',sans-serif}.top{background:#050607;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold)}.wrap{max-width:1050px;margin:28px auto;padding:0 18px}.card{background:#fff;border:1px solid #e1d4aa;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 8px 25px #071a3510}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}label{display:block;font-weight:800;margin:8px 0 6px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}button{border:0;border-radius:10px;padding:12px 17px;background:var(--navy);color:#fff;font-weight:800;cursor:pointer}.gold{background:var(--gold);color:#111}.danger{background:#9b2226}.hidden{display:none}.msg{margin:12px 0;padding:12px;border-radius:10px;background:#fff8e8}.item{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}.item img{width:120px;height:80px;object-fit:cover;border-radius:10px}@media(max-width:600px){.item{grid-template-columns:90px 1fr}.item button{grid-column:2}.item img{width:90px;height:70px}}
+</style></head><body>
+<header class="top"><strong>JKTOUR24 · MEDIA MANAGER</strong><button id="logout" class="hidden">Logout</button></header>
+<main class="wrap">
+<section id="login" class="card"><h2>Admin Login</h2><p>Admin account से login करें।</p><div class="grid"><div><label>Email</label><input id="email" type="email"></div><div><label>Password</label><input id="password" type="password"></div></div><br><button id="loginBtn" class="gold">Login</button><div id="loginMsg"></div></section>
+<section id="app" class="hidden">
+<div class="card"><h2>📷 Package Photos</h2><p>हर package में Bus और जितने hotel हों, उतने अलग records जोड़ें। Photo upload/delete कर सकते हैं।</p>
+<div class="grid">
+<div><label>Package</label><select id="package"><option value="ayodhya-banaras-chitrakoot">अयोध्या • बनारस • चित्रकूट</option><option value="khatu">खाटू श्याम जी यात्रा</option><option value="devi">9 देवी दर्शन यात्रा</option><option value="ujjain">उज्जैन एवं ओंकारेश्वर</option><option value="ram-kashi">श्री राम–काशी पंचतीर्थ</option><option value="braj-darshan">श्री राधे-कृष्ण ब्रज दर्शन</option><option value="uttarakhand">देवभूमि उत्तराखंड</option><option value="vaishno-shivkhori">वैष्णो देवी + शिवखोड़ी</option></select></div>
+<div><label>Media Type</label><select id="type"><option value="hotel">🏨 Hotel</option><option value="bus">🚌 Bus</option></select></div>
+<div id="placeWrap"><label>Place / City</label><input id="place" placeholder="जैसे Banaras"></div>
+<div id="hotelWrap"><label>Hotel Name</label><input id="hotel" placeholder="जैसे Hotel XYZ"></div>
+<div id="nightWrap"><label>Stay Nights</label><input id="nights" type="number" min="1" placeholder="2"></div>
+<div><label>Photo</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+</div><br><button id="addBtn" class="gold">➕ Photo Add करें</button><div id="msg"></div></div>
+<div class="card"><h2>📋 Added Photos</h2><div id="list">Loading...</div></div>
+</section></main>
+<script>
+const SUPA_URL="https://whpsbuubyszcqtzwwinb.supabase.co",SUPA_KEY="sb_publishable_hzgQGEVIMU5YKB1WXQaY5w_bsAgcm8S";
+const sb=window.supabase.createClient(SUPA_URL,SUPA_KEY),$=id=>document.getElementById(id);
+function msg(t,ok=false){$("msg").textContent=t;$("msg").style.color=ok?"#146c43":"#9b2226"}
+$("type").onchange=()=>{const hotel=$("type").value==="hotel";$("placeWrap").style.display=hotel?"block":"none";$("hotelWrap").style.display=hotel?"block":"none";$("nightWrap").style.display=hotel?"block":"none"};
+async function check(){const {data:{session}}=await sb.auth.getSession();if(session){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");load()}else{$("login").classList.remove("hidden");$("app").classList.add("hidden")}}
+$("loginBtn").onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});$("loginMsg").textContent=error?error.message:"Login successful";if(!error)check()};
+$("logout").onclick=()=>sb.auth.signOut().then(check);
+async function load(){const p=$("package").value;const {data,error}=await sb.from("jktour24_package_media").select("*").eq("package_slug",p).order("media_type").order("sort_order");if(error){$("list").textContent=error.message;return}$("list").innerHTML=data.length?data.map(x=>'<div class="item"><img src="'+x.image_url+'"><div><b>'+ (x.media_type==="hotel"?"🏨 "+(x.hotel_name||"Hotel"):"🚌 Bus")+'</b><div>'+[x.place_name,x.stay_nights?x.stay_nights+" Nights":""] .filter(Boolean).join(" · ")+'</div></div><button class="danger" onclick="delMedia(\''+x.id+'\',\''+x.image_url+'\')">Delete</button></div>').join(""):"अभी कोई photo नहीं जोड़ी गई है।"}
+$("package").onchange=load;
+async function delMedia(id,url){if(!confirm("यह photo हटानी है?"))return;const path=url.split("/storage/v1/object/public/jktour24-package-media/")[1];if(path)await sb.storage.from("jktour24-package-media").remove([decodeURIComponent(path)]);const {error}=await sb.from("jktour24_package_media").delete().eq("id",id);msg(error?error.message:"Photo हट गई",!error);load()}
+$("addBtn").onclick=async()=>{const file=$("photo").files[0];if(!file)return msg("पहले photo चुनें।");const {data:{session}}=await sb.auth.getSession();if(!session)return msg("Admin login required");const ext=(file.name.split(".").pop()||"jpg").toLowerCase(),path=$("package").value+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const up=await sb.storage.from("jktour24-package-media").upload(path,file,{contentType:file.type,cacheControl:"31536000",upsert:false});if(up.error)return msg(up.error.message);const {data:{publicUrl}}=sb.storage.from("jktour24-package-media").getPublicUrl(path);const type=$("type").value;const {error}=await sb.from("jktour24_package_media").insert({package_slug:$("package").value,media_type:type,place_name:type==="hotel"?$("place").value:null,hotel_name:type==="hotel"?$("hotel").value:null,stay_nights:type==="hotel"?Number($("nights").value||0):null,image_url:publicUrl,sort_order:Date.now()});if(error){await sb.storage.from("jktour24-package-media").remove([path]);return msg(error.message)}msg("Photo successfully add हो गई।",true);$("photo").value="";load()};
+check();
+</script></body></html>
