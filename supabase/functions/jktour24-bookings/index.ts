@@ -72,6 +72,9 @@ Deno.serve(async(req:Request)=>{
   const {data:media,error:me}=await db.from("jktour24_tour_review_media").select("id,package_slug,uploaded_by_name,storage_path,media_type,caption,created_at").eq("package_slug",slug).eq("status","approved").order("created_at",{ascending:false}).limit(100);
   if(me)return json({error:"Could not load approved media"},500);
   const visibleMedia=(media||[]).map((m:any)=>({...m,media_url:db.storage.from("jktour24-tour-media").getPublicUrl(m.storage_path).data.publicUrl}));
+  const {data:adminMedia,error:ame}=await db.from("jktour24_tour_media_links").select("id,package_slug,media_url,caption,created_at").eq("package_slug",slug).order("created_at",{ascending:false}).limit(100);
+  if(ame)return json({error:"Could not load published package media"},500);
+  for(const m of adminMedia||[]){const video=/\.(mp4|webm|mov)(\?|$)/i.test(String(m.media_url||""));visibleMedia.push({...m,media_type:video?"video":"image",uploaded_by_name:"JKTour24"});}
   const summaries:any={};for(const r of reviews||[]){const key=r.category==="hotel"?"hotel:"+r.hotel_id:r.category;if(!summaries[key])summaries[key]={count:0,total:0,average:0};summaries[key].count++;summaries[key].total+=Number(r.rating)||0;}for(const k of Object.keys(summaries))summaries[k].average=Number((summaries[k].total/summaries[k].count).toFixed(1));
   return json({reviews:reviews||[],hotels:hotelsWithJourney,media:visibleMedia,summaries});
  }
