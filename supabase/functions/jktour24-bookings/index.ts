@@ -65,13 +65,13 @@ Deno.serve(async(req:Request)=>{
   const journeyId=bounded(body.journey_id,60);if(!journeyId)return json({error:"Journey required"},400);
   const access=await roomAccess(req,journeyId);if(access.error||!access.user||!access.journey)return json({error:access.error||"Permission denied"},403);
   if(body.action==="experience_list"){
-   const {data,error}=await db.from("tour_experience_events").select("*").eq("journey_id",journeyId).order("day_number",{ascending:true}).order("created_at",{ascending:true});
-   if(error)return json({error:"Experience list load nahi hui"},500);return json({events:data||[]});
+   const {data,error}=await db.from("tour_experience_events").select("*,tour_room_hotels(hotel_name)").eq("journey_id",journeyId).order("day_number",{ascending:true}).order("created_at",{ascending:true});
+   if(error)return json({error:"Experience list load nahi hui"},500);const {data:hotels}=await db.from("tour_room_hotels").select("id,hotel_name").eq("journey_id",journeyId).order("created_at",{ascending:true});return json({events:data||[],hotels:hotels||[]});
   }
   if(body.action==="experience_add"){
    const day=Number(body.day_number),type=bounded(body.event_type,30),title=bounded(body.event_title,160);
    if(!Number.isInteger(day)||day<1||day>60||!["breakfast","lunch","dinner","hotel","bus","darshan","sightseeing","other"].includes(type)||!title)return json({error:"Day, experience type aur title required hain"},400);
-   const {data,error}=await db.from("tour_experience_events").insert({journey_id:journeyId,day_number:day,event_type:type,event_title:title,event_status:"planned",created_by:access.user.id}).select("*").single();
+   const hotelId=bounded(body.hotel_id,60)||null;if(type==="hotel"){if(!hotelId)return json({error:"Hotel select karein"},400);const {data:h}=await db.from("tour_room_hotels").select("id").eq("id",hotelId).eq("journey_id",journeyId).maybeSingle();if(!h)return json({error:"Selected hotel is journey ka nahi hai"},403);}const {data,error}=await db.from("tour_experience_events").insert({journey_id:journeyId,day_number:day,event_type:type,event_title:title,hotel_id:type==="hotel"?hotelId:null,event_status:"planned",created_by:access.user.id}).select("*").single();
    if(error)return json({error:"Experience add nahi ho paya"},500);return json({event:data},201);
   }
   const eventId=bounded(body.event_id,60),status=bounded(body.status,20);
@@ -80,6 +80,17 @@ Deno.serve(async(req:Request)=>{
   if(error||!data)return json({error:"Experience status update nahi hua"},500);
   await db.from("tour_journey_updates").insert({journey_id:journeyId,update_type:"experience",message:data.event_title+" · Day "+data.day_number+" · "+status,created_by:access.user.id});
   return json({event:data});
+ }
+
+
+ if(body.action==="admin_update_journey"){
+  const {error:authError,user}=await authorizedUser(req,"admin");if(authError||!user)return json({error:authError||"Admin permission required"},403);
+  const id=bounded(body.journey_id,60),status=bounded(body.status,30),message=bounded(body.message,1000);
+  if(!["in_progress","completed","scheduled","cancelled"].includes(status))return json({error:"Invalid journey status"},400);
+  const {data,error}=await db.from("tour_journeys").update({status,updated_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+  if(error||!data)return json({error:"Could not update journey status"},500);
+  if(message)await db.from("tour_journey_updates").insert({journey_id:id,update_type:"journey",message,created_by:user.id});
+  return json({ok:true,status});
  }
 
  if(body.action==="public_package_reviews"){
@@ -471,7 +482,7 @@ Deno.serve(async(req:Request)=>{
   const roomIds=[...new Set((roomAssignments||[]).map((x:any)=>x.room_id))];
   const {data:roomMembers}=roomIds.length?await db.from("tour_room_assignments").select("ticket_number,passenger_index,passenger_name,passenger_age,passenger_type,room_id").in("room_id",roomIds):{data:[]};
   const roomData=(roomAssignments||[]).map((x:any)=>({...x,room_members:(roomMembers||[]).filter((m:any)=>m.room_id===x.room_id)}));
-  const {data:experienceEvents}=journey.id?await db.from("tour_experience_events").select("id,day_number,event_type,event_title,event_status,event_time,created_at").eq("journey_id",journey.id).order("day_number",{ascending:true}).order("created_at",{ascending:true}):{data:[]};
+  const {data:experienceEvents}=journey.id?await db.from("tour_experience_events").select("id,day_number,event_type,event_title,hotel_id,event_status,event_time,created_at,tour_room_hotels(hotel_name)").eq("journey_id",journey.id).order("day_number",{ascending:true}).order("created_at",{ascending:true}):{data:[]};
   const {data:reviewHotels}=journey.id?await db.from("tour_room_hotels").select("id,hotel_name,address").eq("journey_id",journey.id).order("created_at",{ascending:true}):{data:[]};
   const {data:myReviews}=await db.from("jktour24_tour_reviews").select("id,category,hotel_id,experience_event_id,rating,status").eq("booking_id",b.id);
   const {data:myMedia}=await db.from("jktour24_tour_review_media").select("id,media_type,caption,status,created_at").eq("booking_id",b.id).order("created_at",{ascending:false});
