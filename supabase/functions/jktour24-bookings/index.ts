@@ -360,7 +360,10 @@ Deno.serve(async(req:Request)=>{
   const journey=publishedJourney||{id:null,title:b.package_name||"Yatra details pending",travel_date:b.travel_date,bus_label:null,pickup_points:[],welcome_message:"Aapki ticket verify ho gayi hai. Route, bus location aur pickup ke live updates tour admin/manager ke publish karte hi yahan dikh jayenge.",packing_list:[],status:"pending_publish",manager_user_id:null,tour_managers:null,tour_journey_stops:[],tour_live_locations:[],tour_journey_updates:[]};
   const {data:attendance}=journey.id?await db.from("tour_passenger_attendance").select("passenger_name,attendance_status").eq("journey_id",journey.id).eq("ticket_number",ticket):{data:[]};
   const {data:roomAssignments}=await db.from("tour_room_assignments").select("ticket_number,passenger_index,passenger_name,room_id,hotel_id,tour_room_rooms(room_number,capacity),tour_room_hotels(hotel_name,address)").eq("booking_id",b.id);
-  return json({passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomAssignments||[]});
+  const roomIds=[...new Set((roomAssignments||[]).map((x:any)=>x.room_id))];
+  const {data:roomMembers}=roomIds.length?await db.from("tour_room_assignments").select("ticket_number,passenger_index,passenger_name,room_id").in("room_id",roomIds):{data:[]};
+  const roomData=(roomAssignments||[]).map((x:any)=>({...x,room_members:(roomMembers||[]).filter((m:any)=>m.room_id===x.room_id)}));
+  return json({passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomData});
  }
  return json({error:"Unknown action"},400);
 });
