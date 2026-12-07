@@ -59,6 +59,16 @@ Deno.serve(async(req:Request)=>{
   return json({ok:true,booking_code:body.booking_code||"",amount_received:newReceived,payment_status:paymentStatus,message:"Payment verified successfully."});
  }
 
+ if(body.action==="public_package_hotels"){
+  const slug=bounded(body.package_slug,100);if(!/^[a-z0-9-]{1,100}$/i.test(slug))return json({error:"Valid package is required"},400);
+  const {data:journeys,error:je}=await db.from("tour_journeys").select("id,title,travel_date").eq("package_slug",slug).order("travel_date",{ascending:false});
+  if(je)return json({error:"Could not load package journeys"},500);
+  const ids=(journeys||[]).map((x:any)=>x.id);if(!ids.length)return json({hotels:[]});
+  const {data:hotels,error:he}=await db.from("tour_room_hotels").select("id,journey_id,hotel_name,address").in("journey_id",ids).order("created_at",{ascending:true});
+  if(he)return json({error:"Could not load package hotels"},500);
+  const result=(hotels||[]).map((h:any)=>({...h,journey_title:(journeys||[]).find((j:any)=>j.id===h.journey_id)?.title||"",travel_date:(journeys||[]).find((j:any)=>j.id===h.journey_id)?.travel_date||""}));
+  return json({hotels:result});
+ }
  if(body.action==="get_settings"){
   const {data,error}=await db.from("jktour24_settings").select("setting_value").eq("setting_key","site_config").maybeSingle();
   if(error)return json({error:"Could not load site settings"},500);
