@@ -95,7 +95,7 @@ Deno.serve(async(req:Request)=>{
 
  if(body.action==="public_package_reviews"){
   const slug=bounded(body.package_slug,100);if(!/^[a-z0-9-]{1,100}$/i.test(slug))return json({error:"Valid package is required"},400);
-  const {data:reviews,error:re}=await db.from("jktour24_tour_reviews").select("id,package_slug,reviewer_name,category,hotel_id,rating,review_text,created_at,tour_room_hotels(hotel_name)").eq("package_slug",slug).eq("status","approved").order("created_at",{ascending:false}).limit(500);
+  const {data:reviews,error:re}=await db.from("jktour24_tour_reviews").select("id,package_slug,reviewer_name,category,hotel_id,experience_event_id,rating,review_text,created_at,tour_room_hotels(hotel_name),tour_experience_events(day_number,event_title,event_type)").eq("package_slug",slug).eq("status","approved").order("created_at",{ascending:false}).limit(500);
   if(re)return json({error:"Could not load reviews"},500);
   const {data:journeys,error:je}=await db.from("tour_journeys").select("id,title,travel_date").eq("package_slug",slug).order("travel_date",{ascending:false});
   if(je)return json({error:"Could not load package journeys"},500);
@@ -108,7 +108,7 @@ Deno.serve(async(req:Request)=>{
   const {data:adminMedia,error:ame}=await db.from("jktour24_tour_media_links").select("id,package_slug,media_url,caption,created_at").eq("package_slug",slug).order("created_at",{ascending:false}).limit(100);
   if(ame)return json({error:"Could not load published package media"},500);
   for(const m of adminMedia||[]){const video=/\.(mp4|webm|mov)(\?|$)/i.test(String(m.media_url||""));visibleMedia.push({...m,media_type:video?"video":"image",uploaded_by_name:"JKTour24"});}
-  const summaries:any={};for(const r of reviews||[]){const key=r.category==="hotel"?"hotel:"+r.hotel_id:r.category;if(!summaries[key])summaries[key]={count:0,total:0,average:0};summaries[key].count++;summaries[key].total+=Number(r.rating)||0;}for(const k of Object.keys(summaries))summaries[k].average=Number((summaries[k].total/summaries[k].count).toFixed(1));
+  const summaries:any={};for(const r of reviews||[]){const key=r.experience_event_id?"event:"+r.experience_event_id:r.category==="hotel"?"hotel:"+r.hotel_id:r.category;if(!summaries[key])summaries[key]={count:0,total:0,average:0};summaries[key].count++;summaries[key].total+=Number(r.rating)||0;}for(const k of Object.keys(summaries))summaries[k].average=Number((summaries[k].total/summaries[k].count).toFixed(1));
   return json({reviews:reviews||[],hotels:hotelsWithJourney,media:visibleMedia,summaries});
  }
  if(body.action==="yatra_submit_review"){
