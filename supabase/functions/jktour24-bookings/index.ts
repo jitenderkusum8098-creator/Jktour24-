@@ -166,6 +166,67 @@ Deno.serve(async(req:Request)=>{
   if(data.user.app_metadata?.role!==role)return {error:"Permission denied",user:null};
   return {error:null,user:data.user};
  }
+
+ async function roomAccess(req:Request,journeyId:string){
+  const h=req.headers.get("Authorization")||"";
+  if(!h.startsWith("Bearer "))return {error:"Login required",user:null,journey:null};
+  const auth=createClient(url,anonKey,{global:{headers:{Authorization:h}}});
+  const {data,error}=await auth.auth.getUser();const user=data.user;
+  if(error||!user)return {error:"Login session invalid",user:null,journey:null};
+  const role=user.app_metadata?.role;if(!["admin","tour_manager"].includes(role))return {error:"Admin or Tour Manager permission required",user:null,journey:null};
+  const {data:journey,error:je}=await db.from("tour_journeys").select("id,package_slug,travel_date,manager_user_id").eq("id",journeyId).maybeSingle();
+  if(je||!journey)return {error:"Journey not found",user,journey:null};
+  if(role==="tour_manager"&&journey.manager_user_id!==user.id)return {error:"This tour is not assigned to your account",user,journey};
+  return {error:null,user,journey};
+ }
+ if(["room_list","room_list_passengers","room_save_hotel","room_save_room","room_save_room_passengers"].includes(body.action)){
+  const journeyId=bounded(body.journey_id,60);if(!journeyId)return json({error:"Journey is required"},400);
+  const access=await roomAccess(req,journeyId);if(access.error||!access.user||!access.journey)return json({error:access.error||"Permission denied"},403);
+  const journey=access.journey,user=access.user;
+  if(body.action==="room_list"){
+   const {data:hotels,error:he}=await db.from("tour_room_hotels").select("*").eq("journey_id",journeyId).order("created_at",{ascending:true});
+   if(he)return json({error:"Could not load hotels. Apply the room-allocation SQL migration first."},500);
+   const {data:rooms,error:re}=await db.from("tour_room_rooms").select("*").eq("journey_id",journeyId).order("room_number",{ascending:true});
+   if(re)return json({error:"Could not load rooms"},500);
+   const {data:assignments,error:ae}=await db.from("tour_room_assignments").select("id,hotel_id,room_id,booking_id,ticket_number,passenger_index,passenger_name").eq("journey_id",journeyId);
+   if(ae)return json({error:"Could not load room assignments"},500);
+   return json({hotels:(hotels||[]).map((h:any)=>({...h,rooms:(rooms||[]).filter((r:any)=>r.hotel_id===h.id).map((r:any)=>({...r,occupancy:(assignments||[]).filter((a:any)=>a.room_id===r.id).length}))})),assignments:assignments||[]});
+  }
+  if(body.action==="room_list_passengers"){
+   const {data:bookings,error:be}=await db.from("bookings").select("id,ticket_number,customer_name,customer_mobile,passenger_details,package_slug,travel_date").eq("package_slug",journey.package_slug).eq("travel_date",journey.travel_date).eq("ticket_status","issued").not("status","in","(cancelled,expired)").order("created_at",{ascending:true});
+   if(be)return json({error:"Could not load journey passengers"},500);
+   const {data:assigned,error:ae}=await db.from("tour_room_assignments").select("booking_id,passenger_index,room_id,hotel_id,passenger_name,ticket_number,tour_room_rooms(room_number),tour_room_hotels(hotel_name)").eq("journey_id",journeyId);
+   if(ae)return json({error:"Could not load current room assignments"},500);
+   const passengers=[];for(const b of bookings||[]){const list=Array.isArray(b.passenger_details)&&b.passenger_details.length?b.passenger_details:[{name:b.customer_name,mobile:b.customer_mobile}];for(let i=0;i<list.length;i++){const p=list[i]||{},name=bounded(p.name||p.full_name||p.passenger_name||(i===0?b.customer_name:"Yatri "+(i+1)),120),a=(assigned||[]).find((x:any)=>x.booking_id===b.id&&Number(x.passenger_index)===i);passengers.push({key:String(b.id)+":"+i,booking_id:b.id,passenger_index:i,name,mobile:bounded(p.mobile||p.phone||(i===0?b.customer_mobile:""),25),ticket_number:b.ticket_number,room_id:a?.room_id||null,room_label:a?(a.tour_room_rooms?.room_number+" · "+a.tour_room_hotels?.hotel_name):""});}}
+   return json({passengers});
+  }
+  if(body.action==="room_save_hotel"){
+   const name=bounded(body.hotel_name,180),address=bounded(body.address,400);if(!name)return json({error:"Hotel name is required"},400);
+   const {data,error}=await db.from("tour_room_hotels").insert({journey_id:journeyId,hotel_name:name,address:address||null,created_by:user.id}).select("*").single();
+   if(error)return json({error:"Could not save hotel. Check that the SQL migration has been applied."},500);return json({hotel:data},201);
+  }
+  if(body.action==="room_save_room"){
+   const hotelId=bounded(body.hotel_id,60),number=bounded(body.room_number,40),capacity=Number(body.capacity);if(!hotelId||!number||!Number.isInteger(capacity)||capacity<1||capacity>20)return json({error:"Room number and capacity (1–20) are required"},400);
+   const {data:hotel}=await db.from("tour_room_hotels").select("id").eq("id",hotelId).eq("journey_id",journeyId).maybeSingle();if(!hotel)return json({error:"Hotel does not belong to this journey"},403);
+   const {data,error}=await db.from("tour_room_rooms").insert({journey_id:journeyId,hotel_id:hotelId,room_number:number,capacity}).select("*").single();
+   if(error)return json({error:"Could not save room. This room number may already exist in this hotel."},409);return json({room:data},201);
+  }
+  if(body.action==="room_save_room_passengers"){
+   const roomId=bounded(body.room_id,60),selected=Array.isArray(body.passengers)?body.passengers.slice(0,100):[];
+   const {data:room}=await db.from("tour_room_rooms").select("id,hotel_id,capacity").eq("id",roomId).eq("journey_id",journeyId).maybeSingle();if(!room)return json({error:"Room not found for this journey"},404);
+   if(selected.length>Number(room.capacity))return json({error:"Room capacity se zyada passengers select hue hain"},409);
+   const rows=[];for(const p of selected){const bookingId=bounded(p.booking_id,60),idx=Number(p.passenger_index),name=bounded(p.passenger_name,120),ticket=bounded(p.ticket_number,80);if(!bookingId||!Number.isInteger(idx)||idx<0||!name||!ticket)return json({error:"Invalid passenger selection"},400);
+    const {data:b}=await db.from("bookings").select("id,ticket_number,customer_name,passenger_details,package_slug,travel_date,ticket_status").eq("id",bookingId).maybeSingle();if(!b||b.ticket_status!=="issued"||b.package_slug!==journey.package_slug||b.travel_date!==journey.travel_date||b.ticket_number!==ticket)return json({error:"Selected passenger does not belong to this journey"},403);
+    const list=Array.isArray(b.passenger_details)&&b.passenger_details.length?b.passenger_details:[{name:b.customer_name}];const item=list[idx],validName=bounded(item?.name||item?.full_name||item?.passenger_name||(idx===0?b.customer_name:"Yatri "+(idx+1)),120);if(!item||validName!==name)return json({error:"Passenger details did not match the ticket"},403);
+    rows.push({journey_id:journeyId,hotel_id:room.hotel_id,room_id:roomId,booking_id:bookingId,ticket_number:ticket,passenger_index:idx,passenger_name:name,assigned_by:user.id,updated_at:new Date().toISOString()});
+   }
+   const {data:old,error:oe}=await db.from("tour_room_assignments").select("id,booking_id,passenger_index").eq("journey_id",journeyId).eq("room_id",roomId);if(oe)return json({error:"Could not read existing room list"},500);
+   const keys=new Set(rows.map((x:any)=>x.booking_id+":"+x.passenger_index));
+   for(const a of old||[])if(!keys.has(a.booking_id+":"+a.passenger_index)){const {error:de}=await db.from("tour_room_assignments").delete().eq("id",a.id);if(de)return json({error:"Could not remove a passenger from this room"},500);}
+   if(rows.length){const {error:up}=await db.from("tour_room_assignments").upsert(rows,{onConflict:"journey_id,booking_id,passenger_index"});if(up)return json({error:"Could not save room assignments"},500);}
+   return json({ok:true,assigned:rows.length});
+  }
+ }
  if(body.action==="manager_login"){
   const name=bounded(body.full_name,120).toLowerCase(),mobile=bounded(body.mobile,25),password=String(body.password||"");
   if(!name||!mobile||!password)return json({error:"Naam, mobile aur password bharein"},400);
@@ -297,7 +358,9 @@ Deno.serve(async(req:Request)=>{
   if(error||!b||String(b.customer_mobile||"").replace(/\D/g,"").slice(-10)!==mobile.slice(-10))return json({error:"Ticket number aur registered mobile match nahi hue. Dono details check karein."},403);
   const {data:publishedJourney}=await db.from("tour_journeys").select("id,title,travel_date,bus_label,pickup_points,welcome_message,packing_list,status,manager_user_id,tour_managers(full_name,mobile,email,active),tour_journey_stops(*),tour_live_locations(*),tour_journey_updates(*)").eq("package_slug",b.package_slug).eq("travel_date",b.travel_date).maybeSingle();
   const journey=publishedJourney||{id:null,title:b.package_name||"Yatra details pending",travel_date:b.travel_date,bus_label:null,pickup_points:[],welcome_message:"Aapki ticket verify ho gayi hai. Route, bus location aur pickup ke live updates tour admin/manager ke publish karte hi yahan dikh jayenge.",packing_list:[],status:"pending_publish",manager_user_id:null,tour_managers:null,tour_journey_stops:[],tour_live_locations:[],tour_journey_updates:[]};
-  const {data:attendance}=journey.id?await db.from("tour_passenger_attendance").select("passenger_name,attendance_status").eq("journey_id",journey.id).eq("ticket_number",ticket):{data:[]};return json({passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[]});
+  const {data:attendance}=journey.id?await db.from("tour_passenger_attendance").select("passenger_name,attendance_status").eq("journey_id",journey.id).eq("ticket_number",ticket):{data:[]};
+  const {data:roomAssignments}=await db.from("tour_room_assignments").select("ticket_number,passenger_index,passenger_name,room_id,hotel_id,tour_room_rooms(room_number,capacity),tour_room_hotels(hotel_name,address)").eq("booking_id",b.id);
+  return json({passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomAssignments||[]});
  }
  return json({error:"Unknown action"},400);
 });
