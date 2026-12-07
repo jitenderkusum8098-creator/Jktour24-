@@ -40,4 +40,5 @@ create index if not exists tour_room_assignments_booking_idx on public.tour_room
 alter table public.tour_room_hotels enable row level security;
 alter table public.tour_room_rooms enable row level security;
 alter table public.tour_room_assignments enable row level security;
+grant select, insert, update, delete on public.tour_room_hotels, public.tour_room_rooms, public.tour_room_assignments to service_role;
 -- Access is intentionally through the service-role Edge Function after role checks.
