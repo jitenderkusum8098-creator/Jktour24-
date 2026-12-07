@@ -47,3 +47,6 @@ grant select, insert, update, delete on public.tour_room_hotels, public.tour_roo
 -- Store verified passenger ages and Adult/Child classification in room allocations.
 alter table public.tour_room_assignments add column if not exists passenger_age integer check (passenger_age is null or passenger_age between 0 and 120);
 alter table public.tour_room_assignments add column if not exists passenger_type text not null default 'Unknown' check (passenger_type in ('Adult','Child','Unknown'));
+
+alter table public.tour_room_assignments add column if not exists ticketed boolean not null default true;
+update public.tour_room_assignments set ticketed=case when passenger_type='Child' and passenger_age is not null and passenger_age<6 then false else true end;
