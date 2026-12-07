@@ -42,3 +42,8 @@ alter table public.tour_room_rooms enable row level security;
 alter table public.tour_room_assignments enable row level security;
 grant select, insert, update, delete on public.tour_room_hotels, public.tour_room_rooms, public.tour_room_assignments to service_role;
 -- Access is intentionally through the service-role Edge Function after role checks.
+
+
+-- Store verified passenger ages and Adult/Child classification in room allocations.
+alter table public.tour_room_assignments add column if not exists passenger_age integer check (passenger_age is null or passenger_age between 0 and 120);
+alter table public.tour_room_assignments add column if not exists passenger_type text not null default 'Unknown' check (passenger_type in ('Adult','Child','Unknown'));
