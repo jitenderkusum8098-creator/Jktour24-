@@ -60,6 +60,28 @@ Deno.serve(async(req:Request)=>{
  }
 
 
+
+ if(["experience_list","experience_add","experience_mark_served"].includes(body.action)){
+  const journeyId=bounded(body.journey_id,60);if(!journeyId)return json({error:"Journey required"},400);
+  const access=await roomAccess(req,journeyId);if(access.error||!access.user||!access.journey)return json({error:access.error||"Permission denied"},403);
+  if(body.action==="experience_list"){
+   const {data,error}=await db.from("tour_experience_events").select("*").eq("journey_id",journeyId).order("day_number",{ascending:true}).order("created_at",{ascending:true});
+   if(error)return json({error:"Experience list load nahi hui"},500);return json({events:data||[]});
+  }
+  if(body.action==="experience_add"){
+   const day=Number(body.day_number),type=bounded(body.event_type,30),title=bounded(body.event_title,160);
+   if(!Number.isInteger(day)||day<1||day>60||!["breakfast","lunch","dinner","hotel","bus","darshan","sightseeing","other"].includes(type)||!title)return json({error:"Day, experience type aur title required hain"},400);
+   const {data,error}=await db.from("tour_experience_events").insert({journey_id:journeyId,day_number:day,event_type:type,event_title:title,event_status:"planned",created_by:access.user.id}).select("*").single();
+   if(error)return json({error:"Experience add nahi ho paya"},500);return json({event:data},201);
+  }
+  const eventId=bounded(body.event_id,60),status=bounded(body.status,20);
+  if(!eventId||!["served","completed","cancelled"].includes(status))return json({error:"Invalid experience status"},400);
+  const {data,error}=await db.from("tour_experience_events").update({event_status:status,event_time:status==="served"?new Date().toISOString():undefined,updated_at:new Date().toISOString()}).eq("id",eventId).eq("journey_id",journeyId).select("*").single();
+  if(error||!data)return json({error:"Experience status update nahi hua"},500);
+  await db.from("tour_journey_updates").insert({journey_id:journeyId,update_type:"experience",message:data.event_title+" · Day "+data.day_number+" · "+status,created_by:access.user.id});
+  return json({event:data});
+ }
+
  if(body.action==="public_package_reviews"){
   const slug=bounded(body.package_slug,100);if(!/^[a-z0-9-]{1,100}$/i.test(slug))return json({error:"Valid package is required"},400);
   const {data:reviews,error:re}=await db.from("jktour24_tour_reviews").select("id,package_slug,reviewer_name,category,hotel_id,rating,review_text,created_at,tour_room_hotels(hotel_name)").eq("package_slug",slug).eq("status","approved").order("created_at",{ascending:false}).limit(500);
@@ -87,7 +109,9 @@ Deno.serve(async(req:Request)=>{
   const {data:j}=await db.from("tour_journeys").select("id").eq("package_slug",b.package_slug).eq("travel_date",b.travel_date).maybeSingle();
   let validHotel=null;if(category==="hotel"){if(!hotelId||!j)return json({error:"Is booking ke hotel ko select karein."},400);const {data:h}=await db.from("tour_room_hotels").select("id").eq("id",hotelId).eq("journey_id",j.id).maybeSingle();if(!h)return json({error:"Hotel is booking ki yatra se sambandhit nahi hai."},403);validHotel=h.id;}else if(hotelId)return json({error:"Hotel sirf Hotel category ke liye select karein."},400);
   const passenger=Array.isArray(b.passenger_details)?b.passenger_details:[],name=bounded(passenger[0]?.name||passenger[0]?.full_name||b.customer_name,120);
-  const {data:created,error}=await db.from("jktour24_tour_reviews").insert({booking_id:b.id,journey_id:j?.id||null,package_slug:b.package_slug,ticket_number:ticket,reviewer_name:name,category,hotel_id:validHotel,rating,review_text:reviewText,status:"pending"}).select("id,status").single();
+  const eventId=bounded(body.experience_event_id,60);let validEvent=null;
+  if(eventId){if(!j)return json({error:"Journey not found"},404);const {data:ev}=await db.from("tour_experience_events").select("id,event_type,event_status,day_number").eq("id",eventId).eq("journey_id",j.id).maybeSingle();if(!ev||ev.event_status!=="served")return json({error:"Ye experience abhi review ke liye open nahi hua."},403);if((category==="food"&&!["breakfast","lunch","dinner"].includes(ev.event_type))||(category==="hotel"&&ev.event_type!=="hotel"))return json({error:"Review category aur experience match nahi karte."},400);validEvent=ev.id;}
+  const {data:created,error}=await db.from("jktour24_tour_reviews").insert({booking_id:b.id,journey_id:j?.id||null,package_slug:b.package_slug,ticket_number:ticket,reviewer_name:name,category,hotel_id:validHotel,experience_event_id:validEvent,rating,review_text:reviewText,status:"pending"}).select("id,status").single();
   if(error)return json({error:error.code==="23505"?"Is category ka review aap pehle hi submit kar chuke hain.":"Review save nahi ho paya."},409);
   return json({ok:true,review:created,message:"Review Admin approval ke liye bhej diya gaya hai."},201);
  }
@@ -99,7 +123,7 @@ Deno.serve(async(req:Request)=>{
   if(raw.length>11000000)return json({error:"File 8 MB se chhoti honi chahiye."},413);
   const {data:b,error:be}=await db.from("bookings").select("id,ticket_number,customer_mobile,customer_name,package_slug,travel_date,ticket_status").eq("ticket_number",ticket).eq("ticket_status","issued").maybeSingle();
   if(be||!b||String(b.customer_mobile||"").replace(/\D/g,"").slice(-10)!==mobile.slice(-10))return json({error:"Ticket aur registered mobile verify nahi hue."},403);
-  if(!b.travel_date||String(b.travel_date)>new Date().toISOString().slice(0,10))return json({error:"Yatra poori hone ke baad hi photos/videos upload karein."},403);
+  const {data:activeJourney}=await db.from("tour_journeys").select("id,status").eq("package_slug",b.package_slug).eq("travel_date",b.travel_date).maybeSingle();if(!activeJourney||!["in_progress","completed"].includes(activeJourney.status))return json({error:"Photos/videos yatra start hone ke baad hi upload kar sakte hain."},403);
   const bytes=Uint8Array.from(atob(raw.replace(/^data:[^,]+,/, "")),c=>c.charCodeAt(0));
   if(bytes.length>8*1024*1024)return json({error:"File 8 MB se chhoti honi chahiye."},413);
   const mediaType=mime.startsWith("video/")?"video":"image",path="passenger-submissions/"+b.package_slug+"/"+crypto.randomUUID()+"."+allowed[mime];
@@ -447,10 +471,11 @@ Deno.serve(async(req:Request)=>{
   const roomIds=[...new Set((roomAssignments||[]).map((x:any)=>x.room_id))];
   const {data:roomMembers}=roomIds.length?await db.from("tour_room_assignments").select("ticket_number,passenger_index,passenger_name,passenger_age,passenger_type,room_id").in("room_id",roomIds):{data:[]};
   const roomData=(roomAssignments||[]).map((x:any)=>({...x,room_members:(roomMembers||[]).filter((m:any)=>m.room_id===x.room_id)}));
+  const {data:experienceEvents}=journey.id?await db.from("tour_experience_events").select("id,day_number,event_type,event_title,event_status,event_time,created_at").eq("journey_id",journey.id).order("day_number",{ascending:true}).order("created_at",{ascending:true}):{data:[]};
   const {data:reviewHotels}=journey.id?await db.from("tour_room_hotels").select("id,hotel_name,address").eq("journey_id",journey.id).order("created_at",{ascending:true}):{data:[]};
-  const {data:myReviews}=await db.from("jktour24_tour_reviews").select("id,category,hotel_id,rating,status").eq("booking_id",b.id);
+  const {data:myReviews}=await db.from("jktour24_tour_reviews").select("id,category,hotel_id,experience_event_id,rating,status").eq("booking_id",b.id);
   const {data:myMedia}=await db.from("jktour24_tour_review_media").select("id,media_type,caption,status,created_at").eq("booking_id",b.id).order("created_at",{ascending:false});
-  return json({passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomData,review_hotels:reviewHotels||[],my_reviews:myReviews||[],my_review_media:myMedia||[]});
+  return json({passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomData,review_hotels:reviewHotels||[],experience_events:experienceEvents||[],my_reviews:myReviews||[],my_review_media:myMedia||[]});
  }
  return json({error:"Unknown action"},400);
 });
