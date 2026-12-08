@@ -1,0 +1,1 @@
+alter table public.tour_journey_stops add column if not exists image_url text;
