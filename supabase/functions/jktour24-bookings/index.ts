@@ -517,6 +517,16 @@ Deno.serve(async(req:Request)=>{
   const patch:any={day_number:Math.max(1,Math.min(31,Number(p.day_number)||1)),stop_name:name,stop_type:bounded(p.stop_type,40)||"other",address:bounded(p.address,400)||null,image_url:/^https?:\/\//i.test(String(p.image_url||""))?bounded(p.image_url,1000):null,planned_time:p.planned_time||null,departure_time:p.departure_time||null,map_url:bounded(p.map_url,600)||null,expected_minutes:p.expected_minutes!==""&&Number.isFinite(Number(p.expected_minutes))?Math.max(0,Math.min(1440,Number(p.expected_minutes))):null,latitude:p.latitude!==""&&Number.isFinite(Number(p.latitude))?Number(p.latitude):null,longitude:p.longitude!==""&&Number.isFinite(Number(p.longitude))?Number(p.longitude):null,public_message:bounded(p.public_message,1000)||null};
   const {data,error}=await db.from("tour_journey_stops").update(patch).eq("id",stopId).select("*").single();if(error)return json({error:"Could not update route stop"},500);return json({stop:data});
  }
+ if(body.action==="manager_list_teerth_places"){
+  const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
+  const journeyId=bounded(body.journey_id,60);const {data:journey}=await db.from("tour_journeys").select("id").eq("id",journeyId).eq("manager_user_id",user.id).maybeSingle();if(!journey)return json({error:"This tour is not assigned to your account"},403);
+  const {data:places,error}=await db.from("teerth_city_places").select("id,city_name,place_name,place_type,image_url,description,display_order").eq("active",true).order("display_order",{ascending:true});if(error)return json({error:"Darshan directory load nahi hui"},500);
+  const {data:statuses}=await db.from("tour_journey_place_status").select("place_id,status").eq("journey_id",journeyId);
+  const stopText=(await db.from("tour_journey_stops").select("stop_name,address,public_message").eq("journey_id",journeyId)).data||[];
+  const routeText=stopText.map((x:any)=>[x.stop_name,x.address,x.public_message].join(" ")).join(" ").toLowerCase();
+  const cities=[...new Set((places||[]).map((x:any)=>x.city_name).filter((city:string)=>routeText.includes(city.toLowerCase())))];
+  return json({places:(places||[]).filter((x:any)=>cities.includes(x.city_name)).map((x:any)=>({...x,status:(statuses||[]).find((z:any)=>z.place_id===x.id)?.status||"pending"}))});
+ }
  if(body.action==="manager_update_place_status"){
   const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
   const journeyId=bounded(body.journey_id,60),placeId=bounded(body.place_id,60),status=bounded(body.status,20);
