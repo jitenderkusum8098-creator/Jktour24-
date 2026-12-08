@@ -178,6 +178,14 @@ Deno.serve(async(req:Request)=>{
   const result=(hotels||[]).map((h:any)=>({...h,journey_title:(journeys||[]).find((j:any)=>j.id===h.journey_id)?.title||"",travel_date:(journeys||[]).find((j:any)=>j.id===h.journey_id)?.travel_date||""}));
   return json({hotels:result});
  }
+ if(body.action==="get_journey_pickup_points"){
+  const slug=bounded(body.package_slug,100),date=bounded(body.travel_date,10);
+  if(!slug||!/^\d{4}-\d{2}-\d{2}$/.test(date))return json({error:"Package aur travel date required hain"},400);
+  const {data,error}=await db.from("tour_journeys").select("id,title,pickup_points,bus_label").eq("package_slug",slug).eq("travel_date",date).maybeSingle();
+  if(error)return json({error:"Pickup points load nahi ho paye"},500);
+  const points=(Array.isArray(data?.pickup_points)?data.pickup_points:[]).map((x:any)=>typeof x==="string"?{name:x,address:"",time:"",map_url:"",active:true}:{name:bounded(x?.name||x?.label,180),address:bounded(x?.address,400),time:bounded(x?.time,80),map_url:bounded(x?.map_url,500),active:x?.active!==false}).filter((x:any)=>x.name&&x.active);
+  return json({journey:data?{id:data.id,title:data.title,bus_label:data.bus_label}:null,pickup_points:points});
+ }
  if(body.action==="get_settings"){
   const {data,error}=await db.from("jktour24_settings").select("setting_value").eq("setting_key","site_config").maybeSingle();
   if(error)return json({error:"Could not load site settings"},500);
@@ -203,6 +211,15 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="seat_availability"){
   const slug=bounded(body.package_slug,100),date=bounded(body.travel_date,10);
   if(!slug||!/^\d{4}-\d{2}-\d{2}$/.test(date))return json({error:"Package aur travel date required hain"},400);
+  const {data:journeyForPickup,error:journeyPickupError}=await db.from("tour_journeys").select("pickup_points").eq("package_slug",row.package_slug).eq("travel_date",row.travel_date).maybeSingle();
+  if(journeyPickupError)return json({error:"Pickup selection verify nahi ho paya. Dobara try karein."},500);
+  const configuredPoints=Array.isArray(journeyForPickup?.pickup_points)?journeyForPickup.pickup_points:[];
+  if(configuredPoints.length){
+   const selected=configuredPoints.map((x:any)=>typeof x==="string"?{name:x,time:"",active:true}:x).find((x:any)=>String(x?.name||x?.label||"").trim()===String(row.pickup_point||"").trim()&&x?.active!==false);
+   if(!selected)return json({error:"कृपया इस यात्रा के उपलब्ध Pickup Point में से एक चुनें।"},400);
+   row.pickup_point=String(selected.name||selected.label).slice(0,200);
+   row.pickup_time=selected.time?String(selected.time).slice(0,50):row.pickup_time;
+  }else if(!row.pickup_point)return json({error:"Pickup Point चुनना जरूरी है"},400);
   const now=new Date().toISOString();
   await db.from("jktour24_seat_holds").delete().eq("hold_status","held").lte("expires_at",now);
   const {data:holds,error:he}=await db.from("jktour24_seat_holds").select("seat_number,hold_status").eq("package_slug",slug).eq("travel_date",date).in("hold_status",["held","confirmed"]).gt("expires_at",now);
@@ -391,6 +408,19 @@ Deno.serve(async(req:Request)=>{
   const report=[...rows.values()].map((r:any)=>{r.confirmed_seats=[...new Set(r.confirmed_seats)];r.pending_seats=[...new Set(r.pending_seats)].filter((s:string)=>!r.confirmed_seats.includes(s));r.confirmed_seat_count=r.confirmed_seats.length;r.pending_seat_count=r.pending_seats.length;r.available_seats=r.capacity===null?null:Math.max(0,r.capacity-r.confirmed_seat_count-r.pending_seat_count);return r;});
   return json({report});
  }
+ if(body.action==="admin_journey_passengers"){
+  const {error:authError,user}=await authorizedUser(req,"admin");if(authError||!user)return json({error:authError||"Admin permission required"},403);
+  const journeyId=bounded(body.journey_id,60);if(!journeyId)return json({error:"Journey required"},400);
+  const {data:journey,error:je}=await db.from("tour_journeys").select("id,package_slug,travel_date").eq("id",journeyId).maybeSingle();
+  if(je||!journey)return json({error:"Journey not found"},404);
+  if(!journey.package_slug||!journey.travel_date)return json({error:"Package/date missing"},400);
+  const {data:bookings,error}=await db.from("bookings").select("ticket_number,booking_code,customer_name,customer_mobile,passenger_details,selected_seats,pickup_point,pickup_time,ticket_status,status").eq("package_slug",journey.package_slug).eq("travel_date",journey.travel_date).eq("ticket_status","issued").not("status","in","(cancelled,expired)").order("created_at",{ascending:true});
+  if(error)return json({error:"Passenger list load nahi hui"},500);
+  const passengers:any[]=[];
+  for(const b of bookings||[]){const list=Array.isArray(b.passenger_details)&&b.passenger_details.length?b.passenger_details:[{name:b.customer_name,mobile:b.customer_mobile}];const seats=Array.isArray(b.selected_seats)?b.selected_seats:[];for(let i=0;i<list.length;i++){const p=list[i]||{},raw=p.seat??p.seat_number??seats[i],seat=raw&&typeof raw==="object"?(raw.seat_number||raw.seat||raw.label||""):raw;passengers.push({name:bounded(p.name||p.full_name||p.passenger_name||(i===0?b.customer_name:"Yatri "+(i+1)),120),mobile:bounded(p.mobile||p.phone||(i===0?b.customer_mobile:""),25),seat:seat??null,ticket_number:b.ticket_number,booking_code:b.booking_code,pickup_point:b.pickup_point||"Pickup not selected",pickup_time:b.pickup_time||""});}}
+  const groups=new Map<string,any>();for(const p of passengers){if(!groups.has(p.pickup_point))groups.set(p.pickup_point,{name:p.pickup_point,time:p.pickup_time,total:0,passengers:[]});const g=groups.get(p.pickup_point);g.total++;g.passengers.push(p);}
+  return json({passengers,pickup_summary:[...groups.values()],summary:{total:passengers.length}});
+ }
  if(body.action==="admin_list_journeys"){
   const {error:authError,user}=await authorizedUser(req,"admin");if(authError||!user)return json({error:authError||"Admin permission required"},403);
   const {data,error}=await db.from("tour_journeys").select("*,tour_managers(full_name,email,mobile),tour_journey_stops(*)").order("travel_date",{ascending:true});
@@ -399,7 +429,7 @@ Deno.serve(async(req:Request)=>{
  if(body.action==="admin_save_journey"){
   const {error:authError,user}=await authorizedUser(req,"admin");if(authError||!user)return json({error:authError||"Admin permission required"},403);
   const p=body.journey||{},title=bounded(p.title,180),id=bounded(p.id,60);if(!title)return json({error:"Tour name is required"},400);
-  const patch:any={title,package_slug:bounded(p.package_slug,100)||null,travel_date:p.travel_date||null,bus_label:bounded(p.bus_label,100)||null,pickup_points:Array.isArray(p.pickup_points)?p.pickup_points.slice(0,80):[],manager_user_id:bounded(p.manager_user_id,60)||null,welcome_message:bounded(p.welcome_message,1200)||null,packing_list:Array.isArray(p.packing_list)?p.packing_list.slice(0,50):[],updated_at:new Date().toISOString()};
+  const patch:any={title,package_slug:bounded(p.package_slug,100)||null,travel_date:p.travel_date||null,bus_label:bounded(p.bus_label,100)||null,pickup_points:Array.isArray(p.pickup_points)?p.pickup_points.slice(0,80).map((x:any)=>typeof x==="string"?bounded(x,180):({name:bounded(x?.name||x?.label,180),address:bounded(x?.address,400),time:bounded(x?.time,80),map_url:bounded(x?.map_url,500),active:x?.active!==false})).filter((x:any)=>typeof x==="string"?!!x:!!x.name):[],manager_user_id:bounded(p.manager_user_id,60)||null,welcome_message:bounded(p.welcome_message,1200)||null,packing_list:Array.isArray(p.packing_list)?p.packing_list.slice(0,50):[],updated_at:new Date().toISOString()};
   if(patch.manager_user_id){const {data:m}=await db.from("tour_managers").select("user_id").eq("user_id",patch.manager_user_id).eq("active",true).maybeSingle();if(!m)return json({error:"Select an active Tour Manager"},400);}
   let result;if(id){const {data,error}=await db.from("tour_journeys").update(patch).eq("id",id).select("*").single();if(error)return json({error:"Could not update tour"},500);result=data;}else{patch.created_by=user.id;const {data,error}=await db.from("tour_journeys").insert(patch).select("*").single();if(error)return json({error:"Could not create tour"},500);result=data;}
   return json({journey:result});
@@ -419,7 +449,7 @@ Deno.serve(async(req:Request)=>{
   const journeyId=bounded(body.journey_id,60);if(!journeyId)return json({error:"Journey required"},400);
   const access=await roomAccess(req,journeyId);if(access.error||!access.user||!access.journey)return json({error:access.error||"Permission denied"},403);
   const journey=access.journey;if(!journey.package_slug||!journey.travel_date)return json({error:"Is yatra ka package ya travel date set nahi hai."},400);
-  const {data:bookings,error}=await db.from("bookings").select("id,ticket_number,booking_code,customer_name,customer_mobile,customer_age,passenger_details,selected_seats,pickup_point,package_slug,travel_date,fare_total,amount_received,status,ticket_status").eq("package_slug",journey.package_slug).eq("travel_date",journey.travel_date).eq("ticket_status","issued").not("status","in","(cancelled,expired)").order("created_at",{ascending:true});
+  const {data:bookings,error}=await db.from("bookings").select("id,ticket_number,booking_code,customer_name,customer_mobile,customer_age,passenger_details,selected_seats,pickup_point,pickup_time,package_slug,travel_date,fare_total,amount_received,status,ticket_status").eq("package_slug",journey.package_slug).eq("travel_date",journey.travel_date).eq("ticket_status","issued").not("status","in","(cancelled,expired)").order("created_at",{ascending:true});
   if(error)return json({error:"Journey passenger list load nahi ho payi."},500);
   const tickets=(bookings||[]).map((b:any)=>b.ticket_number).filter(Boolean);
   const {data:attendance,error:attendanceError}=tickets.length?await db.from("tour_passenger_attendance").select("ticket_number,passenger_name,attendance_status,pickup_point").eq("journey_id",journeyId).in("ticket_number",tickets):{data:[],error:null};
@@ -433,17 +463,19 @@ Deno.serve(async(req:Request)=>{
     const p=list[i]||{},name=bounded(p.name||p.full_name||p.passenger_name||(i===0?b.customer_name:"Yatri "+(i+1)),120),a:any=statusMap.get(String(b.ticket_number)+"|"+name);
     const rawSeat=p.seat??p.seat_number??seats[i],seat=rawSeat&&typeof rawSeat==="object"?(rawSeat.seat_number||rawSeat.seat||rawSeat.label||""):rawSeat;
     const fare=Number(b.fare_total)||0,received=Number(b.amount_received)||0;
-    passengers.push({name,mobile:bounded(p.mobile||p.phone||(i===0?b.customer_mobile:""),25),seat:seat??null,ticket_number:b.ticket_number,booking_code:b.booking_code,pickup_point:a?.pickup_point||b.pickup_point||"",attendance_status:a?.attendance_status||"not_present",fare_total:fare,amount_received:received,balance_due:Math.max(0,fare-received)});
+    passengers.push({name,mobile:bounded(p.mobile||p.phone||(i===0?b.customer_mobile:""),25),age:p.age??null,seat:seat??null,ticket_number:b.ticket_number,booking_code:b.booking_code,pickup_point:bounded(b.pickup_point||a?.pickup_point||"",180),pickup_time:bounded(b.pickup_time||"",50),attendance_status:a?.attendance_status||"not_present",fare_total:fare,amount_received:received,balance_due:Math.max(0,fare-received)});
    }
   }
   const present=passengers.filter((p:any)=>p.attendance_status==="present").length;
-  return json({passengers,summary:{total:passengers.length,present,absent:passengers.length-present,seats:passengers.filter((p:any)=>p.seat!==null&&p.seat!=="").length}});
+  const pickupMap=new Map<string,any>();
+  for(const p of passengers){const key=p.pickup_point||"Pickup not selected";if(!pickupMap.has(key))pickupMap.set(key,{name:key,time:p.pickup_time||"",total:0,present:0,absent:0,passengers:[]});const g=pickupMap.get(key);g.total++;g.passengers.push(p);if(p.attendance_status==="present")g.present++;else g.absent++;}
+  return json({passengers,pickup_summary:[...pickupMap.values()],summary:{total:passengers.length,present,absent:passengers.length-present,seats:passengers.filter((p:any)=>p.seat!==null&&p.seat!=="").length}});
  }
  if(body.action==="manager_save_pickup_points"){
   const journeyId=bounded(body.journey_id,60),raw=Array.isArray(body.pickup_points)?body.pickup_points.slice(0,80):[];
   if(!journeyId)return json({error:"Journey required"},400);
   const access=await roomAccess(req,journeyId);if(access.error||!access.user||!access.journey)return json({error:access.error||"Permission denied"},403);
-  const points=[...new Set(raw.map((x:any)=>bounded(x,180)).filter(Boolean))];
+  const points=raw.map((x:any)=>typeof x==="string"?bounded(x,180):({name:bounded(x?.name||x?.label,180),address:bounded(x?.address,400),time:bounded(x?.time,80),map_url:bounded(x?.map_url,500),active:x?.active!==false})).filter((x:any)=>typeof x==="string"?!!x:!!x.name);
   if(points.length>80)return json({error:"Maximum 80 pickup points allowed"},400);
   const {data,error}=await db.from("tour_journeys").update({pickup_points:points,updated_at:new Date().toISOString()}).eq("id",journeyId).select("id,pickup_points").single();
   if(error)return json({error:"Pickup Points save nahi ho paye"},500);
