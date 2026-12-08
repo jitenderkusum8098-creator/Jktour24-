@@ -524,7 +524,7 @@ Deno.serve(async(req:Request)=>{
   const {data:statuses}=await db.from("tour_journey_place_status").select("place_id,status").eq("journey_id",journeyId);
   const stopText=(await db.from("tour_journey_stops").select("stop_name,address,public_message").eq("journey_id",journeyId)).data||[];
   const routeText=stopText.map((x:any)=>[x.stop_name,x.address,x.public_message].join(" ")).join(" ").toLowerCase();
-  const cities=[...new Set((places||[]).map((x:any)=>x.city_name).filter((city:string)=>routeText.includes(city.toLowerCase())))];
+  const cities=[...new Set((places||[]).map((x:any)=>x.city_name).filter((city:string)=>{const name=city.toLowerCase();const aliases=name==="kashi"?["kashi","banaras","varanasi"]:[name];return aliases.some(alias=>routeText.includes(alias));}))];
   return json({places:(places||[]).filter((x:any)=>cities.includes(x.city_name)).map((x:any)=>({...x,status:(statuses||[]).find((z:any)=>z.place_id===x.id)?.status||"pending"}))});
  }
  if(body.action==="manager_update_place_status"){
@@ -614,7 +614,7 @@ Deno.serve(async(req:Request)=>{
    const {data:places}=await db.from("teerth_city_places").select("id,city_name,place_name,place_type,image_url,description,display_order").eq("active",true).order("display_order",{ascending:true});
    const {data:placeStatuses}=await db.from("tour_journey_place_status").select("place_id,status").eq("journey_id",journey.id);
    const stopText=(journey.tour_journey_stops||[]).map((x:any)=>[x.stop_name,x.address,x.public_message].join(" ")).join(" ").toLowerCase();
-   const citySet=new Set((places||[]).map((x:any)=>x.city_name).filter((city:string)=>stopText.includes(city.toLowerCase())));
+   const citySet=new Set((places||[]).map((x:any)=>x.city_name).filter((city:string)=>{const name=city.toLowerCase();const aliases=name==="kashi"?["kashi","banaras","varanasi"]:[name];return aliases.some(alias=>stopText.includes(alias));}));
    teerthCities=[...citySet].map(city=>({city_name:city,places:(places||[]).filter((x:any)=>x.city_name===city).map((x:any)=>({...x,status:(placeStatuses||[]).find((z:any)=>z.place_id===x.id)?.status||"pending"}))}));
   }
   return json({teerth_cities:teerthCities,passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomData,review_hotels:reviewHotels||[],experience_events:experienceEvents||[],my_reviews:myReviews||[],my_review_media:myMedia||[]});
