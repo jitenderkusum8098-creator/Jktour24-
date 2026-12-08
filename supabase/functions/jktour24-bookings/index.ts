@@ -517,6 +517,25 @@ Deno.serve(async(req:Request)=>{
   const patch:any={day_number:Math.max(1,Math.min(31,Number(p.day_number)||1)),stop_name:name,stop_type:bounded(p.stop_type,40)||"other",address:bounded(p.address,400)||null,image_url:/^https?:\/\//i.test(String(p.image_url||""))?bounded(p.image_url,1000):null,planned_time:p.planned_time||null,departure_time:p.departure_time||null,map_url:bounded(p.map_url,600)||null,expected_minutes:p.expected_minutes!==""&&Number.isFinite(Number(p.expected_minutes))?Math.max(0,Math.min(1440,Number(p.expected_minutes))):null,latitude:p.latitude!==""&&Number.isFinite(Number(p.latitude))?Number(p.latitude):null,longitude:p.longitude!==""&&Number.isFinite(Number(p.longitude))?Number(p.longitude):null,public_message:bounded(p.public_message,1000)||null};
   const {data,error}=await db.from("tour_journey_stops").update(patch).eq("id",stopId).select("*").single();if(error)return json({error:"Could not update route stop"},500);return json({stop:data});
  }
+ if(body.action==="manager_update_place_status"){
+  const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
+  const journeyId=bounded(body.journey_id,60),placeId=bounded(body.place_id,60),status=bounded(body.status,20);
+  if(!journeyId||!placeId||!["pending","completed"].includes(status))return json({error:"Journey, place aur valid status required"},400);
+  const {data:journey}=await db.from("tour_journeys").select("id").eq("id",journeyId).eq("manager_user_id",user.id).maybeSingle();if(!journey)return json({error:"This tour is not assigned to your account"},403);
+  const {data:place}=await db.from("teerth_city_places").select("id").eq("id",placeId).eq("active",true).maybeSingle();if(!place)return json({error:"Place not found"},404);
+  const {data,error}=await db.from("tour_journey_place_status").upsert({journey_id:journeyId,place_id:placeId,status,updated_by:user.id,updated_at:new Date().toISOString()},{onConflict:"journey_id,place_id"}).select("*").single();
+  if(error)return json({error:"Darshan status update nahi ho paya"},500);
+  await db.from("tour_journey_updates").insert({journey_id:journeyId,update_type:"darshan",message:place.place_name+" · "+status,created_by:user.id});
+  return json({status:data.status});
+ }
+ if(body.action==="admin_update_place_status"){
+  const {error:authError,user}=await authorizedUser(req,"admin");if(authError||!user)return json({error:authError||"Admin permission required"},403);
+  const journeyId=bounded(body.journey_id,60),placeId=bounded(body.place_id,60),status=bounded(body.status,20);
+  if(!journeyId||!placeId||!["pending","completed"].includes(status))return json({error:"Journey, place aur valid status required"},400);
+  const {data:place}=await db.from("teerth_city_places").select("id,place_name").eq("id",placeId).eq("active",true).maybeSingle();if(!place)return json({error:"Place not found"},404);
+  const {data,error}=await db.from("tour_journey_place_status").upsert({journey_id:journeyId,place_id:placeId,status,updated_by:user.id,updated_at:new Date().toISOString()},{onConflict:"journey_id,place_id"}).select("*").single();
+  if(error)return json({error:"Darshan status update nahi ho paya"},500);return json({status:data.status});
+ }
  if(body.action==="manager_stop_status"){
   const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
   const stopId=bounded(body.stop_id,60),status=bounded(body.status,30);if(!["upcoming","in_progress","reached","completed","skipped"].includes(status))return json({error:"Invalid stop status"},400);
@@ -580,7 +599,15 @@ Deno.serve(async(req:Request)=>{
   const {data:reviewHotels}=journey.id?await db.from("tour_room_hotels").select("id,hotel_name,address").eq("journey_id",journey.id).order("created_at",{ascending:true}):{data:[]};
   const {data:myReviews}=await db.from("jktour24_tour_reviews").select("id,category,hotel_id,experience_event_id,rating,status").eq("booking_id",b.id);
   const {data:myMedia}=await db.from("jktour24_tour_review_media").select("id,media_type,caption,status,created_at").eq("booking_id",b.id).order("created_at",{ascending:false});
-  return json({passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomData,review_hotels:reviewHotels||[],experience_events:experienceEvents||[],my_reviews:myReviews||[],my_review_media:myMedia||[]});
+  let teerthPlaces:any[]=[];let teerthCities:any[]=[];
+  if(journey.id){
+   const {data:places}=await db.from("teerth_city_places").select("id,city_name,place_name,place_type,image_url,description,display_order").eq("active",true).order("display_order",{ascending:true});
+   const {data:placeStatuses}=await db.from("tour_journey_place_status").select("place_id,status").eq("journey_id",journey.id);
+   const stopText=(journey.tour_journey_stops||[]).map((x:any)=>[x.stop_name,x.address,x.public_message].join(" ")).join(" ").toLowerCase();
+   const citySet=new Set((places||[]).map((x:any)=>x.city_name).filter((city:string)=>stopText.includes(city.toLowerCase())));
+   teerthCities=[...citySet].map(city=>({city_name:city,places:(places||[]).filter((x:any)=>x.city_name===city).map((x:any)=>({...x,status:(placeStatuses||[]).find((z:any)=>z.place_id===x.id)?.status||"pending"}))}));
+  }
+  return json({teerth_cities:teerthCities,passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomData,review_hotels:reviewHotels||[],experience_events:experienceEvents||[],my_reviews:myReviews||[],my_review_media:myMedia||[]});
  }
  return json({error:"Unknown action"},400);
 });
