@@ -415,6 +415,30 @@ Deno.serve(async(req:Request)=>{
   const {data,error}=await db.from("tour_journeys").select("*,tour_journey_stops(*)").eq("manager_user_id",user.id).order("travel_date",{ascending:true});
   if(error)return json({error:"Could not load assigned tours"},500);return json({journeys:data||[]});
  }
+ if(body.action==="manager_journey_passengers"){
+  const journeyId=bounded(body.journey_id,60);if(!journeyId)return json({error:"Journey required"},400);
+  const access=await roomAccess(req,journeyId);if(access.error||!access.user||!access.journey)return json({error:access.error||"Permission denied"},403);
+  const journey=access.journey;if(!journey.package_slug||!journey.travel_date)return json({error:"Is yatra ka package ya travel date set nahi hai."},400);
+  const {data:bookings,error}=await db.from("bookings").select("id,ticket_number,booking_code,customer_name,customer_mobile,customer_age,passenger_details,selected_seats,pickup_point,package_slug,travel_date,fare_total,amount_received,status,ticket_status").eq("package_slug",journey.package_slug).eq("travel_date",journey.travel_date).eq("ticket_status","issued").not("status","in","(cancelled,expired)").order("created_at",{ascending:true});
+  if(error)return json({error:"Journey passenger list load nahi ho payi."},500);
+  const tickets=(bookings||[]).map((b:any)=>b.ticket_number).filter(Boolean);
+  const {data:attendance,error:attendanceError}=tickets.length?await db.from("tour_passenger_attendance").select("ticket_number,passenger_name,attendance_status,pickup_point").eq("journey_id",journeyId).in("ticket_number",tickets):{data:[],error:null};
+  if(attendanceError)return json({error:"Passenger attendance load nahi ho payi."},500);
+  const statusMap=new Map((attendance||[]).map((a:any)=>[String(a.ticket_number)+"|"+String(a.passenger_name),a]));
+  const passengers:any[]=[];
+  for(const b of bookings||[]){
+   const list=Array.isArray(b.passenger_details)&&b.passenger_details.length?b.passenger_details:[{name:b.customer_name,mobile:b.customer_mobile,age:b.customer_age}];
+   const seats=Array.isArray(b.selected_seats)?b.selected_seats:[];
+   for(let i=0;i<list.length;i++){
+    const p=list[i]||{},name=bounded(p.name||p.full_name||p.passenger_name||(i===0?b.customer_name:"Yatri "+(i+1)),120),a:any=statusMap.get(String(b.ticket_number)+"|"+name);
+    const rawSeat=p.seat??p.seat_number??seats[i],seat=rawSeat&&typeof rawSeat==="object"?(rawSeat.seat_number||rawSeat.seat||rawSeat.label||""):rawSeat;
+    const fare=Number(b.fare_total)||0,received=Number(b.amount_received)||0;
+    passengers.push({name,mobile:bounded(p.mobile||p.phone||(i===0?b.customer_mobile:""),25),seat:seat??null,ticket_number:b.ticket_number,booking_code:b.booking_code,pickup_point:a?.pickup_point||b.pickup_point||"",attendance_status:a?.attendance_status||"not_present",fare_total:fare,amount_received:received,balance_due:Math.max(0,fare-received)});
+   }
+  }
+  const present=passengers.filter((p:any)=>p.attendance_status==="present").length;
+  return json({passengers,summary:{total:passengers.length,present,absent:passengers.length-present,seats:passengers.filter((p:any)=>p.seat!==null&&p.seat!=="").length}});
+ }
  if(body.action==="manager_add_stop"){
   const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
   const p=body.stop||{},journeyId=bounded(p.journey_id,60),name=bounded(p.stop_name,180);
