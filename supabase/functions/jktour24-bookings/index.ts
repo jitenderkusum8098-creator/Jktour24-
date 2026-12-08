@@ -439,6 +439,16 @@ Deno.serve(async(req:Request)=>{
   const present=passengers.filter((p:any)=>p.attendance_status==="present").length;
   return json({passengers,summary:{total:passengers.length,present,absent:passengers.length-present,seats:passengers.filter((p:any)=>p.seat!==null&&p.seat!=="").length}});
  }
+ if(body.action==="manager_save_pickup_points"){
+  const journeyId=bounded(body.journey_id,60),raw=Array.isArray(body.pickup_points)?body.pickup_points.slice(0,80):[];
+  if(!journeyId)return json({error:"Journey required"},400);
+  const access=await roomAccess(req,journeyId);if(access.error||!access.user||!access.journey)return json({error:access.error||"Permission denied"},403);
+  const points=[...new Set(raw.map((x:any)=>bounded(x,180)).filter(Boolean))];
+  if(points.length>80)return json({error:"Maximum 80 pickup points allowed"},400);
+  const {data,error}=await db.from("tour_journeys").update({pickup_points:points,updated_at:new Date().toISOString()}).eq("id",journeyId).select("id,pickup_points").single();
+  if(error)return json({error:"Pickup Points save nahi ho paye"},500);
+  return json({pickup_points:data.pickup_points||[]});
+ }
  if(body.action==="manager_add_stop"){
   const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
   const p=body.stop||{},journeyId=bounded(p.journey_id,60),name=bounded(p.stop_name,180);
