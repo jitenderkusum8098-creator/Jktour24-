@@ -436,9 +436,25 @@ Deno.serve(async(req:Request)=>{
  }
  if(body.action==="admin_save_route_stop"){
   const {error:authError,user}=await authorizedUser(req,"admin");if(authError||!user)return json({error:authError||"Admin permission required"},403);
-  const p=body.stop||{},journeyId=bounded(p.journey_id,60),name=bounded(p.stop_name,180);if(!journeyId||!name)return json({error:"Tour and stop name are required"},400);
-  const patch:any={journey_id:journeyId,stop_name:name,stop_type:bounded(p.stop_type,40)||"other",address:bounded(p.address,400)||null,latitude:p.latitude!==""&&Number.isFinite(Number(p.latitude))?Number(p.latitude):null,longitude:p.longitude!==""&&Number.isFinite(Number(p.longitude))?Number(p.longitude):null,planned_time:p.planned_time||null,expected_minutes:p.expected_minutes!==""&&Number.isFinite(Number(p.expected_minutes))?Math.max(0,Math.min(1440,Number(p.expected_minutes))):null,public_message:bounded(p.public_message,1000)||null,stop_order:Math.max(1,Number(p.stop_order)||1),is_temporary:!!p.is_temporary,created_by:user.id};
-  const {data,error}=await db.from("tour_journey_stops").insert(patch).select("*").single();if(error)return json({error:"Could not add stop"},500);return json({stop:data},201);
+  const p=body.stop||{},journeyId=bounded(p.journey_id,60),name=bounded(p.stop_name,180),day=Math.max(1,Math.min(31,Number(p.day_number)||1));if(!journeyId||!name)return json({error:"Tour and stop name are required"},400);
+  const patch:any={journey_id:journeyId,day_number:day,stop_name:name,stop_type:bounded(p.stop_type,40)||"other",address:bounded(p.address,400)||null,latitude:p.latitude!==""&&Number.isFinite(Number(p.latitude))?Number(p.latitude):null,longitude:p.longitude!==""&&Number.isFinite(Number(p.longitude))?Number(p.longitude):null,planned_time:p.planned_time||null,departure_time:p.departure_time||null,map_url:bounded(p.map_url,600)||null,expected_minutes:p.expected_minutes!==""&&Number.isFinite(Number(p.expected_minutes))?Math.max(0,Math.min(1440,Number(p.expected_minutes))):null,public_message:bounded(p.public_message,1000)||null,stop_order:Math.max(1,Number(p.stop_order)||1),is_temporary:!!p.is_temporary,created_by:user.id};
+  const stopId=bounded(p.id,60);let result;
+  if(stopId){const {data,error}=await db.from("tour_journey_stops").update(patch).eq("id",stopId).eq("journey_id",journeyId).select("*").single();if(error)return json({error:"Could not update route stop"},500);result=data;}
+  else{const {data,error}=await db.from("tour_journey_stops").insert(patch).select("*").single();if(error)return json({error:"Could not add stop"},500);result=data;}
+  return json({stop:result},stopId?200:201);
+ }
+ if(body.action==="admin_stop_status"){
+  const {error:authError,user}=await authorizedUser(req,"admin");if(authError||!user)return json({error:authError||"Admin permission required"},403);
+  const stopId=bounded(body.stop_id,60),status=bounded(body.status,30);if(!["upcoming","in_progress","reached","completed","skipped"].includes(status))return json({error:"Invalid stop status"},400);
+  const {data:stop}=await db.from("tour_journey_stops").select("id,journey_id,stop_name").eq("id",stopId).maybeSingle();if(!stop)return json({error:"Stop not found"},404);
+  const now=new Date().toISOString(),patch:any={status};if(status==="reached")patch.reached_at=now;if(status==="completed")patch.departed_at=now;
+  const {data,error}=await db.from("tour_journey_stops").update(patch).eq("id",stopId).select("*").single();if(error)return json({error:"Could not update stop status"},500);
+  await db.from("tour_journey_updates").insert({journey_id:stop.journey_id,update_type:"stop_status",message:stop.stop_name+" — "+status,created_by:user.id});return json({stop:data});
+ }
+ if(body.action==="admin_delete_route_stop"){
+  const {error:authError,user}=await authorizedUser(req,"admin");if(authError||!user)return json({error:authError||"Admin permission required"},403);
+  const stopId=bounded(body.stop_id,60);if(!stopId)return json({error:"Stop required"},400);
+  const {error}=await db.from("tour_journey_stops").delete().eq("id",stopId);if(error)return json({error:"Could not delete route stop"},500);return json({ok:true});
  }
  if(body.action==="manager_list_journeys"){
   const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
@@ -485,10 +501,21 @@ Deno.serve(async(req:Request)=>{
   const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
   const p=body.stop||{},journeyId=bounded(p.journey_id,60),name=bounded(p.stop_name,180);
   const {data:journey}=await db.from("tour_journeys").select("id").eq("id",journeyId).eq("manager_user_id",user.id).maybeSingle();if(!journey)return json({error:"This tour is not assigned to your account"},403);if(!name)return json({error:"Stop name is required"},400);
-  const {data:existing}=await db.from("tour_journey_stops").select("stop_order").eq("journey_id",journeyId).order("stop_order",{ascending:false}).limit(1);
-  const patch:any={journey_id:journeyId,stop_name:name,stop_type:bounded(p.stop_type,40)||"tea_break",address:bounded(p.address,400)||null,latitude:p.latitude!==""&&Number.isFinite(Number(p.latitude))?Number(p.latitude):null,longitude:p.longitude!==""&&Number.isFinite(Number(p.longitude))?Number(p.longitude):null,expected_minutes:p.expected_minutes!==""&&Number.isFinite(Number(p.expected_minutes))?Math.max(0,Math.min(1440,Number(p.expected_minutes))):null,public_message:bounded(p.public_message,1000)||null,stop_order:(Number(existing?.[0]?.stop_order)||0)+1,is_temporary:true,created_by:user.id,status:"in_progress"};
+  const day=Math.max(1,Math.min(31,Number(p.day_number)||1));
+  const {data:existing}=await db.from("tour_journey_stops").select("stop_order").eq("journey_id",journeyId).eq("day_number",day).order("stop_order",{ascending:false}).limit(1);
+  const patch:any={journey_id:journeyId,day_number:day,stop_name:name,stop_type:bounded(p.stop_type,40)||"tea_break",address:bounded(p.address,400)||null,latitude:p.latitude!==""&&Number.isFinite(Number(p.latitude))?Number(p.latitude):null,longitude:p.longitude!==""&&Number.isFinite(Number(p.longitude))?Number(p.longitude):null,planned_time:p.planned_time||null,departure_time:p.departure_time||null,map_url:bounded(p.map_url,600)||null,expected_minutes:p.expected_minutes!==""&&Number.isFinite(Number(p.expected_minutes))?Math.max(0,Math.min(1440,Number(p.expected_minutes))):null,public_message:bounded(p.public_message,1000)||null,stop_order:(Number(existing?.[0]?.stop_order)||0)+1,is_temporary:true,created_by:user.id,status:"upcoming"};
   const {data:stop,error}=await db.from("tour_journey_stops").insert(patch).select("*").single();if(error)return json({error:"Could not publish stop"},500);
   await db.from("tour_journey_updates").insert({journey_id:journeyId,update_type:"stop_added",message:"Naya stop: "+name,created_by:user.id});return json({stop},201);
+ }
+ if(body.action==="manager_update_route_stop"||body.action==="manager_delete_route_stop"){
+  const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
+  const stopId=bounded(body.stop_id||body.stop?.id,60);if(!stopId)return json({error:"Stop required"},400);
+  const {data:stop}=await db.from("tour_journey_stops").select("id,journey_id,stop_name").eq("id",stopId).maybeSingle();if(!stop)return json({error:"Stop not found"},404);
+  const {data:journey}=await db.from("tour_journeys").select("id").eq("id",stop.journey_id).eq("manager_user_id",user.id).maybeSingle();if(!journey)return json({error:"This tour is not assigned to your account"},403);
+  if(body.action==="manager_delete_route_stop"){const {error}=await db.from("tour_journey_stops").delete().eq("id",stopId);if(error)return json({error:"Could not delete route stop"},500);return json({ok:true});}
+  const p=body.stop||{},name=bounded(p.stop_name,180);if(!name)return json({error:"Stop name is required"},400);
+  const patch:any={day_number:Math.max(1,Math.min(31,Number(p.day_number)||1)),stop_name:name,stop_type:bounded(p.stop_type,40)||"other",address:bounded(p.address,400)||null,planned_time:p.planned_time||null,departure_time:p.departure_time||null,map_url:bounded(p.map_url,600)||null,expected_minutes:p.expected_minutes!==""&&Number.isFinite(Number(p.expected_minutes))?Math.max(0,Math.min(1440,Number(p.expected_minutes))):null,latitude:p.latitude!==""&&Number.isFinite(Number(p.latitude))?Number(p.latitude):null,longitude:p.longitude!==""&&Number.isFinite(Number(p.longitude))?Number(p.longitude):null,public_message:bounded(p.public_message,1000)||null};
+  const {data,error}=await db.from("tour_journey_stops").update(patch).eq("id",stopId).select("*").single();if(error)return json({error:"Could not update route stop"},500);return json({stop:data});
  }
  if(body.action==="manager_stop_status"){
   const {error:authError,user}=await authorizedUser(req,"tour_manager");if(authError||!user)return json({error:authError||"Tour Manager permission required"},403);
