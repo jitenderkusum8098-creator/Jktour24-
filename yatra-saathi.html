@@ -7,7 +7,7 @@
 <section class="form" id="verifyBox"><h2 style="margin:0 0 14px">Ticket Verify Karein</h2><form id="verifyForm"><div class="grid">
 <div class="field"><label for="ticket">Ticket Number</label><input id="ticket" required placeholder="TKT-..." autocomplete="off"></div>
 <div class="field"><label for="mobile">Registered Mobile Number</label><input id="mobile" required inputmode="numeric" minlength="10" maxlength="15" placeholder="Mobile number"></div>
-</div><button class="primary" type="submit">Verify & Continue →</button><div id="msg" class="msg" role="status" aria-live="polite"></div><p class="small" style="margin:8px 0 0">Button dabane ke baad response na aaye to internet check karein; error yahin dikhega.</p></form></section>
+</div><button class="primary" id="verifyButton" type="submit" onclick="this.textContent='Please wait...';document.getElementById('msg').textContent='Button press hua hai. Verification shuru ho rahi hai…';">Verify & Continue →</button><div id="msg" class="msg" role="status" aria-live="polite"></div><p class="small" style="margin:8px 0 0">Button dabane ke baad response na aaye to internet check karein; error yahin dikhega.</p></form></section>
 <section id="journey" class="hidden"><div class="welcome"><h2 id="welcomeTitle">Jai Mata Di!</h2><p id="welcomeMessage"></p><p id="tripMeta" style="margin-top:10px;font-weight:800"></p></div>
 <div class="chips">
 <button class="chip" data-panel="bus"><span>🚌</span>Bus Location</button><button class="chip" data-panel="route"><span>🛣️</span>Yatra Route</button>
