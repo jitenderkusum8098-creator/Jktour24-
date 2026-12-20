@@ -25,7 +25,7 @@ self.addEventListener('fetch',event=>{
     event.respondWith(fetch(req).then(res=>{
       if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy));}
       return res;
-    }).catch(()=>caches.match(req).then(hit=>hit||caches.match('/tour-manager.html')));
+    }).catch(()=>caches.match(req).then(hit=>hit||caches.match('/tour-manager.html'))));
     return;
   }
   event.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(res=>{
