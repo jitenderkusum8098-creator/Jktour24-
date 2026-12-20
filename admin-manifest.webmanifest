@@ -1,6 +1,6 @@
 {
   "id": "/admin-bookings.html",
-  "name": "JKTour24 Admin Panel",
+  "name": "JKTour24 Admin",
   "short_name": "JK Admin",
   "description": "JKTour24 booking and operations administration panel.",
   "start_url": "/admin-bookings.html",
@@ -20,13 +20,7 @@
       "src": "/jktour24-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/jktour24-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
