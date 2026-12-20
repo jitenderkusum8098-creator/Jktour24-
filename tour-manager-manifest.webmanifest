@@ -1,26 +1,34 @@
 {
-  "id": "/tour-admin.html",
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "id": "/tour-manager.html",
   "name": "JKTour24 Tour Manager",
-  "short_name": "JK Tour",
-  "description": "JKTour24 tour operations, route stops and yatra updates.",
-  "start_url": "/tour-admin.html",
+  "short_name": "JK Manager",
+  "description": "JKTour24 Tour Manager app for ticket QR scanning, passenger attendance and yatra operations.",
+  "start_url": "/tour-manager.html",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#071a35",
   "theme_color": "#071a35",
   "icons": [
     {
-      "src": "/logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/jktour24-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "/jktour24-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
