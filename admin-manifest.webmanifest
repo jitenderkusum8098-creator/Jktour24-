@@ -1,0 +1,26 @@
+{
+  "id": "/admin-bookings.html",
+  "name": "JKTour24 Admin Panel",
+  "short_name": "JK Admin",
+  "description": "JKTour24 booking and operations administration panel.",
+  "start_url": "/admin-bookings.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101e33",
+  "theme_color": "#071a35",
+  "icons": [
+    {
+      "src": "/jktour24-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/jktour24-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
