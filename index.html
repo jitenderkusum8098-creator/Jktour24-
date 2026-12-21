@@ -497,7 +497,7 @@
 </section>
 
 
-<section class="travel-memories" id="travel-memories" aria-labelledby="travel-memories-title">
+<section class="travel-memories" id="travel-memories" style="display:block;visibility:visible" aria-labelledby="travel-memories-title">
  <div class="travel-memories-inner">
   <div class="travel-memories-head">
    <span class="travel-memories-kicker">JOURNEYS • PEOPLE • STORIES</span>
@@ -867,7 +867,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  const sb=window.supabase.createClient("https://whpsbuubyszcqtzwwinb.supabase.co","sb_publishable_hzgQGEVIMU5YKB1WXQaY5w_bsAgcm8S");
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  async function render(){
-  const {data,error}=await sb.from("jktour24_travel_memories").select("id,title,caption,media_type,media_url,created_at").eq("is_published",true).order("sort_order",{ascending:false}).limit(60);
+  const {data,error}=await sb.from("jktour24_travel_memories").select("id,title,caption,media_type,media_url,created_at").eq("is_published",true).order("created_at",{ascending:false}).limit(60);
   if(error){root.innerHTML='<div class="travel-memories-empty"><strong>गैलरी अभी लोड नहीं हो पाई।</strong><p>कृपया कुछ देर बाद फिर देखें।</p></div>';return}
   if(!data||!data.length){root.innerHTML='<div class="travel-memories-empty"><div class="travel-memories-empty-icon">📸 🎬</div><strong>यात्राओं की यादें जल्द यहाँ होंगी</strong><p>JKTour24 की नई फोटो और वीडियो यहाँ सीधे देख सकेंगे।</p></div>';return}
   root.innerHTML=data.map(x=>'<article class="travel-memory-card">'+(x.media_type==="video"?'<video class="travel-memory-media" src="'+esc(x.media_url)+'" controls playsinline preload="metadata"></video>':'<img class="travel-memory-media" src="'+esc(x.media_url)+'" alt="'+esc(x.title||"JKTour24 Travel Memory")+'" loading="lazy">')+'<div class="travel-memory-copy">'+(x.title?'<strong>'+esc(x.title)+'</strong>':'')+(x.caption?'<p>'+esc(x.caption)+'</p>':'')+'</div></article>').join("");
