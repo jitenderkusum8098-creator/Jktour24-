@@ -472,6 +472,10 @@
 .travel-memory-card{border:1px solid #e6ddc9;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 8px 22px #071a3510}
 .travel-memory-media{display:block;width:100%;height:280px;object-fit:contain;background:#071a35}
 .travel-memory-card video{object-fit:contain}
+/* Smaller native video play overlay so more of the video remains visible */
+.travel-memory-card video::-webkit-media-controls-overlay-play-button{width:44px;height:44px;max-width:44px;max-height:44px}
+.travel-memory-card video::-webkit-media-controls-play-button{transform:scale(.72);transform-origin:center}
+
 .travel-memory-copy{padding:13px 15px}
 .travel-memory-copy strong{display:block;color:#0b1b38;font-size:15px;margin-bottom:5px}
 .travel-memory-copy p{margin:0;color:#667085;font-size:13px;line-height:1.6;white-space:pre-wrap}
