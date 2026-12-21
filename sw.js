@@ -1,4 +1,4 @@
-const CACHE='jktour24-pwa-v5';
+const CACHE='jktour24-pwa-v6';
 const SHELL=[
   '/',
   '/index.html',
