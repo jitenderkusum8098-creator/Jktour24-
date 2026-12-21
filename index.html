@@ -468,7 +468,9 @@
 </style>
 
 <style id="travel-memories-gallery-style">
-.travel-memories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.travel-memories-grid{display:flex;gap:15px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 14px;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.travel-memories-grid::-webkit-scrollbar{display:none}
+.travel-memories-grid .travel-memory-card{flex:0 0 calc(33.333% - 10px);min-width:0;scroll-snap-align:start}
 .travel-memory-card{border:1px solid #e6ddc9;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 8px 22px #071a3510}
 .travel-memory-media{display:block;width:100%;height:280px;object-fit:contain;background:#071a35}
 .travel-memory-card{position:relative}
@@ -479,7 +481,7 @@
 .travel-memory-copy{padding:13px 15px}
 .travel-memory-copy strong{display:block;color:#0b1b38;font-size:15px;margin-bottom:5px}
 .travel-memory-copy p{margin:0;color:#667085;font-size:13px;line-height:1.6;white-space:pre-wrap}
-@media(max-width:600px){.travel-memories-grid{grid-template-columns:1fr 1fr;gap:9px}.travel-memory-media{height:300px}.travel-memory-copy{padding:10px}.travel-memory-copy strong{font-size:13px}.travel-memory-copy p{font-size:11px}}
+@media(max-width:600px){.travel-memories-grid{gap:12px}.travel-memories-grid .travel-memory-card{flex:0 0 82%}.travel-memory-media{height:300px}.travel-memory-copy{padding:10px}.travel-memory-copy strong{font-size:13px}.travel-memory-copy p{font-size:11px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
