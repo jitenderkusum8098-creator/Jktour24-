@@ -471,15 +471,15 @@
 .travel-memories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
 .travel-memory-card{border:1px solid #e6ddc9;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 8px 22px #071a3510}
 .travel-memory-media{display:block;width:100%;height:280px;object-fit:contain;background:#071a35}
-.travel-memory-card video{object-fit:contain}
-/* Smaller native video play overlay so more of the video remains visible */
-.travel-memory-card video::-webkit-media-controls-overlay-play-button{width:44px;height:44px;max-width:44px;max-height:44px}
-.travel-memory-card video::-webkit-media-controls-play-button{transform:scale(.72);transform-origin:center}
+.travel-memory-card{position:relative}
+.travel-memory-card video{object-fit:cover;background:#071a35;cursor:pointer}
+.travel-memory-card .memory-mute{position:absolute;right:12px;top:238px;z-index:2;border:0;border-radius:50%;width:36px;height:36px;background:#071a358c;color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer}
+@media(max-width:600px){.travel-memory-card .memory-mute{top:258px}}
 
 .travel-memory-copy{padding:13px 15px}
 .travel-memory-copy strong{display:block;color:#0b1b38;font-size:15px;margin-bottom:5px}
 .travel-memory-copy p{margin:0;color:#667085;font-size:13px;line-height:1.6;white-space:pre-wrap}
-@media(max-width:600px){.travel-memories-grid{grid-template-columns:1fr 1fr;gap:9px}.travel-memory-media{height:190px}.travel-memory-copy{padding:10px}.travel-memory-copy strong{font-size:13px}.travel-memory-copy p{font-size:11px}}
+@media(max-width:600px){.travel-memories-grid{grid-template-columns:1fr 1fr;gap:9px}.travel-memory-media{height:300px}.travel-memory-copy{padding:10px}.travel-memory-copy strong{font-size:13px}.travel-memory-copy p{font-size:11px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -874,7 +874,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   const {data,error}=await sb.from("jktour24_travel_memories").select("id,title,caption,media_type,media_url,created_at").eq("is_published",true).order("created_at",{ascending:false}).limit(60);
   if(error){root.innerHTML='<div class="travel-memories-empty"><strong>गैलरी अभी लोड नहीं हो पाई।</strong><p>कृपया कुछ देर बाद फिर देखें।</p></div>';return}
   if(!data||!data.length){root.innerHTML='<div class="travel-memories-empty"><div class="travel-memories-empty-icon">📸 🎬</div><strong>यात्राओं की यादें जल्द यहाँ होंगी</strong><p>JKTour24 की नई फोटो और वीडियो यहाँ सीधे देख सकेंगे।</p></div>';return}
-  root.innerHTML=data.map(x=>'<article class="travel-memory-card">'+(x.media_type==="video"?'<video class="travel-memory-media" src="'+esc(x.media_url)+'" controls playsinline preload="metadata"></video>':'<img class="travel-memory-media" src="'+esc(x.media_url)+'" alt="'+esc(x.title||"JKTour24 Travel Memory")+'" loading="lazy">')+'<div class="travel-memory-copy">'+(x.title?'<strong>'+esc(x.title)+'</strong>':'')+(x.caption?'<p>'+esc(x.caption)+'</p>':'')+'</div></article>').join("");
+  root.innerHTML=data.map(x=>'<article class="travel-memory-card">'+(x.media_type==="video"?'<video class="travel-memory-media memory-video" src="'+esc(x.media_url)+'" muted loop playsinline preload="metadata"></video><button class="memory-mute" type="button" aria-label="आवाज़ चालू करें">🔇</button>':'<img class="travel-memory-media" src="'+esc(x.media_url)+'" alt="'+esc(x.title||"JKTour24 Travel Memory")+'" loading="lazy">')+'<div class="travel-memory-copy">'+(x.title?'<strong>'+esc(x.title)+'</strong>':'')+(x.caption?'<p>'+esc(x.caption)+'</p>':'')+'</div></article>').join("");
+  root.querySelectorAll(".memory-video").forEach(v=>{v.addEventListener("click",()=>{if(v.paused){v.play().catch(()=>{});}else{v.pause();}});const b=v.parentElement.querySelector(".memory-mute");b.addEventListener("click",e=>{e.stopPropagation();v.muted=!v.muted;b.textContent=v.muted?"🔇":"🔊";b.setAttribute("aria-label",v.muted?"आवाज़ चालू करें":"आवाज़ बंद करें");});const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.35});io.observe(v);});
  }
  render();
 })();
