@@ -398,6 +398,49 @@
 <style>
 .upcoming-trips{max-width:1120px;margin:54px auto 34px;padding:0 18px}.upcoming-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}.upcoming-head h2{margin:0;color:#081a35;font-size:clamp(25px,4vw,35px);line-height:1.2}.upcoming-head p{margin:9px 0 0;color:#657184;line-height:1.55}.upcoming-swipe-hint{display:inline-block;margin-top:13px;padding:7px 12px;border-radius:999px;background:#fff4cf;border:1px solid #e6c56c;color:#8a6518;font-weight:900;font-size:13px;animation:swipeHint 1.8s ease-in-out infinite}@keyframes swipeHint{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}.upcoming-carousel-wrap{position:relative}.upcoming-carousel-wrap:after{content:"→";position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:#f3ce78;color:#081a35;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 4px 12px #0002;pointer-events:none}@media(max-width:600px){.upcoming-carousel-wrap:after{right:2px}}.upcoming-carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px}.upcoming-carousel::-webkit-scrollbar{display:none}.upcoming-card{flex:0 0 min(72vw,360px);scroll-snap-align:start;background:#fff;border:1px solid #e4d7ad;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #13244212}.upcoming-card-cover{height:190px;background-position:center;background-size:cover;background-repeat:no-repeat;display:flex;align-items:flex-end;padding:15px;color:#fff;position:relative}.upcoming-card-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,#06172ccc)}.upcoming-card-date{position:relative;z-index:1;background:#f6d27c;color:#081a35;border-radius:999px;padding:8px 12px;font-weight:900;font-size:12px;box-shadow:0 4px 12px #0003}.upcoming-card-body{padding:22px 18px 20px}.upcoming-card-body h3{margin:0 0 11px;color:#081a35;font-size:21px}.upcoming-card-body p{margin:0 0 18px;color:#687487;line-height:1.55}.upcoming-meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:21px}.upcoming-meta span{border:1px solid #eadfbf;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800;color:#344256;background:#fffaf0}.upcoming-price{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:2px}.upcoming-price strong{font-size:25px;color:#b07a05}.upcoming-price a{background:#e5b957;color:#081a35;text-decoration:none;font-weight:900;border-radius:10px;padding:9px 12px}.upcoming-empty{padding:20px;border:1px dashed #d7c58e;border-radius:16px;color:#657184;background:#fffdf8}.upcoming-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:1px solid #d9c58b;background:#fff;color:#081a35;width:40px;height:40px;border-radius:50%;font-size:24px;cursor:pointer;box-shadow:0 5px 15px #13244218}.upcoming-arrow.left{left:-8px}.upcoming-arrow.right{right:-8px}@media(max-width:600px){.upcoming-arrow{display:none}.upcoming-trips{padding:0 14px;margin-top:46px;margin-bottom:30px}.upcoming-head{margin-bottom:24px}.upcoming-card{flex-basis:82vw}.upcoming-card-body{padding:21px 17px 19px}}
 </style></style>
+
+<style id="jktour24-photo-package-cards-v6">
+/* Photo-first package cards: retain existing package content and booking links */
+#featured-package .tour-grid{max-width:760px;gap:26px}
+#featured-package .tour-card{position:relative;border:0;border-radius:25px;background:#fff;overflow:hidden;box-shadow:0 15px 38px rgba(7,26,53,.15)}
+#featured-package .tour-card:before{display:none}
+#featured-package .tour-cover{height:350px;min-height:350px;background-position:center 45%;border-radius:0}
+#featured-package .tour-cover:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(4,13,27,.05) 25%,rgba(4,13,27,.12) 48%,rgba(4,13,27,.76) 100%);pointer-events:none}
+#featured-package .tour-ribbon{z-index:2;left:18px;top:18px;border:0;border-radius:24px;padding:9px 14px;background:#f4c400;color:#171717;font-size:10px;letter-spacing:.7px}
+#featured-package .tour-duration{z-index:2;right:17px;bottom:17px;background:rgba(8,18,31,.72);border:1px solid rgba(255,255,255,.42);border-radius:24px;padding:9px 13px;font-size:12px}
+#featured-package .tour-content{padding:24px 24px 22px;background:#fff}
+#featured-package .tour-content .tour-kicker{font-size:10px;letter-spacing:1.2px;margin-bottom:7px}
+#featured-package .tour-content h2{font-size:clamp(22px,3vw,29px);line-height:1.22;margin-bottom:9px}
+#featured-package .tour-description{font-size:13px;line-height:1.6;margin-bottom:15px}
+#featured-package .destination-label{font-size:12px}
+#featured-package .destination-pills{gap:7px;margin-bottom:16px}
+#featured-package .destination-pills span{border-radius:20px;padding:7px 10px;font-size:11px}
+#featured-package .tour-includes{gap:8px;margin-bottom:16px}
+#featured-package .tour-includes>div{border-radius:12px;padding:11px 5px}
+#featured-package .tour-bottom{position:static;border:0;padding:0;margin:0;display:block;background:transparent;box-shadow:none}
+#featured-package .tour-bottom>div{position:absolute;z-index:3;left:18px;top:285px;display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;background:#f4c400;color:#171717;border-radius:30px;padding:9px 17px;box-shadow:0 5px 18px rgba(0,0,0,.22)}
+#featured-package .tour-bottom>div>.tour-price{order:1;color:#171717!important;font-size:23px!important;line-height:1.1;letter-spacing:-.4px}
+#featured-package .tour-bottom>div>small{order:2;color:#29220d!important;font-size:10px!important;line-height:1.2;font-weight:800}
+#featured-package .tour-price span{color:#171717}
+#featured-package .tour-bottom>.tour-cta{margin-top:2px;width:100%;min-height:50px;border-radius:12px;background:#e8b64e;border:0;font-size:14px}
+#featured-package .tour-feedback-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 14px}
+#featured-package .tour-feedback-actions a{font-size:11px;border-radius:20px;padding:8px 10px;background:#f5f6f8;border:1px solid #e5e7eb;text-decoration:none}
+#featured-package .review-book-now{margin:0 24px 22px;width:calc(100% - 48px);border-radius:12px}
+@media(max-width:520px){
+ #featured-package .tour-grid{gap:20px}
+ #featured-package .tour-card{border-radius:23px}
+ #featured-package .tour-cover{height:320px;min-height:320px}
+ #featured-package .tour-content{padding:21px 18px 18px}
+ #featured-package .tour-content h2{font-size:23px}
+ #featured-package .tour-bottom>div{top:258px;left:17px;padding:8px 15px}
+ #featured-package .tour-bottom>div>.tour-price{font-size:21px!important}
+ #featured-package .tour-duration{right:14px;bottom:14px;font-size:11px;padding:8px 11px}
+ #featured-package .tour-feedback-actions{padding:0 18px 13px}
+ #featured-package .review-book-now{margin:0 18px 18px;width:calc(100% - 36px)}
+}
+@media(prefers-reduced-motion:reduce){#featured-package .tour-card{transition:none}}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="brand"><img class="brand-logo" src="logo.svg" alt="JKTour24 logo"><div>JKTOUR24<small>TRAVEL MORE, WORRY LESS</small></div></div><a class="my-booking-shortcut" id="myBookingShortcut" href="booking-status.html" aria-label="मेरी बुकिंग देखें">🎫 <span>My Booking</span></a><button class="mobile-menu-toggle" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><nav class="nav" id="primary-navigation"><a href="#package">पैकेज</a><a href="booking.html?package=khatu">🚌 बस बुकिंग</a><a href="yatra-saathi.html">🧭 Yatra Saathi</a><a href="#itinerary">यात्रा कार्यक्रम</a><a href="#included">क्या शामिल है</a><a href="#contact">संपर्क</a></nav></header>
