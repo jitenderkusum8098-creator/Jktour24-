@@ -467,6 +467,17 @@
 @media(max-width:420px){.tour-feedback-actions{gap:7px;padding-left:14px!important;padding-right:14px!important}.tour-feedback-actions a{font-size:11px;min-height:44px;padding:8px 5px}.review-book-now{margin-left:14px!important;width:calc(100% - 28px)!important;margin-right:14px!important}}
 </style>
 
+<style id="travel-memories-gallery-style">
+.travel-memories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.travel-memory-card{border:1px solid #e6ddc9;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 8px 22px #071a3510}
+.travel-memory-media{display:block;width:100%;height:220px;object-fit:cover;background:#071a35}
+.travel-memory-card video{object-fit:contain}
+.travel-memory-copy{padding:13px 15px}
+.travel-memory-copy strong{display:block;color:#0b1b38;font-size:15px;margin-bottom:5px}
+.travel-memory-copy p{margin:0;color:#667085;font-size:13px;line-height:1.6;white-space:pre-wrap}
+@media(max-width:600px){.travel-memories-grid{grid-template-columns:1fr 1fr;gap:9px}.travel-memory-media{height:145px}.travel-memory-copy{padding:10px}.travel-memory-copy strong{font-size:13px}.travel-memory-copy p{font-size:11px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header class="top"><div class="brand"><img class="brand-logo" src="logo.svg" alt="JKTour24 logo"><div>JKTOUR24<small>TRAVEL MORE, WORRY LESS</small></div></div><a class="my-booking-shortcut" id="myBookingShortcut" href="booking-status.html" aria-label="मेरी बुकिंग देखें">🎫 <span>My Booking</span></a><button class="mobile-menu-toggle" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><nav class="nav" id="primary-navigation"><a href="#package">पैकेज</a><a href="booking.html?package=khatu">🚌 बस बुकिंग</a><a href="yatra-saathi.html">🧭 Yatra Saathi</a><a href="#itinerary">यात्रा कार्यक्रम</a><a href="#included">क्या शामिल है</a><a href="#contact">संपर्क</a></nav></header>
@@ -493,11 +504,7 @@
    <h2 id="travel-memories-title">❤️ Travel Memories</h2>
    <p>हमारी यात्राओं की खूबसूरत तस्वीरें और वीडियो — हर सफ़र की अपनी एक याद।</p>
   </div>
-  <div class="travel-memories-empty">
-   <div class="travel-memories-empty-icon" aria-hidden="true">📸 🎬</div>
-   <strong>यात्राओं की यादें यहाँ दिखाई देंगी</strong>
-   <p>JKTour24 की फोटो और वीडियो गैलरी जल्द यहाँ उपलब्ध होगी।</p>
-  </div>
+  <div id="travelMemoriesGrid" class="travel-memories-grid" aria-live="polite"><div class="travel-memories-empty"><div class="travel-memories-empty-icon" aria-hidden="true">📸 🎬</div><strong>यात्राओं की यादें लोड हो रही हैं…</strong><p>JKTour24 की फोटो और वीडियो गैलरी।</p></div></div>
  </div>
 </section>
 
@@ -853,6 +860,20 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(err){console.warn('JKTour24 offline support unavailable',err);});});}
+</script>
+<script>
+(function(){
+ const root=document.getElementById("travelMemoriesGrid");if(!root||!window.supabase)return;
+ const sb=window.supabase.createClient("https://whpsbuubyszcqtzwwinb.supabase.co","sb_publishable_hzgQGEVIMU5YKB1WXQaY5w_bsAgcm8S");
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function render(){
+  const {data,error}=await sb.from("jktour24_travel_memories").select("id,title,caption,media_type,media_url,created_at").eq("is_published",true).order("sort_order",{ascending:false}).limit(60);
+  if(error){root.innerHTML='<div class="travel-memories-empty"><strong>गैलरी अभी लोड नहीं हो पाई।</strong><p>कृपया कुछ देर बाद फिर देखें।</p></div>';return}
+  if(!data||!data.length){root.innerHTML='<div class="travel-memories-empty"><div class="travel-memories-empty-icon">📸 🎬</div><strong>यात्राओं की यादें जल्द यहाँ होंगी</strong><p>JKTour24 की नई फोटो और वीडियो यहाँ सीधे देख सकेंगे।</p></div>';return}
+  root.innerHTML=data.map(x=>'<article class="travel-memory-card">'+(x.media_type==="video"?'<video class="travel-memory-media" src="'+esc(x.media_url)+'" controls playsinline preload="metadata"></video>':'<img class="travel-memory-media" src="'+esc(x.media_url)+'" alt="'+esc(x.title||"JKTour24 Travel Memory")+'" loading="lazy">')+'<div class="travel-memory-copy">'+(x.title?'<strong>'+esc(x.title)+'</strong>':'')+(x.caption?'<p>'+esc(x.caption)+'</p>':'')+'</div></article>').join("");
+ }
+ render();
+})();
 </script>
 </body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
