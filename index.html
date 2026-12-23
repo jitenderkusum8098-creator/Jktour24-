@@ -1558,7 +1558,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  function hide(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  
  let coverAngle=-12,coverDragging=false,coverStartX=0,coverStartAngle=coverAngle,coverDragged=false;
- function paintCover(){open.style.transform='perspective(1100px) rotateY('+coverAngle+'deg) rotateX(1deg)';}
+ function paintCover(){open.style.setProperty('transform','perspective(1100px) rotateY('+coverAngle+'deg) rotateX(1deg)','important');}
  open.style.transformStyle='preserve-3d';
  open.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
@@ -1880,6 +1880,16 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  #teerth-passport-promo .passport-book-back-face strong{font-size:clamp(18px,5vw,25px)!important}
  #teerth-passport-promo .passport-book-back-face small{font-size:8px!important}
 }
+
+
+/* Ensure pointer-driven 360 rotation wins over earlier !important cover transforms */
+#teerth-passport-promo .passport-book-cover{
+ touch-action:pan-y!important;
+ transform-style:preserve-3d!important;
+ will-change:transform!important;
+ cursor:grab!important;
+}
+#teerth-passport-promo .passport-book-cover:active{cursor:grabbing!important}
 
 </style></body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
