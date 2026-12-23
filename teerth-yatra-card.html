@@ -385,9 +385,9 @@ function renderTourBook(d,selectedStateId,selectedCityId){
  const allPlaces=states.flatMap(st=>cities.filter(c=>c.state_id===st.id).flatMap(c=>places.filter(p=>p.city_id===c.id)));
  const totalStates=states.length,totalCities=cities.length,totalPlaces=allPlaces.length;
  const completed=allPlaces.filter(p=>placeStatus(p).total>0).length,remaining=Math.max(0,totalPlaces-completed),pct=totalPlaces?Math.round(completed/totalPlaces*100):0;
- const state=states.find(x=>String(x.id)===String(selectedStateId))||states[0];
- const stateCities=cities.filter(c=>String(c.state_id)===String(state.id));
- const city=stateCities.find(x=>String(x.id)===String(selectedCityId))||stateCities[0]||null;
+ const state=states.find(x=>String(x.id)===String(selectedStateId))||null;
+ const stateCities=state?cities.filter(c=>String(c.state_id)===String(state.id)):[];
+ const city=stateCities.find(x=>String(x.id)===String(selectedCityId))||null;
  const statePlaces=stateCities.flatMap(c=>places.filter(p=>String(p.city_id)===String(c.id)));
  const stateDone=statePlaces.filter(p=>placeStatus(p).total>0).length;
  const cityPlaces=city?places.filter(p=>String(p.city_id)===String(city.id)):[];
@@ -397,12 +397,12 @@ function renderTourBook(d,selectedStateId,selectedCityId){
  '<div class="india-completion-row"><div><b>✓ '+completed+'</b><small>पूरे किए</small></div><div><b>'+remaining+'</b><small>बाकी स्थल</small></div><strong>'+pct+'% पूरा</strong></div><div class="india-score-track"><i style="width:'+pct+'%"></i></div>';
  const stateCarousel='<div class="india-picker-title"><b>1. राज्य चुनें</b><small>राज्य पर टैप करें</small></div><div class="india-carousel" aria-label="राज्य चुनें">'+states.map(st=>{
   const cs=cities.filter(c=>String(c.state_id)===String(st.id)),ps=cs.flatMap(c=>places.filter(p=>String(p.city_id)===String(c.id))),done=ps.filter(p=>placeStatus(p).total>0).length;
-  return '<button type="button" class="india-choice '+(String(st.id)===String(state.id)?'active':'')+'" data-india-state="'+esc(String(st.id))+'"><span>📍 '+esc(st.state_name)+'</span><small>'+done+'/'+ps.length+' स्थल</small></button>';
+  return '<button type="button" class="india-choice '+(state&&String(st.id)===String(state.id)?'active':'')+'" data-india-state="'+esc(String(st.id))+'"><span>📍 '+esc(st.state_name)+'</span><small>'+done+'/'+ps.length+' स्थल</small></button>';
  }).join('')+'</div>';
- const cityCarousel=stateCities.length?'<div class="india-picker-title"><b>2. शहर चुनें</b><small>'+esc(state.state_name)+'</small></div><div class="india-carousel" aria-label="शहर चुनें">'+stateCities.map(ct=>{
+ const cityCarousel=state?(stateCities.length?'<div class="india-picker-title"><b>2. शहर चुनें</b><small>'+esc(state.state_name)+'</small></div><div class="india-carousel" aria-label="शहर चुनें">'+stateCities.map(ct=>{
   const ps=places.filter(p=>String(p.city_id)===String(ct.id)),done=ps.filter(p=>placeStatus(p).total>0).length;
   return '<button type="button" class="india-choice city-choice '+(city&&String(ct.id)===String(city.id)?'active':'')+'" data-india-city="'+esc(String(ct.id))+'"><span>🏙️ '+esc(ct.city_name)+'</span><small>'+done+'/'+ps.length+' स्थल</small></button>';
- }).join('')+'</div>':'<p class="india-empty">इस राज्य में अभी शहर नहीं जोड़े गए हैं।</p>';
+ }).join('')+'</div>':'<p class="india-empty">इस राज्य में अभी शहर नहीं जोड़े गए हैं।</p>'):'<p class="india-muted">शहर देखने के लिए पहले कोई राज्य चुनें।</p>';
  const placesPanel=city?'<div class="india-selected-heading"><div><span>3. घूमने की जगहें</span><b>'+esc(city.city_name)+'</b></div><strong>'+cityDone+'/'+cityPlaces.length+' पूरे</strong></div>'+
  (cityPlaces.length?'<div class="india-place-list">'+cityPlaces.map(place=>{
   const status=placeStatus(place),done=status.total>0;
