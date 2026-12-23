@@ -1671,5 +1671,55 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  #teerth-passport-promo .passport-book-cover:after{right:-11px!important;width:12px!important}
 }
 
+
+/* Photorealistic hardcover depth — stronger spine, page block and ground shadow */
+#teerth-passport-promo .passport-book-teaser-wrap{
+ perspective:1800px!important;
+ perspective-origin:50% 48%!important;
+}
+#teerth-passport-promo .passport-book-cover{
+ position:relative!important;
+ overflow:visible!important;
+ transform:perspective(1500px) rotateY(-17deg) rotateX(2deg) translateX(-5px)!important;
+ transform-style:preserve-3d!important;
+ background:
+  linear-gradient(90deg,#02050a 0%,#090d14 2%,#111923 5%,#07172a 11%,transparent 23%),
+  radial-gradient(ellipse at 72% 30%,#173d5c 0%,#0b2946 42%,#061326 100%)!important;
+ box-shadow:
+  inset 13px 0 18px #000d,
+  inset 2px 0 2px #d9b45d88,
+  inset 0 0 0 1px #f2d78a55,
+  2px 3px 0 #fff9e9,5px 6px 0 #d9c9a8,
+  8px 9px 0 #b39a6b,11px 13px 0 #80643a,
+  17px 22px 26px #07101dcc,
+  28px 34px 38px #07101e55!important;
+}
+#teerth-passport-promo .passport-book-cover:before{
+ left:12px!important;right:12px!important;top:12px!important;bottom:12px!important;
+ border:1px solid #e0bd68!important;
+ box-shadow:inset 0 0 0 2px #e0bd6822,0 0 10px #e0bd681c!important;
+}
+#teerth-passport-promo .passport-book-cover:after{
+ top:9px!important;right:-17px!important;bottom:9px!important;width:18px!important;
+ border:1px solid #b8a47a!important;border-left:0!important;
+ background:repeating-linear-gradient(to bottom,#fffdf5 0 2px,#d5c8aa 2px 3px,#f7efdc 3px 5px)!important;
+ box-shadow:4px 6px 10px #0008!important;
+ transform:translateZ(-2px)!important;
+}
+#teerth-passport-promo .passport-book-cover-glow{
+ opacity:.45!important;
+}
+@media(max-width:600px){
+ #teerth-passport-promo .passport-book-cover{
+  width:min(72vw,340px)!important;min-width:245px!important;
+  transform:perspective(1250px) rotateY(-14deg) rotateX(1.5deg) translateX(-3px)!important;
+  box-shadow:inset 10px 0 15px #000d,inset 2px 0 2px #d9b45d88,
+   inset 0 0 0 1px #f2d78a55,2px 2px 0 #fff9e9,4px 5px 0 #d9c9a8,
+   7px 8px 0 #b39a6b,10px 11px 0 #80643a,
+   14px 19px 23px #07101dcc,22px 28px 30px #07101e55!important;
+ }
+ #teerth-passport-promo .passport-book-cover:after{right:-14px!important;width:15px!important}
+}
+
 </style></body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
