@@ -411,9 +411,18 @@ function renderTourBook(d,selectedStateId,selectedCityId){
  host.innerHTML=stats+stateCarousel+cityCarousel+placesPanel;
  host.onclick=e=>{
   const stateButton=e.target.closest('[data-india-state]');
-  if(stateButton){renderTourBook(d,stateButton.getAttribute('data-india-state'));return;}
+  if(stateButton){
+   const nextState=stateButton.getAttribute('data-india-state');
+   const isSameState=String(nextState)===String(selectedStateId);
+   renderTourBook(d,isSameState?null:nextState,null);
+   return;
+  }
   const cityButton=e.target.closest('[data-india-city]');
-  if(cityButton)renderTourBook(d,state.id,cityButton.getAttribute('data-india-city'));
+  if(cityButton){
+   const nextCity=cityButton.getAttribute('data-india-city');
+   const isSameCity=String(nextCity)===String(selectedCityId);
+   renderTourBook(d,state.id,isSameCity?null:nextCity);
+  }
  };
 }
 function fillCard(d){currentPassport=d;const u=d.user||{},visits=d.visits||[],templeKey=v=>String(v.temple_key||v.temple_name||''),unique=new Set(visits.map(templeKey).filter(Boolean)),n=Math.min(100,unique.size);renderTourBook(d);const passportOwner=(u.full_name||'यात्री').trim();$('teerthBookOwner').querySelector('strong').textContent=passportOwner;$('bharatBookOwner').querySelector('strong').textContent=passportOwner;$('name').textContent=u.full_name||'यात्री';$('tourBookTitle').textContent=u.tour_book_title||'भारत दर्शन';$('tourBookTitleInput').value=u.tour_book_title||'भारत दर्शन';$('profileLine').textContent='उम्र: '+(u.age||'—')+' वर्ष';$('yatraId').textContent=u.yatra_id||'—';$('details').textContent='मोबाइल: '+(u.mobile||'—')+' · पता: '+(u.address||'—');updateBookSelection(localStorage.getItem('jktour24_selected_passport_book')||'teerth');$('historyStats').textContent='100 में गिने गए अलग-अलग तीर्थ स्थल: '+n+' · सत्यापित दर्शन/दोबारा दर्शन रिकॉर्ड: '+visits.length;const hist=$('history');hist.textContent='';if(!visits.length)hist.textContent='अभी कोई दर्शन सत्यापित नहीं है। यात्रा पूरी होने पर अधिकृत टीम रिकॉर्ड अपडेट करेगी।';else{const groups=new Map();visits.forEach(v=>{const k=templeKey(v);if(!k)return;if(!groups.has(k))groups.set(k,{name:v.temple_name||'तीर्थ स्थल',rows:[]});groups.get(k).rows.push(v)});[...groups.values()].forEach(g=>{const p=document.createElement('p');p.textContent='✓ '+g.name+' — '+g.rows.length+' बार दर्शन'+g.rows.map(v=>v.visited_on?' · '+v.visited_on:'').filter(Boolean).join('');hist.appendChild(p)});} $('loading').classList.add('hide');$('error').classList.add('hide');$('masterCard').classList.remove('hide');$('actions').classList.remove('hide');loadMissionData(visits).then(()=>{const done=allMissions.filter(m=>missionProgress(m,visits).done);$('awards').textContent=done.length?done.map(m=>'🏅 '+m.mission_title+' — मिशन पूरा').join(' · '):'अभी कोई मिशन पूरा होने का बैज दर्ज नहीं है।';}).catch(e=>{$('missionSummary').textContent='मिशन लोड नहीं हो सके: '+(e?.message||'सर्वर से डेटा नहीं मिला')+'। पेज Refresh करके फिर कोशिश करें।'});}
