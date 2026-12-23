@@ -2049,5 +2049,26 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  #teerth-passport-promo .passport-book-back-face .back-footer{font-size:7px!important}
 }
 
+
+/* Ensure all back-cover lettering is painted on the visible reverse face */
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ z-index:30!important;backface-visibility:visible!important;
+ transform:rotateY(180deg) translateZ(5px)!important;
+ color:#f5d98f!important;
+}
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face *{
+ visibility:visible!important;opacity:1!important;
+ backface-visibility:visible!important;color:inherit;
+}
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face .back-section-title,
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face .back-phone,
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face .back-address,
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face .back-founder,
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face .back-footer,
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face .back-tagline{
+ color:#f5d98f!important;
+}
+
 </style></body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
