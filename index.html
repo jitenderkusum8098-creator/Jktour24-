@@ -610,7 +610,6 @@ body.customer-yatra-modal-open{overflow:hidden}
  <div class="passport-book-teaser-wrap">
   <button type="button" class="passport-book-cover" id="openPilgrimBook" aria-label="मेरा तीर्थ यात्रा पासपोर्ट खोलें">
    <span class="passport-book-cover-glow"></span>
-   <span class="passport-book-spine" aria-hidden="true">JKTOUR24 · मेरा तीर्थ यात्रा पासपोर्ट</span>
    <span class="passport-book-back-face" aria-hidden="true"><span class="back-mark">✦</span><strong>JKTOUR24</strong><small>मेरा तीर्थ यात्रा पासपोर्ट</small><small>YOUR SACRED JOURNEY • YOUR MEMORIES</small></span>
    <span class="passport-book-cover-brand"><img src="logo.svg" alt=""> JKTOUR24</span>
    <span class="passport-book-cover-emblem">✦</span>
@@ -1938,58 +1937,6 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 #teerth-passport-promo .passport-book-cover.is-back>*:not(.passport-book-back-face){visibility:hidden!important;opacity:0!important}
 #teerth-passport-promo .passport-book-cover:not(.is-back)>:not(.passport-book-back-face){visibility:visible!important;opacity:1!important}
 
-
-/* Premium A5 hardback finish inspired by the supplied reference photo */
-#teerth-passport-promo .passport-book-teaser-wrap{perspective:1800px!important;perspective-origin:48% 48%!important}
-#teerth-passport-promo .passport-book-cover{
- position:relative!important;isolation:isolate!important;overflow:visible!important;
- width:min(78vw,370px)!important;min-width:255px!important;aspect-ratio:.78!important;
- padding:30px 22px 28px 34px!important;border:1px solid #d9b45d!important;
- border-left:0!important;border-radius:4px 7px 7px 4px!important;
- background:linear-gradient(90deg,#020407b8 0,#11192355 4%,transparent 13%),radial-gradient(ellipse at 68% 25%,#1a4261 0%,#0b2a49 45%,#06162b 100%)!important;
- box-shadow:inset 0 0 0 1px #f3d78a55,inset 8px 0 15px #0009,
- 2px 2px 0 #fff8e4,4px 4px 0 #d8c7a4,7px 7px 0 #a98f5d,
- 10px 11px 0 #73552a,15px 20px 27px #07101dcc,25px 30px 40px #07101e66!important;
- transform-style:preserve-3d!important;
-}
-#teerth-passport-promo .passport-book-spine{
- position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:9%!important;z-index:6!important;
- display:flex!important;align-items:center!important;justify-content:center!important;padding:12px 2px!important;box-sizing:border-box!important;
- border-right:1px solid #d8b45e!important;border-radius:4px 0 0 4px!important;
- background:linear-gradient(90deg,#020407 0%,#171a1e 34%,#080b10 72%,#030508 100%)!important;
- box-shadow:inset -3px 0 5px #000a,inset 1px 0 1px #ffffff25,2px 0 3px #0007!important;
- color:#e7c778!important;font-size:clamp(7px,1.25vw,10px)!important;font-weight:800!important;letter-spacing:1.5px!important;
- writing-mode:vertical-rl!important;transform:rotate(180deg) translateZ(3px)!important;text-align:center!important;pointer-events:none!important;
-}
-#teerth-passport-promo .passport-book-cover:before{
- inset:11px 11px 11px 10px!important;border:1px solid #e0bd68!important;border-radius:2px 4px 4px 2px!important;
- box-shadow:inset 0 0 0 2px #e0bd6818!important;
-}
-#teerth-passport-promo .passport-book-cover:after{
- content:""!important;position:absolute!important;z-index:-1!important;top:8px!important;right:-17px!important;bottom:8px!important;width:17px!important;
- border:1px solid #b9a57b!important;border-left:0!important;border-radius:0 4px 4px 0!important;
- background:repeating-linear-gradient(to bottom,#fffdf5 0 2px,#c8b995 2px 2.8px,#f7efd9 2.8px 4.4px,#d9c9a7 4.4px 5px)!important;
- box-shadow:3px 4px 6px #0008,7px 8px 12px #0005!important;transform:translateZ(-2px)!important;
-}
-#teerth-passport-promo .passport-book-cover-brand,#teerth-passport-promo .passport-book-cover-emblem,
-#teerth-passport-promo .passport-book-cover-kicker,#teerth-passport-promo .passport-book-cover strong,
-#teerth-passport-promo .passport-book-cover-sub,#teerth-passport-promo .passport-book-cover-bottom{
- position:relative!important;z-index:3!important;
-}
-#teerth-passport-promo .passport-book-cover-brand{margin-left:10px!important}
-#teerth-passport-promo .passport-book-cover strong{font-size:clamp(23px,5.2vw,32px)!important;text-shadow:0 2px 3px #0009!important}
-#teerth-passport-promo .passport-book-cover.is-back .passport-book-spine{visibility:hidden!important;opacity:0!important}
-#teerth-passport-promo .passport-book-back-face{
- border:1px solid #d9b45d!important;border-left:0!important;border-radius:3px 6px 6px 3px!important;
- background:radial-gradient(ellipse at 70% 25%,#173d5b 0%,#0b2946 48%,#061326 100%)!important;
- box-shadow:inset 0 0 0 5px #d8b65b22,inset 8px 0 15px #0009,2px 2px 0 #fff8e4,5px 5px 0 #cdbb92,8px 8px 0 #927345!important;
-}
-@media(max-width:600px){
- #teerth-passport-promo .passport-book-cover{width:min(80vw,370px)!important;min-width:250px!important;padding:24px 17px 24px 30px!important}
- #teerth-passport-promo .passport-book-spine{width:9%!important;font-size:7px!important;letter-spacing:1px!important}
- #teerth-passport-promo .passport-book-cover:after{right:-14px!important;width:14px!important}
- #teerth-passport-promo .passport-book-cover-brand{margin-left:7px!important}
-}
 
 </style></body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
