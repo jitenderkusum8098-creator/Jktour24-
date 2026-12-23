@@ -652,15 +652,13 @@ body.customer-yatra-modal-open{overflow:hidden}
  <div class="passport-book-modal" id="pilgrimBookModal" aria-hidden="true">
   <button type="button" class="passport-book-close" id="closePilgrimBook" aria-label="बंद करें">×</button>
   <div class="passport-book-modal-heading"><span>JKTOUR24 • DIGITAL PILGRIMAGE PASSPORT</span><small id="pilgrimBookPageCount">कवर</small></div>
-  <div class="passport-book-picker" id="passportBookPicker" aria-label="पासपोर्ट किताब चुनें">
-   <button type="button" class="passport-book-choice is-active" data-book-choice="pilgrim" aria-pressed="true">
-    <span class="choice-cover pilgrim-choice-cover"><b>✦ JKTOUR24 ✦</b><strong>मेरा तीर्थ<br>यात्रा पासपोर्ट</strong><small>श्रद्धा • दर्शन • उपलब्धियाँ</small></span>
-    <span class="choice-label">🛕 तीर्थ यात्रा</span>
-   </button>
-   <button type="button" class="passport-book-choice" data-book-choice="india" aria-pressed="false">
-    <span class="choice-cover india-choice-cover"><b>✦ JKTOUR24 ✦</b><span class="choice-india-mark">🇮🇳</span><strong>भारत दर्शन</strong><small>शहर • स्थल • यादें</small></span>
-    <span class="choice-label">🇮🇳 भारत दर्शन</span>
-   </button>
+  <div class="passport-book-carousel-nav" aria-label="किताब बदलें">
+   <button type="button" id="passportBookCarouselPrev" aria-label="पिछली किताब">‹</button>
+   <div class="passport-book-carousel-dots">
+    <button type="button" class="is-active" data-book-choice="pilgrim" aria-label="मेरा तीर्थ यात्रा पासपोर्ट" aria-pressed="true"></button>
+    <button type="button" data-book-choice="india" aria-label="भारत दर्शन" aria-pressed="false"></button>
+   </div>
+   <button type="button" id="passportBookCarouselNext" aria-label="अगली किताब">›</button>
   </div>
   <div class="passport-book-scene">
    <div class="passport-book-object" id="pilgrimBookObject">
@@ -1567,19 +1565,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 }
 @media(prefers-reduced-motion:reduce){#teerth-passport-promo .passport-book-cover,#teerth-passport-promo .passport-book-cover-inside{transition:none}}
 </style>
-<style id="jktour24-two-passport-carousel">
-#teerth-passport-promo .passport-book-picker{width:min(96vw,520px);display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:5px 4px 9px;scrollbar-width:thin;scrollbar-color:#cba653 #14263d}
-#teerth-passport-promo .passport-book-choice{flex:0 0 min(42vw,190px);min-width:145px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px;border:1px solid #8d713e;border-radius:12px;background:#10243b;color:#f4d58c;cursor:pointer;scroll-snap-align:center;opacity:.72;transition:transform .2s,border-color .2s,opacity .2s,box-shadow .2s}
-#teerth-passport-promo .passport-book-choice.is-active{opacity:1;border:2px solid #f0cf79;box-shadow:0 0 0 2px #e5c16a33,0 7px 18px #0006;transform:translateY(-2px)}
-#teerth-passport-promo .choice-cover{width:100%;aspect-ratio:148/190;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.2vh,10px);padding:10px;border:1px solid #e2c16b;border-left:6px solid #080b10;border-radius:3px 7px 7px 3px;box-shadow:3px 3px 0 #f5ecd6,5px 5px 0 #b49a68;background:radial-gradient(ellipse at 75% 25%,#173b58,#06152b 75%);text-align:center}
-#teerth-passport-promo .choice-cover b{font-size:9px;letter-spacing:1.4px;color:#f5d98c}
-#teerth-passport-promo .choice-cover strong{font-size:clamp(14px,3.5vw,19px);line-height:1.35;color:#ffe5a1}
-#teerth-passport-promo .choice-cover small{font-size:8px;line-height:1.5;color:#e9dfc7}
-#teerth-passport-promo .choice-india-mark{font-size:25px;line-height:1.1}
-#teerth-passport-promo .india-choice-cover{background:radial-gradient(ellipse at 75% 25%,#28506a,#0a1a30 75%),linear-gradient(135deg,#0b1b32,#153d55);border-color:#e7c66f}
-#teerth-passport-promo .choice-label{font-size:11px;font-weight:900;white-space:nowrap}
-#teerth-passport-promo .passport-book-modal-heading{margin-bottom:-3px}
-@media(max-width:600px){#teerth-passport-promo .passport-book-picker{width:94vw;gap:9px}#teerth-passport-promo .passport-book-choice{flex-basis:42vw;min-width:135px;padding:6px}#teerth-passport-promo .choice-label{font-size:10px}}
+<style id="jktour24-single-book-carousel">
+#teerth-passport-promo .passport-book-carousel-nav{display:flex;align-items:center;justify-content:center;gap:20px;width:min(92vw,420px);margin:-4px auto -5px}
+#teerth-passport-promo .passport-book-carousel-nav>button{width:36px;height:36px;border:1px solid #cba653;border-radius:50%;background:#10243b;color:#f5d98c;font-size:27px;line-height:1;cursor:pointer}
+#teerth-passport-promo .passport-book-carousel-dots{display:flex;align-items:center;gap:10px}
+#teerth-passport-promo .passport-book-carousel-dots button{width:9px;height:9px;padding:0;border:1px solid #e5c16a;border-radius:50%;background:transparent}
+#teerth-passport-promo .passport-book-carousel-dots button.is-active{width:24px;border-radius:8px;background:#f0cf79}
+#teerth-passport-promo .passport-book-scene{touch-action:pan-y}
+@media(max-width:600px){#teerth-passport-promo .passport-book-carousel-nav{margin:0 auto -4px}}
 </style>
 <style id="jktour24-passport-mission-grid-fix">
 /* Let generated mission pages become direct two-column book-grid items. */
@@ -1592,21 +1585,24 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  let spread=0;
  let selectedBook='pilgrim';
  const bookChoices=[...modal.querySelectorAll('[data-book-choice]')];
+ const carouselPrev=document.getElementById('passportBookCarouselPrev'),carouselNext=document.getElementById('passportBookCarouselNext');
  const coverTitle=cover.querySelector('strong'),coverSub=cover.querySelector('small'),openLabel=cover.querySelector('.passport-book-open-label');
  function selectBook(type){
   selectedBook=type;spread=0;
   bookChoices.forEach(btn=>{const active=btn.dataset.bookChoice===type;btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active));});
   if(type==='india'){
    count.textContent='भारत दर्शन';progress.textContent='भारत दर्शन';
-   coverTitle.innerHTML='भारत<br>दर्शन';coverSub.textContent='शहर • दर्शनीय स्थल • भारत की यादें';openLabel.textContent='अपनी भारत यात्रा खोलें →';
-   next.textContent='भारत दर्शन खोलें →';
+   coverTitle.innerHTML='भारत<br>दर्शन';coverSub.textContent='शहर • दर्शनीय स्थल • भारत की यादें';openLabel.textContent='भारत दर्शन खोलें →';
   }else{
    count.textContent='कवर';progress.textContent='कवर';
    coverTitle.innerHTML='मेरा तीर्थ<br>यात्रा पासपोर्ट';coverSub.textContent='YOUR SACRED JOURNEY • YOUR MEMORIES';openLabel.textContent='पन्ने खोलें →';
   }
   render();
  }
+ function changeBook(direction){selectBook(selectedBook==='pilgrim'?(direction>0?'india':'india'):(direction>0?'pilgrim':'pilgrim'));}
  bookChoices.forEach(btn=>btn.addEventListener('click',()=>selectBook(btn.dataset.bookChoice)));
+ carouselPrev?.addEventListener('click',()=>changeBook(-1));
+ carouselNext?.addEventListener('click',()=>changeBook(1));
  let missionData=[];
  const missionHost=document.getElementById('passportMissionPages');
  const safeText=value=>String(value??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -1676,7 +1672,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  modal.addEventListener('click',e=>{if(e.target===modal)hide()});
  document.addEventListener('keydown',e=>{if(!modal.classList.contains('is-open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
  let sx=0,sy=0;book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
- book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){if(dx<0)next.click();else prev.click()}},{passive:true});
+ book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){if(spread===0){changeBook(dx<0?1:-1)}else if(dx<0)next.click();else prev.click()}},{passive:true});
  render();
 })();
 </script>
