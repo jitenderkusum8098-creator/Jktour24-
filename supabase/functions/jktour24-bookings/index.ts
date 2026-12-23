@@ -4,12 +4,27 @@ const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"au
 const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:cors});
 const url=Deno.env.get("SUPABASE_URL")!, serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, anonKey=Deno.env.get("SUPABASE_ANON_KEY")!;
 const db=createClient(url,serviceKey);
+const adminPassportHash=async(password:string,salt:string)=>{
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:150000,hash:"SHA-256"},key,256);
+ return Array.from(new Uint8Array(bits)).map(x=>x.toString(16).padStart(2,"0")).join("");
+};
+
  const bounded=(v:any,n=300)=>String(v??"").trim().slice(0,n);
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return json({error:"POST required"},405);
  let body:Record<string,any>;try{body=await req.json()}catch{return json({error:"Invalid JSON"},400)}
 
+ if(body.action==="public_tour_catalog"){
+  const [{data:states,error:se},{data:cities,error:ce},{data:places,error:pe}]=await Promise.all([
+   db.from("jktour24_tour_states").select("id,state_name,sort_order").eq("active",true).order("sort_order"),
+   db.from("jktour24_tour_cities").select("id,state_id,city_name,sort_order").eq("active",true).order("sort_order"),
+   db.from("jktour24_tour_places").select("id,city_id,place_type,description,sort_order,jktour24_shared_places(display_name)").eq("active",true).order("sort_order")
+  ]);
+  if(se||ce||pe)return json({error:"भारत दर्शन सूची लोड नहीं हो पाई।"},500);
+  return json({states:states||[],cities:cities||[],places:places||[]});
+ }
  const razorpayKeyId=Deno.env.get("RAZORPAY_KEY_ID")||"", razorpayKeySecret=Deno.env.get("RAZORPAY_KEY_SECRET")||"";
  const razorpayAuth="Basic "+btoa(razorpayKeyId+":"+razorpayKeySecret);
  if(body.action==="create_payment_order"){
@@ -621,6 +636,177 @@ Deno.serve(async(req:Request)=>{
  }
 
  // Teerth Passport customer authentication. Legacy hashes are PBKDF2-SHA256, 150000 iterations.
+ const adminContext=async()=>{
+  const authHeader=req.headers.get("Authorization")||"";
+  if(!authHeader.startsWith("Bearer "))return {error:json({error:"Admin login required"},401)};
+  const auth=createClient(url,anonKey,{global:{headers:{Authorization:authHeader}}});
+  const {data,error}=await auth.auth.getUser();
+  if(error||!data.user||data.user.app_metadata?.role!=="admin")return {error:json({error:"Admin permission required"},403)};
+  return {user:data.user};
+ };
+ const isAdminAction=String(body.action||"").startsWith("admin_passport_")||String(body.action||"").startsWith("admin_teerth_")||String(body.action||"").startsWith("admin_tour_");
+ if(isAdminAction){
+  const ctx=await adminContext();if(ctx.error)return ctx.error;
+  if(body.action==="admin_passport_dashboard"){
+   const [{data:users,error:ue},{data:visits,error:ve},{data:missions,error:me},{data:mandirs,error:te},{data:tourVisits,error:tve}]=await Promise.all([
+    db.from("jktour24_teerth_passport_users").select("id,yatra_id,full_name,mobile,created_at").order("created_at",{ascending:false}).limit(5000),
+    db.from("jktour24_teerth_passport_visits").select("id,user_id,temple_key,temple_name,mission_key,visited_on,verified,created_at").limit(20000),
+    db.from("jktour24_teerth_missions").select("id,mission_key,mission_title,description,icon,active,padav_order").order("padav_order",{ascending:true}),
+    db.from("jktour24_teerth_mandirs").select("id,mission_key,mission_title,temple_name,location,sort_order,active").order("sort_order",{ascending:true}),
+    db.from("jktour24_tourism_passport_visits").select("id,user_id,tour_place_id,shared_place_id,visited_on,verified,created_at").limit(30000)
+   ]);
+   if(ue||ve||me||te||tve)return json({error:"तीर्थ और भारत दर्शन पासपोर्ट डेटा लोड नहीं हो पाया।"},500);
+   return json({users:users||[],visits:visits||[],missions:missions||[],mandirs:mandirs||[],tour_visits:tourVisits||[]});
+  }
+  if(body.action==="admin_passport_create"){
+   const u=body.user||{},fullName=bounded(u.full_name,120),mobile=String(u.mobile||"").replace(/\\D/g,""),age=Number(u.age),address=bounded(u.address,500),keys=Array.isArray(body.mission_keys)?[...new Set(body.mission_keys.map((x:any)=>bounded(x,100)).filter(Boolean))]:[];
+   if(fullName.length<2||!/^[0-9]{10}$/.test(mobile)||!Number.isInteger(age)||age<1||age>120||address.length<4||!keys.length)return json({error:"नाम, सही मोबाइल, उम्र, पता और कम-से-कम एक मिशन चुनें।"},400);
+   const {data:existing,error:lookupError}=await db.from("jktour24_teerth_passport_users").select("id").eq("mobile",mobile).maybeSingle();
+   if(lookupError)return json({error:"मोबाइल जाँच नहीं हो पाई।"},500);
+   if(existing)return json({error:"इस मोबाइल नंबर से पासपोर्ट पहले से बना है।"},409);
+   const {data:missions,error:missionError}=await db.from("jktour24_teerth_missions").select("mission_key,mission_title").in("mission_key",keys).eq("active",true);
+   if(missionError||!missions||missions.length!==keys.length)return json({error:"चुने गए मिशनों में कोई निष्क्रिय या उपलब्ध नहीं है।"},400);
+   const {data:temples,error:templeError}=await db.from("jktour24_teerth_mandirs").select("id,mission_key,temple_name").in("mission_key",keys).eq("active",true);
+   if(templeError)return json({error:"मिशन के मंदिर लोड नहीं हो पाए।"},500);
+   const salt=crypto.randomUUID()+crypto.randomUUID(),passwordHash=await adminPassportHash(mobile,salt),yatraId="JKT-YT-"+crypto.randomUUID().replace(/-/g,"").slice(0,8).toUpperCase();
+   const {data:user,error:userError}=await db.from("jktour24_teerth_passport_users").insert({yatra_id:yatraId,full_name:fullName,age,mobile,address,password_salt:salt,password_hash:passwordHash}).select("id,yatra_id,full_name,age,mobile,address,created_at").single();
+   if(userError)return json({error:"पासपोर्ट नहीं बन पाया। मोबाइल पहले से उपयोग में हो सकता है।"},409);
+   if((temples||[]).length){
+    const rows=temples.map((t:any)=>({user_id:user.id,temple_key:t.id,temple_name:t.temple_name,mission_key:t.mission_key,verified:false,notes:"Admin द्वारा पासपोर्ट बनाते समय मिशन में जोड़ा गया"}));
+    const {error:visitError}=await db.from("jktour24_teerth_passport_visits").insert(rows);
+    if(visitError){await db.from("jktour24_teerth_passport_users").delete().eq("id",user.id);return json({error:"मिशन के मंदिर पासपोर्ट में जोड़ नहीं पाए। पासपोर्ट सेव नहीं किया गया।"},500);}
+   }
+   return json({ok:true,user,initial_password:mobile,mission_count:missions.length,temple_count:(temples||[]).length},201);
+  }
+  if(body.action==="admin_passport_verify_visit"){
+   const v=body.visit||{},userId=bounded(v.user_id,64),templeId=bounded(v.temple_id,64),missionKey=bounded(v.mission_key,120),visitedOn=bounded(v.visited_on,10);
+   if(!userId||!templeId||!missionKey||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(visitedOn))return json({error:"यात्री, मंदिर और दर्शन की तारीख सही भरें।"},400);
+   const [{data:user},{data:temple}]=await Promise.all([
+    db.from("jktour24_teerth_passport_users").select("id").eq("id",userId).maybeSingle(),
+    db.from("jktour24_teerth_mandirs").select("id,mission_key,temple_name").eq("id",templeId).eq("active",true).maybeSingle()
+   ]);
+   if(!user||!temple||temple.mission_key!==missionKey)return json({error:"यात्री या सक्रिय मंदिर नहीं मिला।"},404);
+   const {data:existing,error:lookupError}=await db.from("jktour24_teerth_passport_visits").select("id").eq("user_id",userId).eq("temple_key",templeId).maybeSingle();
+   if(lookupError)return json({error:"पुराना दर्शन रिकॉर्ड जाँच नहीं हो पाया।"},500);
+   const values={temple_key:templeId,temple_name:temple.temple_name,mission_key:missionKey,visited_on:visitedOn,verified:true,verified_by:ctx.user.email||ctx.user.id,verified_at:new Date().toISOString(),notes:bounded(v.notes,500)};
+   const result=existing?await db.from("jktour24_teerth_passport_visits").update(values).eq("id",existing.id).select("id").single():await db.from("jktour24_teerth_passport_visits").insert({user_id:userId,...values}).select("id").single();
+   if(result.error)return json({error:"दर्शन सत्यापित नहीं हो पाया।"},500);
+   return json({ok:true,id:result.data.id});
+  }
+  if(body.action==="admin_passport_unverify_visit"){
+   const id=bounded(body.id,64);if(!id)return json({error:"दर्शन रिकॉर्ड नहीं मिला।"},400);
+   const {data,error}=await db.from("jktour24_teerth_passport_visits").update({verified:false,verified_by:ctx.user.email||ctx.user.id,verified_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+   if(error||!data)return json({error:"दर्शन सत्यापन हटाया नहीं जा सका।"},500);
+   return json({ok:true});
+  }
+  if(body.action==="admin_passport_verify_tour_visit"){
+   const v=body.visit||{},userId=bounded(v.user_id,64),placeId=bounded(v.tour_place_id,64),visitedOn=bounded(v.visited_on,10);
+   if(!userId||!placeId||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(visitedOn))return json({error:"यात्री, पर्यटन स्थल और तारीख सही भरें।"},400);
+   const [{data:user},{data:place}]=await Promise.all([
+    db.from("jktour24_teerth_passport_users").select("id").eq("id",userId).maybeSingle(),
+    db.from("jktour24_tour_places").select("id,shared_place_id").eq("id",placeId).eq("active",true).maybeSingle()
+   ]);
+   if(!user||!place)return json({error:"यात्री या सक्रिय पर्यटन स्थल नहीं मिला।"},404);
+   const {data:existing,error:lookupError}=await db.from("jktour24_tourism_passport_visits").select("id").eq("user_id",userId).eq("tour_place_id",placeId).eq("visited_on",visitedOn).maybeSingle();
+   if(lookupError)return json({error:"इस तारीख का रिकॉर्ड जाँच नहीं हो पाया।"},500);
+   if(existing)return json({error:"इस जगह की इस तारीख की यात्रा पहले से दर्ज है।"},409);
+   const {data:record,error}=await db.from("jktour24_tourism_passport_visits").insert({user_id:userId,tour_place_id:placeId,shared_place_id:place.shared_place_id,visited_on:visitedOn,verified:true,verified_at:new Date().toISOString(),verified_by:ctx.user.email||ctx.user.id,notes:"Admin द्वारा सत्यापित"}).select("id").single();
+   if(error||!record)return json({error:"भारत दर्शन सत्यापित नहीं हो पाया।"},500);
+   return json({ok:true,id:record.id});
+  }
+  if(body.action==="admin_passport_unverify_tour_visit"){
+   const id=bounded(body.id,64);if(!id)return json({error:"भारत दर्शन रिकॉर्ड नहीं मिला।"},400);
+   const {data,error}=await db.from("jktour24_tourism_passport_visits").update({verified:false,verified_at:new Date().toISOString(),verified_by:ctx.user.email||ctx.user.id}).eq("id",id).select("id").maybeSingle();
+   if(error||!data)return json({error:"भारत दर्शन का सत्यापन हटाया नहीं जा सका।"},500);
+   return json({ok:true});
+  }
+  if(body.action==="admin_tour_catalog"){
+   const [{data:states,error:se},{data:cities,error:ce},{data:places,error:pe},{data:missions,error:me},{data:mandirs,error:te}]=await Promise.all([
+    db.from("jktour24_tour_states").select("*").order("sort_order"),
+    db.from("jktour24_tour_cities").select("*").order("sort_order"),
+    db.from("jktour24_tour_places").select("*,jktour24_shared_places(id,display_name,normalized_name)").order("sort_order"),
+    db.from("jktour24_teerth_missions").select("*").order("padav_order"),
+    db.from("jktour24_teerth_mandirs").select("id,mission_key,mission_title,temple_name,location,sort_order,active,shared_place_id").order("sort_order")
+   ]);
+   if(se||ce||pe||me||te)return json({error:"बुक मैनेजमेंट डेटा लोड नहीं हो पाया।"},500);
+   return json({states:states||[],cities:cities||[],places:places||[],missions:missions||[],mandirs:mandirs||[]});
+  }
+  if(body.action==="admin_tour_save_state"){
+   const s=body.state||{},id=bounded(s.id,64),name=bounded(s.state_name,100);
+   if(name.length<2)return json({error:"राज्य का नाम लिखें।"},400);
+   const values={state_name:name,sort_order:Math.max(1,Math.floor(Number(s.sort_order)||1)),active:s.active!==false,updated_at:new Date().toISOString()};
+   const result=id?await db.from("jktour24_tour_states").update(values).eq("id",id).select("*").single():await db.from("jktour24_tour_states").insert(values).select("*").single();
+   if(result.error)return json({error:result.error.code==="23505"?"यह राज्य पहले से मौजूद है।":"राज्य सेव नहीं हुआ।"},409);
+   return json({state:result.data});
+  }
+  if(body.action==="admin_tour_save_city"){
+   const c=body.city||{},id=bounded(c.id,64),stateId=bounded(c.state_id,64),name=bounded(c.city_name,120);
+   if(!stateId||name.length<2)return json({error:"राज्य चुनें और शहर का नाम लिखें।"},400);
+   const {data:state}=await db.from("jktour24_tour_states").select("id").eq("id",stateId).maybeSingle();if(!state)return json({error:"राज्य नहीं मिला।"},404);
+   const values={state_id:stateId,city_name:name,sort_order:Math.max(1,Math.floor(Number(c.sort_order)||1)),active:c.active!==false,updated_at:new Date().toISOString()};
+   const result=id?await db.from("jktour24_tour_cities").update(values).eq("id",id).select("*").single():await db.from("jktour24_tour_cities").insert(values).select("*").single();
+   if(result.error)return json({error:result.error.code==="23505"?"यह शहर इस राज्य में पहले से मौजूद है।":"शहर सेव नहीं हुआ।"},409);
+   return json({city:result.data});
+  }
+  if(body.action==="admin_tour_save_place"){
+   const p=body.place||{},id=bounded(p.id,64),cityId=bounded(p.city_id,64),name=bounded(p.place_name,180),type=bounded(p.place_type,20)||"tourist";
+   if(!cityId||name.length<2||!["tourist","temple","fort","nature","museum","other"].includes(type))return json({error:"शहर, जगह का नाम और सही प्रकार चुनें।"},400);
+   const {data:city}=await db.from("jktour24_tour_cities").select("id").eq("id",cityId).maybeSingle();if(!city)return json({error:"शहर नहीं मिला।"},404);
+   const normalized=name.normalize("NFKC").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu," ").trim().replace(/\\s+/g," ");
+   const {data:shared,error:sharedError}=await db.from("jktour24_shared_places").upsert({normalized_name:normalized,display_name:name,updated_at:new Date().toISOString()},{onConflict:"normalized_name"}).select("id").single();
+   if(sharedError||!shared)return json({error:"साझा जगह की पहचान सेव नहीं हुई।"},500);
+   const values={city_id:cityId,shared_place_id:shared.id,place_type:type,description:bounded(p.description,1000),sort_order:Math.max(1,Math.floor(Number(p.sort_order)||1)),active:p.active!==false,updated_at:new Date().toISOString()};
+   const result=id?await db.from("jktour24_tour_places").update(values).eq("id",id).select("*,jktour24_shared_places(id,display_name)").single():await db.from("jktour24_tour_places").insert(values).select("*,jktour24_shared_places(id,display_name)").single();
+   if(result.error)return json({error:result.error.code==="23505"?"यह जगह इस शहर में पहले से मौजूद है।":"पर्यटन स्थल सेव नहीं हुआ।"},409);
+   return json({place:result.data});
+  }
+  if(body.action==="admin_tour_archive"){
+   const kind=bounded(body.kind,12),id=bounded(body.id,64);if(!id||!["state","city","place"].includes(kind))return json({error:"सही रिकॉर्ड चुनें।"},400);
+   const table=kind==="state"?"jktour24_tour_states":kind==="city"?"jktour24_tour_cities":"jktour24_tour_places";
+   const {data,error}=await db.from(table).update({active:false,updated_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+   if(error||!data)return json({error:"रिकॉर्ड निष्क्रिय नहीं हुआ।"},500);
+   return json({ok:true});
+  }
+  if(body.action==="admin_teerth_save_mission"){
+   const m=body.mission||{},key=bounded(m.mission_key,100),title=bounded(m.mission_title,160);
+   if(!/^[a-z0-9][a-z0-9_-]{1,99}$/i.test(key)||title.length<2)return json({error:"Mission key और नाम सही भरें।"},400);
+   const padavOrder=Math.max(1,Math.floor(Number(m.padav_order)||0));
+   const {data:old,error:oe}=await db.from("jktour24_teerth_missions").select("id").eq("mission_key",key).maybeSingle();
+   if(oe)return json({error:"मिशन जाँच नहीं हो पाया।"},500);
+   const {data:duplicate,error:de}=await db.from("jktour24_teerth_missions").select("mission_key,mission_title").eq("padav_order",padavOrder).neq("mission_key",key).maybeSingle();
+   if(de)return json({error:"पड़ाव नंबर जाँच नहीं हो पाया।"},500);
+   if(duplicate)return json({error:"पड़ाव नंबर "+padavOrder+" पहले से "+duplicate.mission_title+" को दिया गया है। दूसरा नंबर चुनें।"},409);
+   const values={mission_key:key,mission_title:title,description:bounded(m.description,1000),icon:bounded(m.icon,12)||"🛕",active:m.active!==false,padav_order:padavOrder,updated_at:new Date().toISOString()};
+   const result=old?await db.from("jktour24_teerth_missions").update(values).eq("mission_key",key).select("*").single():await db.from("jktour24_teerth_missions").insert(values).select("*").single();
+   if(result.error)return json({error:"मिशन सेव नहीं हो पाया।"},500);
+   return json({ok:true,mission:result.data});
+  }
+  if(body.action==="admin_teerth_save_mandir"){
+   const t=body.temple||{},id=bounded(t.id,64),missionKey=bounded(t.mission_key,100),name=bounded(t.temple_name,180);
+   if(!missionKey||name.length<2)return json({error:"मिशन और मंदिर का नाम सही भरें।"},400);
+   const {data:mission,error:me}=await db.from("jktour24_teerth_missions").select("mission_key,mission_title").eq("mission_key",missionKey).maybeSingle();
+   if(me||!mission)return json({error:"मिशन नहीं मिला।"},404);
+   const normalized=name.normalize("NFKC").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu," ").trim().replace(/\\s+/g," ");
+   const {data:shared,error:sharedError}=await db.from("jktour24_shared_places").upsert({normalized_name:normalized,display_name:name,updated_at:new Date().toISOString()},{onConflict:"normalized_name"}).select("id").single();
+   if(sharedError||!shared)return json({error:"मंदिर की साझा जगह पहचान सेव नहीं हुई।"},500);
+   const values={mission_key:missionKey,mission_title:mission.mission_title,temple_name:name,location:bounded(t.location,240),shared_place_id:shared.id,sort_order:Math.max(1,Math.floor(Number(t.sort_order)||1)),active:t.active!==false,updated_at:new Date().toISOString()};
+   const result=id?await db.from("jktour24_teerth_mandirs").update(values).eq("id",id).select("*").single():await db.from("jktour24_teerth_mandirs").insert(values).select("*").single();
+   if(result.error)return json({error:"मंदिर सेव नहीं हो पाया।"},500);
+   return json({ok:true,temple:result.data});
+  }
+  if(body.action==="admin_teerth_archive_mandir"){
+   const id=bounded(body.id,64);if(!id)return json({error:"मंदिर ID नहीं मिला।"},400);
+   const {data,error}=await db.from("jktour24_teerth_mandirs").update({active:false,updated_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+   if(error||!data)return json({error:"मंदिर निष्क्रिय नहीं हो पाया।"},500);
+   return json({ok:true});
+  }
+  if(body.action==="admin_teerth_archive_mission"){
+   const key=bounded(body.mission_key,100);if(!key)return json({error:"मिशन key नहीं मिली।"},400);
+   const {data,error}=await db.from("jktour24_teerth_missions").update({active:false,updated_at:new Date().toISOString()}).eq("mission_key",key).select("mission_key").maybeSingle();
+   if(error||!data)return json({error:"मिशन निष्क्रिय नहीं हो पाया।"},500);
+   return json({ok:true});
+  }
+ }
  const passportHex=(bytes:Uint8Array)=>Array.from(bytes).map(x=>x.toString(16).padStart(2,"0")).join("");
  const passportHash=async(password:string,salt:string)=>{
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
@@ -638,7 +824,7 @@ Deno.serve(async(req:Request)=>{
   const {error}=await db.from("jktour24_teerth_passport_sessions").insert({user_id:userId,token_hash:tokenHash,expires_at:expiresAt});
   if(error)throw error;return token;
  };
- const passportUserShape=(u:any)=>({id:u.id,yatra_id:u.yatra_id,full_name:u.full_name,age:u.age,mobile:u.mobile,address:u.address,created_at:u.created_at});
+ const passportUserShape=(u:any)=>({id:u.id,yatra_id:u.yatra_id,full_name:u.full_name,age:u.age,mobile:u.mobile,address:u.address,tour_book_title:u.tour_book_title||"भारत दर्शन",created_at:u.created_at});
  if(body.action==="teerth_list_missions"){
   const {data,error}=await db.from("jktour24_teerth_missions").select("mission_key,mission_title,description,icon,active,padav_order").eq("active",true).order("padav_order",{ascending:true});
   if(error)return json({error:"तीर्थ मिशन लोड नहीं हो पाए।"},500);
@@ -683,11 +869,28 @@ Deno.serve(async(req:Request)=>{
   const tokenHash=await passportTokenHash(token);
   const {data:session,error:sessionError}=await db.from("jktour24_teerth_passport_sessions").select("id,user_id,expires_at").eq("token_hash",tokenHash).gt("expires_at",new Date().toISOString()).maybeSingle();
   if(sessionError||!session)return json({error:"Login की अवधि समाप्त हो गई है। दोबारा Login करें।"},401);
-  const {data:user,error:userError}=await db.from("jktour24_teerth_passport_users").select("id,yatra_id,full_name,age,mobile,address,created_at").eq("id",session.user_id).maybeSingle();
+  const {data:user,error:userError}=await db.from("jktour24_teerth_passport_users").select("id,yatra_id,full_name,age,mobile,address,tour_book_title,created_at").eq("id",session.user_id).maybeSingle();
   if(userError||!user)return json({error:"पासपोर्ट अकाउंट नहीं मिला।"},404);
-  const {data:visits,error:visitError}=await db.from("jktour24_teerth_passport_visits").select("id,temple_key,temple_name,mission_key,visited_on,verified,created_at").eq("user_id",user.id).order("created_at",{ascending:true});
-  if(visitError)return json({error:"दर्शन रिकॉर्ड लोड नहीं हो पाए।"},500);
-  return json({ok:true,token,user:passportUserShape(user),verified_count:(visits||[]).filter((v:any)=>v.verified).length,visits:visits||[]});
+  const [{data:visits,error:visitError},{data:states,error:stateError},{data:cities,error:cityError},{data:places,error:placeError},{data:tourVisits,error:tourVisitError}]=await Promise.all([
+   db.from("jktour24_teerth_passport_visits").select("id,temple_key,temple_name,mission_key,visited_on,verified,created_at").eq("user_id",user.id).order("created_at",{ascending:true}),
+   db.from("jktour24_tour_states").select("id,state_name,sort_order").eq("active",true).order("sort_order"),
+   db.from("jktour24_tour_cities").select("id,state_id,city_name,sort_order").eq("active",true).order("sort_order"),
+   db.from("jktour24_tour_places").select("id,city_id,shared_place_id,place_type,description,sort_order,jktour24_shared_places(id,display_name)").eq("active",true).order("sort_order"),
+   db.from("jktour24_tourism_passport_visits").select("id,tour_place_id,shared_place_id,visited_on,verified,created_at").eq("user_id",user.id).order("created_at",{ascending:true})
+  ]);
+  if(visitError||stateError||cityError||placeError||tourVisitError)return json({error:"पासपोर्ट और भारत दर्शन की जानकारी लोड नहीं हो पाई।"},500);
+  return json({ok:true,token,user:passportUserShape(user),verified_count:(visits||[]).filter((v:any)=>v.verified).length,visits:visits||[],tour_states:states||[],tour_cities:cities||[],tour_places:places||[],tour_visits:tourVisits||[]});
+ }
+ if(body.action==="passport_update_tour_book_title"){
+  const token=bounded(body.token,128),title=bounded(body.title,60);
+  if(!token)return json({error:"Login session नहीं मिला।"},401);
+  if(title.length<2)return json({error:"बुक का नाम कम-से-कम 2 अक्षर का होना चाहिए।"},400);
+  const tokenHash=await passportTokenHash(token);
+  const {data:session,error:sessionError}=await db.from("jktour24_teerth_passport_sessions").select("user_id").eq("token_hash",tokenHash).gt("expires_at",new Date().toISOString()).maybeSingle();
+  if(sessionError||!session)return json({error:"Login की अवधि समाप्त हो गई है। दोबारा Login करें।"},401);
+  const {data:user,error}=await db.from("jktour24_teerth_passport_users").update({tour_book_title:title,updated_at:new Date().toISOString()}).eq("id",session.user_id).select("id,tour_book_title").single();
+  if(error||!user)return json({error:"आपकी बुक का नाम सेव नहीं हो पाया।"},500);
+  return json({ok:true,tour_book_title:user.tour_book_title});
  }
  if(body.action==="passport_logout"){
   const token=bounded(body.token,128);if(token){const tokenHash=await passportTokenHash(token);await db.from("jktour24_teerth_passport_sessions").delete().eq("token_hash",tokenHash);}
