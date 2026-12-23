@@ -493,13 +493,14 @@ async function sharePassport(mode='message'){
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(blob){const file=new File([blob],'JKTour24-Digital-Passport-Book.png',{type:'image/png'});
    if(mode==='status'){
-    try{await navigator.clipboard.writeText(url.href);$('statusHelp').style.display='block';alert('पासपोर्ट लिंक कॉपी हो गया। WhatsApp Status में फोटो लगाने के बाद Sticker → Link में इसे पेस्ट करें।');}catch(e){$('statusHelp').style.display='block';prompt('WhatsApp Status के Link Sticker में यह लिंक पेस्ट करें:',url.href);}
+    try{navigator.clipboard.writeText(url.href).catch(()=>{});}catch(e){}
+    $('statusHelp').style.display='block';
    }
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'JKTour24 डिजिटल पासपोर्ट',text:msg});return;}
   }
  }catch(e){}
  try{if(navigator.share){await navigator.share({title:'JKTour24 डिजिटल पासपोर्ट',text:msg,url:url.href});return;}}catch(e){}
- if(mode==='status'){$('statusHelp').style.display='block';alert('Status के लिए पासपोर्ट फोटो सेव करके WhatsApp में लगाएँ। फिर Sticker → Link में कॉपी किया लिंक पेस्ट करें.');}
+ if(mode==='status'){$('statusHelp').style.display='block';}
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
 }
 $('share').addEventListener('click',()=>sharePassport('message'));
