@@ -639,6 +639,21 @@ Deno.serve(async(req:Request)=>{
   if(error)throw error;return token;
  };
  const passportUserShape=(u:any)=>({id:u.id,yatra_id:u.yatra_id,full_name:u.full_name,age:u.age,mobile:u.mobile,address:u.address,created_at:u.created_at});
+ if(body.action==="teerth_list_missions"){
+  const {data,error}=await db.from("jktour24_teerth_missions").select("mission_key,mission_title,description,icon,active,padav_order").eq("active",true).order("padav_order",{ascending:true});
+  if(error)return json({error:"तीर्थ मिशन लोड नहीं हो पाए।"},500);
+  return json({missions:data||[]});
+ }
+ if(body.action==="teerth_list_mandirs"){
+  const {data,error}=await db.from("jktour24_teerth_mandirs").select("mission_key,mission_title,temple_name,location,sort_order,active").eq("active",true).order("sort_order",{ascending:true});
+  if(error)return json({error:"मंदिरों की सूची लोड नहीं हो पाई।"},500);
+  return json({mandirs:data||[]});
+ }
+ if(body.action==="teerth_list_package_links"){
+  const {data,error}=await db.from("jktour24_teerth_package_links").select("mission_key,package_title,package_slug,mission_title").order("created_at",{ascending:false});
+  if(error)return json({error:"यात्रा पैकेज लिंक लोड नहीं हो पाए।"},500);
+  return json({links:data||[]});
+ }
  if(body.action==="passport_register"){
   const u=body.user||{},fullName=bounded(u.full_name,120),mobile=String(u.mobile||"").replace(/\D/g,""),age=Number(u.age),address=bounded(u.address,500);
   if(fullName.length<2||!/^[0-9]{10}$/.test(mobile)||!Number.isInteger(age)||age<1||age>120||address.length<4)return json({error:"नाम, सही 10 अंकों का मोबाइल, उम्र और पूरा पता भरें।"},400);
