@@ -1891,5 +1891,40 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 }
 #teerth-passport-promo .passport-book-cover:active{cursor:grabbing!important}
 
+
+/* Realistic thick page block on the rotating hardcover */
+#teerth-passport-promo .passport-book-cover{
+ isolation:isolate!important;
+}
+#teerth-passport-promo .passport-book-cover:after{
+ content:""!important;
+ position:absolute!important;
+ z-index:-1!important;
+ top:7px!important;right:-18px!important;bottom:7px!important;
+ width:19px!important;
+ border:1px solid #aa946b!important;
+ border-left:0!important;
+ border-radius:0 4px 4px 0!important;
+ background:
+  linear-gradient(90deg,#8c7956 0%,#fff9e8 12%,#d7c9a9 20%,#fffdf2 34%,#d8c9aa 45%,#fffdf2 60%,#d5c6a5 72%,#fff9e8 88%,#8c7956 100%),
+  repeating-linear-gradient(to bottom,#fffdf2 0 2px,#c9b993 2px 3px,#f7efd9 3px 5px)!important;
+ background-blend-mode:multiply!important;
+ box-shadow:3px 4px 5px #0008,7px 8px 12px #0005!important;
+ transform:translateZ(-2px)!important;
+}
+#teerth-passport-promo .passport-book-cover:before{
+ box-shadow:inset 0 0 0 2px #dcb85e20,1px 1px 0 #f7e8bd!important;
+}
+#teerth-passport-promo .passport-book-back-face{
+ border-right:5px solid #c7ae78!important;
+ box-shadow:inset 0 0 0 7px #d8b65b20,inset 0 0 24px #0008,
+  3px 2px 0 #f3e7c9,6px 4px 0 #cdbb92,9px 7px 0 #9d824d!important;
+}
+@media(max-width:600px){
+ #teerth-passport-promo .passport-book-cover:after{
+  right:-16px!important;width:17px!important;
+ }
+}
+
 </style></body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
