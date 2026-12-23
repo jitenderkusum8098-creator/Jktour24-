@@ -487,6 +487,36 @@
 @media(max-width:600px){.travel-memories-grid{gap:12px}.travel-memories-grid .travel-memory-card{flex:0 0 67%}.travel-memory-media{height:300px}.travel-memory-copy{padding:10px}.travel-memory-copy strong{font-size:13px}.travel-memory-copy p{font-size:11px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="jktour24-compact-featured-cards-v1">
+/* Compact featured tour cards: reduce overall vertical height on mobile */
+#featured-package .tour-cover{height:230px;min-height:230px}
+#featured-package .tour-content{padding:16px 18px 15px}
+#featured-package .tour-content .tour-kicker{margin-bottom:4px}
+#featured-package .tour-content h2{font-size:22px;line-height:1.18;margin-bottom:5px}
+#featured-package .tour-description{font-size:12px;line-height:1.45;margin:0 0 9px}
+#featured-package .destination-label{margin-bottom:5px}
+#featured-package .destination-pills{gap:6px;margin-bottom:10px}
+#featured-package .destination-pills span{padding:5px 9px}
+#featured-package .tour-includes{gap:6px;margin-bottom:10px}
+#featured-package .tour-includes>div{padding:8px 4px;gap:3px}
+#featured-package .tour-icon{font-size:19px}
+#featured-package .tour-bottom>div{top:166px;left:17px;padding:7px 13px}
+#featured-package .tour-bottom>div>.tour-price{font-size:20px!important}
+#featured-package .tour-bottom>div>small{font-size:9px!important}
+#featured-package .tour-duration{padding:7px 10px;font-size:11px}
+@media(max-width:520px){
+ #featured-package .tour-cover{height:175px;min-height:175px}
+ #featured-package .tour-content{padding:13px 15px 12px}
+ #featured-package .tour-content h2{font-size:21px}
+ #featured-package .tour-description{font-size:12px;line-height:1.4;margin-bottom:8px}
+ #featured-package .tour-bottom>div{top:120px;left:14px;padding:7px 12px}
+ #featured-package .tour-bottom>div>.tour-price{font-size:19px!important}
+ #featured-package .tour-duration{right:12px;bottom:11px;font-size:10px;padding:6px 9px}
+ #featured-package .tour-feedback-actions{padding:0 15px 10px}
+ #featured-package .review-book-now{margin:0 15px 14px;width:calc(100% - 30px);min-height:44px;padding:10px 12px}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="brand"><img class="brand-logo" src="logo.svg" alt="JKTour24 logo"><div>JKTOUR24<small>TRAVEL MORE, WORRY LESS</small></div></div><a class="my-booking-shortcut" id="myBookingShortcut" href="booking-status.html" aria-label="मेरी बुकिंग देखें">🎫 <span>My Booking</span></a><button class="mobile-menu-toggle" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><nav class="nav" id="primary-navigation"><a href="#package">पैकेज</a><a href="booking.html?package=khatu">🚌 बस बुकिंग</a><a href="yatra-saathi.html">🧭 Yatra Saathi</a><a href="#itinerary">यात्रा कार्यक्रम</a><a href="#included">क्या शामिल है</a><a href="#contact">संपर्क</a></nav></header>
