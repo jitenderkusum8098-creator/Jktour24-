@@ -607,45 +607,85 @@ body.customer-yatra-modal-open{overflow:hidden}
 <section class="hero" id="package" aria-label="JKTOUR24 उज्जैन और ओंकारेश्वर यात्रा बैनर"></section>
 
 <section class="passport-promo" id="teerth-passport-promo" aria-labelledby="passport-promo-title">
- <div class="passport-atm-wrap">
-  <div class="passport-atm-flip" id="passportAtmFlip">
-   <div class="passport-atm-card" role="button" tabindex="0" aria-label="पासपोर्ट कार्ड पलटकर इसके फायदे देखें" aria-expanded="false">
-    <div class="passport-atm-art" aria-hidden="true"></div>
-    <div class="passport-atm-top">
-     <div class="passport-atm-brand"><img src="logo.svg" alt=""><span>JKTOUR24<small>TRAVEL MORE, WORRY LESS</small></span></div>
-     <span class="passport-atm-member">✦ GOLDEN PASS</span>
+ <div class="passport-book-teaser-wrap">
+  <button type="button" class="passport-book-cover" id="openPilgrimBook" aria-label="मेरा तीर्थ यात्रा पासपोर्ट खोलें">
+   <span class="passport-book-cover-glow"></span>
+   <span class="passport-book-cover-brand"><img src="logo.svg" alt=""> JKTOUR24</span>
+   <span class="passport-book-cover-emblem">✦</span>
+   <span class="passport-book-cover-kicker">YOUR DIGITAL PILGRIMAGE JOURNEY</span>
+   <strong id="passport-promo-title">मेरा तीर्थ<br>यात्रा पासपोर्ट</strong>
+   <span class="passport-book-cover-sub">हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद</span>
+   <span class="passport-book-cover-bottom">✦ GOLDEN PASS · OPEN YOUR JOURNEY ✦</span>
+  </button>
+  <p class="passport-book-teaser-hint">📖 अपनी तीर्थ पासपोर्ट बुक खोलने के लिए क्लिक करें</p>
+ </div>
+ <div class="passport-book-modal" id="pilgrimBookModal" aria-hidden="true">
+  <button type="button" class="passport-book-close" id="closePilgrimBook" aria-label="बंद करें">×</button>
+  <div class="passport-book-modal-heading"><span>JKTOUR24 • DIGITAL PILGRIMAGE PASSPORT</span><small id="pilgrimBookPageCount">कवर</small></div>
+  <div class="passport-book-scene">
+   <div class="passport-book-object" id="pilgrimBookObject">
+    <div class="passport-book-cover-inside" id="pilgrimBookCover">
+     <span class="passport-book-inner-logo">JKTOUR24</span>
+     <span class="passport-book-inner-symbol">✦</span>
+     <strong>मेरा तीर्थ<br>यात्रा पासपोर्ट</strong>
+     <small>YOUR SACRED JOURNEY • YOUR MEMORIES</small>
+     <span class="passport-book-open-label">पन्ने खोलें →</span>
     </div>
-    <div class="passport-atm-main">
-     <div class="passport-atm-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-     <div class="passport-atm-title">
-      <span class="passport-atm-eyebrow">YOUR DIGITAL PILGRIMAGE ID</span>
-      <h2 id="passport-promo-title">मेरा तीर्थ यात्रा पासपोर्ट</h2>
-      <p>हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद</p>
-     </div>
-    </div>
-    <div class="passport-atm-footer"><span>🛕 TEERTH MISSION&nbsp; • &nbsp;DARSHAN RECORD</span><span class="passport-atm-tap">↻ कार्ड पलटें</span></div>
-   </div>
-   <div class="passport-atm-back" aria-label="तीर्थ यात्रा पासपोर्ट के फायदे">
-    <div class="passport-atm-back-art" aria-hidden="true"></div>
-    <div class="passport-atm-back-top"><span>JKTOUR24</span><span>✦ DIGITAL PILGRIMAGE PASS</span></div>
-    <div class="passport-atm-back-copy">
-     <span class="passport-atm-back-kicker">A NEW IDENTITY FOR EVERY PILGRIM</span>
-     <h2>क्या आपके पास अपना<br><em>तीर्थ यात्रा पासपोर्ट</em> है?</h2>
-     <p>अब हर दर्शन की होगी अपनी एक डिजिटल पहचान!</p>
-    </div>
-    <div class="passport-atm-benefits">
-     <div><b>▣</b><span>डिजिटल पहचान</span></div>
-     <div><b> मंदिर </b><span>दर्शन रिकॉर्ड</span></div>
-     <div><b>⌖</b><span>यात्रा इतिहास</span></div>
-     <div><b>♛</b><span>विशेष सुविधाएँ</span></div>
-    </div>
-    <div class="passport-atm-back-actions">
-     <button type="button" class="passport-atm-back-return">↶ सामने देखें</button>
-     <a href="teerth-yatra-passport.html">मेरा तीर्थ पासपोर्ट देखें <span>→</span></a>
+    <div class="passport-book-spread" id="pilgrimBookSpread">
+     <article class="passport-book-page left-page">
+      <span class="passport-book-page-no">01 • परिचय</span>
+      <span class="passport-book-page-icon">🛕</span>
+      <h3>हर यात्रा<br>एक पवित्र याद</h3>
+      <p>तीर्थ यात्रा सिर्फ एक सफर नहीं, आस्था और यादों का अनुभव है। JKTour24 का डिजिटल तीर्थ पासपोर्ट आपकी यात्राओं को एक पहचान देने का विचार है।</p>
+      <div class="passport-book-page-rule"></div><small>आपकी आस्था • आपकी यात्रा</small>
+     </article>
+     <article class="passport-book-page right-page">
+      <span class="passport-book-page-no">02 • इसकी जरूरत</span>
+      <span class="passport-book-page-icon">✨</span>
+      <h3>एक जगह<br>आपकी तीर्थ पहचान</h3>
+      <p>अपनी तीर्थ यात्राओं की जानकारी और उनसे जुड़ी यादों को एक डिजिटल जगह पर सहेजने के लिए। हर नई यात्रा आपकी कहानी का नया अध्याय बन सकती है।</p>
+      <div class="passport-book-page-rule"></div><small>हर दर्शन की अपनी कहानी</small>
+     </article>
+     <article class="passport-book-page left-page">
+      <span class="passport-book-page-no">03 • डिजिटल पहचान</span>
+      <span class="passport-book-page-icon">🪪</span>
+      <h3>आपकी अपनी<br>डिजिटल पहचान</h3>
+      <p>पासपोर्ट प्रोफाइल में आपकी यात्री पहचान और पासपोर्ट से जुड़ी जानकारी एक ही जगह उपलब्ध कराने का उद्देश्य है।</p>
+      <div class="passport-book-feature">एक विशेष JKTour24 तीर्थ पहचान</div>
+      <div class="passport-book-page-rule"></div><small>YOUR PILGRIMAGE ID</small>
+     </article>
+     <article class="passport-book-page right-page">
+      <span class="passport-book-page-no">04 • दर्शन रिकॉर्ड</span>
+      <span class="passport-book-page-icon">🙏</span>
+      <h3>दर्शन और<br>यात्रा का रिकॉर्ड</h3>
+      <p>आपकी पूरी की गई यात्राओं का इतिहास और उपलब्ध दर्शन रिकॉर्ड देखने का एक व्यवस्थित तरीका।</p>
+      <div class="passport-book-stamps"><span>दर्शन</span><span>यात्रा</span><span>यादें</span></div>
+      <div class="passport-book-page-rule"></div><small>हर यात्रा एक नया अध्याय</small>
+     </article>
+     <article class="passport-book-page left-page">
+      <span class="passport-book-page-no">05 • यादों का संग्रह</span>
+      <span class="passport-book-page-icon">📸</span>
+      <h3>यात्रा की<br>अनमोल यादें</h3>
+      <p>तीर्थ स्थलों, यात्राओं और खास पलों से जुड़ी तस्वीरों व यादों को सहेजने की जगह — ताकि आपका सफर हमेशा याद रहे।</p>
+      <div class="passport-book-memory">यादें जो हमेशा साथ रहें ❤️</div>
+      <div class="passport-book-page-rule"></div><small>JOURNEYS • PEOPLE • STORIES</small>
+     </article>
+     <article class="passport-book-page right-page">
+      <span class="passport-book-page-no">06 • शुरुआत करें</span>
+      <span class="passport-book-page-icon">🌟</span>
+      <h3>आपकी अगली<br>तीर्थ कहानी यहाँ से</h3>
+      <p>JKTour24 के साथ जुड़ें और अपने डिजिटल तीर्थ पासपोर्ट की यात्रा के बारे में जानें।</p>
+      <a class="passport-book-start" href="teerth-yatra-passport.html">मेरा पासपोर्ट देखें →</a>
+      <div class="passport-book-page-rule"></div><small>JKTour24 • TRAVEL WITH TRUST</small>
+     </article>
     </div>
    </div>
   </div>
-  <a class="passport-atm-cta" href="teerth-yatra-passport.html">🙏 अपना तीर्थ मिशन शुरू करें <span>→</span></a>
+  <div class="passport-book-controls">
+   <button type="button" id="pilgrimBookPrev" disabled>← पिछला</button>
+   <span id="pilgrimBookProgress">कवर</span>
+   <button type="button" id="pilgrimBookNext">किताब खोलें →</button>
+  </div>
  </div>
 </section>
 
@@ -1435,6 +1475,94 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  front.addEventListener('click',()=>flip(true));
  front.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(true)}});
  backButton.addEventListener('click',()=>flip(false));
+})();
+</script>
+
+<style id="jktour24-a5-pilgrimage-book-v1">
+#teerth-passport-promo{padding:32px 4% 38px!important;background:linear-gradient(180deg,#fbf8ef,#fff)!important}
+#teerth-passport-promo .passport-book-teaser-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+#teerth-passport-promo .passport-book-cover{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1.5vw,13px);width:min(62vw,270px);min-width:205px;aspect-ratio:148/210;padding:20px 15px;overflow:hidden;border:2px solid #e9c875;border-radius:8px 15px 15px 8px;background:linear-gradient(105deg,#06152b 0%,#102d4a 54%,#07172d 100%);color:#fff;box-shadow:inset 8px 0 12px #0005,inset 0 0 0 5px #d8b65b30,5px 8px 0 #92702e,9px 14px 24px #071a3540;cursor:pointer;transform:perspective(900px) rotateY(-5deg);transition:transform .25s,box-shadow .25s}
+#teerth-passport-promo .passport-book-cover:hover{transform:perspective(900px) rotateY(-2deg) translateY(-3px);box-shadow:inset 8px 0 12px #0005,inset 0 0 0 5px #d8b65b30,5px 8px 0 #92702e,12px 18px 30px #071a3548}
+#teerth-passport-promo .passport-book-cover:before{content:"";position:absolute;inset:8px;border:1px solid #dcb85e;border-radius:4px 9px 9px 4px;pointer-events:none}
+#teerth-passport-promo .passport-book-cover-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#d8ae4b28,transparent 48%);pointer-events:none}
+#teerth-passport-promo .passport-book-cover-brand{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;letter-spacing:2px;color:#f6d98f}
+#teerth-passport-promo .passport-book-cover-brand img{width:31px;height:31px;object-fit:contain}
+#teerth-passport-promo .passport-book-cover-emblem{font-size:29px;color:#e9c66f;text-shadow:0 0 14px #e9c66f77}
+#teerth-passport-promo .passport-book-cover-kicker{font-size:7px;letter-spacing:1.5px;color:#e8cb83;text-align:center}
+#teerth-passport-promo .passport-book-cover strong{font-size:clamp(21px,5vw,29px);line-height:1.35;text-align:center;color:#ffe4a1;text-shadow:0 2px 8px #0008}
+#teerth-passport-promo .passport-book-cover-sub{font-size:9px;line-height:1.6;text-align:center;color:#eee2c5}
+#teerth-passport-promo .passport-book-cover-bottom{font-size:7px;letter-spacing:1px;color:#e9c66f;text-align:center}
+#teerth-passport-promo .passport-book-teaser-hint{margin:4px 0 0;color:#94712c;font-weight:800;font-size:13px}
+#teerth-passport-promo .passport-book-modal{position:fixed;inset:0;z-index:999999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:54px 16px 18px;background:radial-gradient(ellipse at 50% 35%,#23344b 0%,#081426 68%,#030812 100%);color:#fff}
+#teerth-passport-promo .passport-book-modal.is-open{display:flex}
+#teerth-passport-promo .passport-book-close{position:absolute;top:12px;right:14px;width:42px;height:42px;border:1px solid #e5c16a;border-radius:50%;background:#10233b;color:#f6d98f;font-size:29px;cursor:pointer}
+#teerth-passport-promo .passport-book-modal-heading{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;color:#f2d58b;font-size:10px;font-weight:900;letter-spacing:1.5px}
+#teerth-passport-promo .passport-book-modal-heading small{font-size:11px;color:#d5d9df;letter-spacing:.4px}
+#teerth-passport-promo .passport-book-scene{width:min(94vw,940px);height:min(65vh,590px);perspective:1800px;display:grid;place-items:center}
+#teerth-passport-promo .passport-book-object{position:relative;width:100%;height:100%;transform-style:preserve-3d;filter:drop-shadow(0 22px 25px #0009)}
+#teerth-passport-promo .passport-book-cover-inside{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px);padding:24px;border:2px solid #e5c16a;border-radius:5px 13px 13px 5px;background:linear-gradient(105deg,#06152b,#123451 55%,#07172d);box-shadow:inset 10px 0 15px #0006,inset 0 0 0 7px #d8b65b26;transform-origin:left center;backface-visibility:hidden;transition:transform .9s cubic-bezier(.2,.72,.18,1)}
+#teerth-passport-promo .passport-book-object.is-open .passport-book-cover-inside{transform:rotateY(-155deg)}
+#teerth-passport-promo .passport-book-cover-inside:after{content:"";position:absolute;inset:12px;border:1px solid #dcb85e;pointer-events:none}
+#teerth-passport-promo .passport-book-inner-logo{font-size:16px;letter-spacing:3px;color:#f2d58b;font-weight:900}
+#teerth-passport-promo .passport-book-inner-symbol{font-size:44px;color:#e8c36e}
+#teerth-passport-promo .passport-book-cover-inside strong{font-size:clamp(25px,5vw,42px);line-height:1.35;text-align:center;color:#ffe3a0}
+#teerth-passport-promo .passport-book-cover-inside small{font-size:9px;letter-spacing:1.5px;color:#e7d7b0}
+#teerth-passport-promo .passport-book-open-label{position:absolute;bottom:22px;color:#f2d58b;font-size:12px}
+#teerth-passport-promo .passport-book-spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;border:5px solid #a67e36;border-radius:5px 12px 12px 5px;background:#eadfc7;box-shadow:inset 0 0 25px #8a6b3c44}
+#teerth-passport-promo .passport-book-page{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1.5vh,14px);min-width:0;padding:clamp(14px,3vw,34px);overflow:hidden;background:linear-gradient(90deg,#e7dcc4,#fffaf0 12%,#fffaf0 88%,#e8ddc8);color:#18253a;text-align:center}
+#teerth-passport-promo .passport-book-page.left-page{border-right:1px solid #bda77c;box-shadow:inset -12px 0 18px #7a62301a}
+#teerth-passport-promo .passport-book-page.right-page{background:linear-gradient(90deg,#e8ddc8,#fffaf0 12%,#fffaf0 100%);box-shadow:inset 12px 0 18px #7a62301a}
+#teerth-passport-promo .passport-book-page-no{position:absolute;top:15px;color:#9a762e;font-size:9px;font-weight:900;letter-spacing:1.5px}
+#teerth-passport-promo .passport-book-page-icon{font-size:clamp(24px,4vw,40px)}
+#teerth-passport-promo .passport-book-page h3{margin:0;color:#102747;font-size:clamp(17px,3vw,30px);line-height:1.35}
+#teerth-passport-promo .passport-book-page p{max-width:330px;margin:0;color:#50596a;font-size:clamp(10px,1.6vw,15px);line-height:1.8}
+#teerth-passport-promo .passport-book-page-rule{width:55%;height:1px;margin:5px auto;background:linear-gradient(90deg,transparent,#b58a3d,transparent)}
+#teerth-passport-promo .passport-book-page>small{color:#9a762e;font-size:8px;letter-spacing:1px;font-weight:900}
+#teerth-passport-promo .passport-book-feature,#teerth-passport-promo .passport-book-memory{padding:9px 12px;border:1px solid #d2b36d;border-radius:7px;color:#77551d;background:#fff8e8;font-size:clamp(9px,1.4vw,12px);font-weight:800}
+#teerth-passport-promo .passport-book-stamps{display:flex;gap:7px}
+#teerth-passport-promo .passport-book-stamps span{display:grid;place-items:center;width:48px;height:48px;border:2px dashed #b18b43;border-radius:50%;color:#8c6728;font-size:10px;font-weight:900;transform:rotate(-8deg)}
+#teerth-passport-promo .passport-book-start{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border:1px solid #b48a39;border-radius:7px;background:linear-gradient(135deg,#f7df9a,#d6a944);color:#1a1a1a;text-decoration:none;font-size:clamp(10px,1.5vw,13px);font-weight:900}
+#teerth-passport-promo .passport-book-controls{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,24px);width:min(94vw,940px)}
+#teerth-passport-promo .passport-book-controls button{min-height:42px;padding:9px 16px;border:1px solid #d9b45b;border-radius:8px;background:#122945;color:#f4d58c;font-size:12px;font-weight:900;cursor:pointer}
+#teerth-passport-promo .passport-book-controls button:disabled{opacity:.35;cursor:not-allowed}
+#teerth-passport-promo .passport-book-controls span{min-width:70px;text-align:center;color:#e9d5a5;font-size:11px;font-weight:800}
+@media(max-width:600px){
+ #teerth-passport-promo .passport-book-modal{gap:12px;padding:58px 7px 16px}
+ #teerth-passport-promo .passport-book-scene{width:96vw;height:min(58vh,460px)}
+ #teerth-passport-promo .passport-book-spread{border-width:3px}
+ #teerth-passport-promo .passport-book-page{padding:24px 9px 12px;gap:8px}
+ #teerth-passport-promo .passport-book-page-no{top:9px;font-size:7px;letter-spacing:.5px}
+ #teerth-passport-promo .passport-book-page h3{font-size:clamp(14px,4vw,21px)}
+ #teerth-passport-promo .passport-book-page p{font-size:clamp(9px,2.5vw,12px);line-height:1.6}
+ #teerth-passport-promo .passport-book-page-icon{font-size:26px}
+ #teerth-passport-promo .passport-book-stamps span{width:34px;height:34px;font-size:8px}
+ #teerth-passport-promo .passport-book-controls button{min-height:39px;padding:8px 11px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#teerth-passport-promo .passport-book-cover,#teerth-passport-promo .passport-book-cover-inside{transition:none}}
+</style>
+<script id="jktour24-a5-pilgrimage-book-script">
+(function(){
+ const modal=document.getElementById('pilgrimBookModal'),open=document.getElementById('openPilgrimBook'),close=document.getElementById('closePilgrimBook'),book=document.getElementById('pilgrimBookObject'),cover=document.getElementById('pilgrimBookCover'),prev=document.getElementById('pilgrimBookPrev'),next=document.getElementById('pilgrimBookNext'),count=document.getElementById('pilgrimBookPageCount'),progress=document.getElementById('pilgrimBookProgress');
+ if(!modal||!open||!book)return;
+ let spread=0;
+ function render(){
+  const labels=['कवर','पन्ने 1–2','पन्ने 3–4','पन्ने 5–6'];
+  count.textContent=labels[spread];progress.textContent=labels[spread];
+  prev.disabled=spread===0;next.textContent=spread===0?'किताब खोलें →':spread===3?'फिर से पढ़ें ↻':'अगले पन्ने →';
+  book.classList.toggle('is-open',spread>0);
+  const pages=book.querySelectorAll('.passport-book-page');
+  pages.forEach((p,i)=>p.style.display=(i>=Math.max(0,(spread-1)*2)&&i<spread*2)?'flex':'none');
+ }
+ function show(){modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';spread=0;render()}
+ function hide(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ open.addEventListener('click',show);close.addEventListener('click',hide);
+ next.addEventListener('click',()=>{spread=spread===3?0:Math.min(3,spread+1);render()});
+ prev.addEventListener('click',()=>{spread=Math.max(0,spread-1);render()});
+ modal.addEventListener('click',e=>{if(e.target===modal)hide()});
+ document.addEventListener('keydown',e=>{if(!modal.classList.contains('is-open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
+ let sx=0,sy=0;book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){if(dx<0)next.click();else prev.click()}},{passive:true});
+ render();
 })();
 </script>
 </body></html>
