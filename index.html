@@ -610,7 +610,7 @@ body.customer-yatra-modal-open{overflow:hidden}
  <div class="passport-book-teaser-wrap">
   <button type="button" class="passport-book-cover" id="openPilgrimBook" aria-label="मेरा तीर्थ यात्रा पासपोर्ट खोलें">
    <span class="passport-book-cover-glow"></span>
-   <span class="passport-book-back-face" aria-hidden="true"><span class="back-mark">✦</span><strong>JKTOUR24</strong><small>मेरा तीर्थ यात्रा पासपोर्ट</small><small>YOUR SACRED JOURNEY • YOUR MEMORIES</small></span>
+   <span class="passport-book-back-face" aria-hidden="true"><span class="back-mark">✦</span><strong>JKTOUR24</strong><small class="back-hindi">मेरा तीर्थ यात्रा पासपोर्ट</small><span class="back-rule">✦ ━━━━━━━━━ ✦</span><small>YOUR SACRED JOURNEY • YOUR MEMORIES</small><small class="back-footer">TRAVEL MORE • WORRY LESS</small></span>
    <span class="passport-book-cover-brand"><img src="logo.svg" alt=""> JKTOUR24</span>
    <span class="passport-book-cover-emblem">✦</span>
    <span class="passport-book-cover-kicker">YOUR DIGITAL PILGRIMAGE JOURNEY</span>
@@ -1937,6 +1937,54 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 #teerth-passport-promo .passport-book-cover.is-back>*:not(.passport-book-back-face){visibility:hidden!important;opacity:0!important}
 #teerth-passport-promo .passport-book-cover:not(.is-back)>:not(.passport-book-back-face){visibility:visible!important;opacity:1!important}
 
+
+
+/* Finished back cover typography; remove the detached page-strip effect */
+#teerth-passport-promo .passport-book-cover:after{
+ content:none!important;display:none!important;
+}
+#teerth-passport-promo .passport-book-back-face{
+ inset:0!important;
+ box-sizing:border-box!important;
+ padding:clamp(18px,4vw,32px)!important;
+ border:1px solid #d9b45d!important;
+ border-radius:5px 10px 10px 5px!important;
+ background:
+  linear-gradient(90deg,#030914 0%,#0b2540 9%,transparent 23%),
+  radial-gradient(ellipse at 58% 35%,#173b58 0%,#0b2742 52%,#061326 100%)!important;
+ color:#f4d58b!important;
+ transform:rotateY(180deg) translateZ(1px)!important;
+ backface-visibility:hidden!important;
+ box-shadow:inset 0 0 0 7px #d8b65b20,inset 8px 0 16px #0008!important;
+}
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face{
+ transform:translateZ(2px)!important;
+}
+#teerth-passport-promo .passport-book-back-face:before{
+ content:""!important;position:absolute!important;inset:12px!important;
+ border:1px solid #dcb85e!important;pointer-events:none!important;
+}
+#teerth-passport-promo .passport-book-back-face strong{
+ font-size:clamp(22px,4.8vw,32px)!important;
+ letter-spacing:3px!important;text-shadow:0 2px 3px #0008!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-hindi{
+ font-size:clamp(15px,3vw,21px)!important;
+ font-weight:700!important;letter-spacing:.2px!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-rule{
+ color:#e8c36e!important;font-size:14px!important;letter-spacing:2px!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-footer{
+ position:absolute!important;bottom:clamp(28px,5vw,42px)!important;
+ font-size:clamp(8px,1.4vw,10px)!important;letter-spacing:1.5px!important;
+}
+@media(max-width:600px){
+ #teerth-passport-promo .passport-book-back-face{gap:13px!important;padding:20px 14px!important}
+ #teerth-passport-promo .passport-book-back-face strong{font-size:22px!important}
+ #teerth-passport-promo .passport-book-back-face .back-hindi{font-size:15px!important}
+ #teerth-passport-promo .passport-book-back-face .back-footer{bottom:26px!important;font-size:8px!important}
+}
 
 </style></body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
