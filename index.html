@@ -653,6 +653,7 @@ body.customer-yatra-modal-open{overflow:hidden}
   <button type="button" class="passport-book-close" id="closePilgrimBook" aria-label="बंद करें">×</button>
   <div class="passport-book-modal-heading"><span>JKTOUR24 • DIGITAL PILGRIMAGE PASSPORT</span><small id="pilgrimBookPageCount">कवर</small></div>
   <div class="passport-book-carousel-nav" aria-label="किताब बदलें">
+   <span class="passport-book-swipe-hint">किताब बदलने के लिए इधर-उधर स्वाइप करें</span>
    <button type="button" id="passportBookCarouselPrev" aria-label="पिछली किताब">‹</button>
    <div class="passport-book-carousel-dots">
     <button type="button" class="is-active" data-book-choice="pilgrim" aria-label="मेरा तीर्थ यात्रा पासपोर्ट" aria-pressed="true"></button>
@@ -1573,6 +1574,16 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 #teerth-passport-promo .passport-book-carousel-dots button.is-active{width:24px;border-radius:8px;background:#f0cf79}
 #teerth-passport-promo .passport-book-scene{touch-action:pan-y}
 @media(max-width:600px){#teerth-passport-promo .passport-book-carousel-nav{margin:0 auto -4px}}
+</style>
+<style id="jktour24-passport-carousel-motion">
+#teerth-passport-promo .passport-book-swipe-hint{position:absolute;top:calc(50% - 0px);left:50%;transform:translateX(-50%);margin-top:0;color:#d8c28d;font-size:10px;letter-spacing:.2px;text-align:center;white-space:nowrap;opacity:.78;pointer-events:none}
+#teerth-passport-promo .passport-book-carousel-nav{position:relative}
+#teerth-passport-promo .passport-book-carousel-nav>button{animation:passportArrowNudge 2.4s ease-in-out infinite}
+#teerth-passport-promo .passport-book-carousel-nav>button:last-child{animation-delay:1.2s}
+#teerth-passport-promo .passport-book-object:not(.is-open) .passport-book-cover-inside{animation:passportCoverHint 3.8s ease-in-out infinite}
+@keyframes passportArrowNudge{0%,100%{transform:translateX(0);box-shadow:0 0 0 #e5c16a00}50%{transform:translateX(3px);box-shadow:0 0 12px #e5c16a33}}
+@keyframes passportCoverHint{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){#teerth-passport-promo .passport-book-carousel-nav>button,#teerth-passport-promo .passport-book-object:not(.is-open) .passport-book-cover-inside{animation:none}}
 </style>
 <style id="jktour24-passport-mission-grid-fix">
 /* Let generated mission pages become direct two-column book-grid items. */
