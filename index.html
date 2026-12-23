@@ -608,22 +608,43 @@ body.customer-yatra-modal-open{overflow:hidden}
 
 <section class="passport-promo" id="teerth-passport-promo" aria-labelledby="passport-promo-title">
  <div class="passport-atm-wrap">
-  <a class="passport-atm-card" href="teerth-yatra-passport.html" aria-label="मेरा तीर्थ यात्रा पासपोर्ट खोलें">
-   <div class="passport-atm-art" aria-hidden="true"></div>
-   <div class="passport-atm-top">
-    <div class="passport-atm-brand"><img src="logo.svg" alt=""><span>JKTOUR24<small>TRAVEL MORE, WORRY LESS</small></span></div>
-    <span class="passport-atm-member">✦ GOLDEN PASS</span>
+  <div class="passport-atm-flip" id="passportAtmFlip">
+   <div class="passport-atm-card" role="button" tabindex="0" aria-label="पासपोर्ट कार्ड पलटकर इसके फायदे देखें" aria-expanded="false">
+    <div class="passport-atm-art" aria-hidden="true"></div>
+    <div class="passport-atm-top">
+     <div class="passport-atm-brand"><img src="logo.svg" alt=""><span>JKTOUR24<small>TRAVEL MORE, WORRY LESS</small></span></div>
+     <span class="passport-atm-member">✦ GOLDEN PASS</span>
+    </div>
+    <div class="passport-atm-main">
+     <div class="passport-atm-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+     <div class="passport-atm-title">
+      <span class="passport-atm-eyebrow">YOUR DIGITAL PILGRIMAGE ID</span>
+      <h2 id="passport-promo-title">मेरा तीर्थ यात्रा पासपोर्ट</h2>
+      <p>हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद</p>
+     </div>
+    </div>
+    <div class="passport-atm-footer"><span>🛕 TEERTH MISSION&nbsp; • &nbsp;DARSHAN RECORD</span><span class="passport-atm-tap">↻ कार्ड पलटें</span></div>
    </div>
-   <div class="passport-atm-main">
-    <div class="passport-atm-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="passport-atm-title">
-     <span class="passport-atm-eyebrow">YOUR DIGITAL PILGRIMAGE ID</span>
-     <h2 id="passport-promo-title">मेरा तीर्थ यात्रा पासपोर्ट</h2>
-     <p>हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद</p>
+   <div class="passport-atm-back" aria-label="तीर्थ यात्रा पासपोर्ट के फायदे">
+    <div class="passport-atm-back-art" aria-hidden="true"></div>
+    <div class="passport-atm-back-top"><span>JKTOUR24</span><span>✦ DIGITAL PILGRIMAGE PASS</span></div>
+    <div class="passport-atm-back-copy">
+     <span class="passport-atm-back-kicker">A NEW IDENTITY FOR EVERY PILGRIM</span>
+     <h2>क्या आपके पास अपना<br><em>तीर्थ यात्रा पासपोर्ट</em> है?</h2>
+     <p>अब हर दर्शन की होगी अपनी एक डिजिटल पहचान!</p>
+    </div>
+    <div class="passport-atm-benefits">
+     <div><b>▣</b><span>डिजिटल पहचान</span></div>
+     <div><b> मंदिर </b><span>दर्शन रिकॉर्ड</span></div>
+     <div><b>⌖</b><span>यात्रा इतिहास</span></div>
+     <div><b>♛</b><span>विशेष सुविधाएँ</span></div>
+    </div>
+    <div class="passport-atm-back-actions">
+     <button type="button" class="passport-atm-back-return">↶ सामने देखें</button>
+     <a href="teerth-yatra-passport.html">मेरा तीर्थ पासपोर्ट देखें <span>→</span></a>
     </div>
    </div>
-   <div class="passport-atm-footer"><span>🛕 TEERTH MISSION&nbsp; • &nbsp;DARSHAN RECORD</span><span class="passport-atm-tap">EXPLORE ↗</span></div>
-  </a>
+  </div>
   <a class="passport-atm-cta" href="teerth-yatra-passport.html">🙏 अपना तीर्थ मिशन शुरू करें <span>→</span></a>
  </div>
 </section>
@@ -1352,5 +1373,69 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 #customer-yatra .customer-yatra-card .customer-yatra-copy{z-index:3!important}
 </style>
 
+
+<style id="jktour24-passport-atm-flip-back-v1">
+#teerth-passport-promo .passport-atm-wrap{width:min(100%,720px);margin:0 auto;perspective:1400px}
+#teerth-passport-promo .passport-atm-flip{position:relative;width:100%;aspect-ratio:1.586/1;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.72,.18,1)}
+#teerth-passport-promo .passport-atm-flip.is-flipped{transform:rotateY(180deg)}
+#teerth-passport-promo .passport-atm-card,#teerth-passport-promo .passport-atm-back{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#teerth-passport-promo .passport-atm-card{cursor:pointer;user-select:none}
+#teerth-passport-promo .passport-atm-card:focus-visible{outline:3px solid #0b68c4;outline-offset:5px}
+#teerth-passport-promo .passport-atm-back{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(5px,1vw,10px);overflow:hidden;padding:clamp(12px,2.7vw,23px);border:2px solid #f1d17a;border-radius:clamp(15px,2.5vw,24px);color:#fff;text-decoration:none;transform:rotateY(180deg);background:linear-gradient(125deg,#030914,#071b36 55%,#1c1a16);box-shadow:inset 0 1px 0 #fff8,0 3px 0 #98702a,0 8px 0 #d7b253,0 18px 32px rgba(5,17,35,.32)}
+#teerth-passport-promo .passport-atm-back-art{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(3,12,27,.95),rgba(4,18,37,.84)),url('Sacred%20Yatra_%20Temples,%20Mountains%20and%20Devotion.png') center/cover no-repeat}
+#teerth-passport-promo .passport-atm-back>*:not(.passport-atm-back-art){position:relative;z-index:1}
+#teerth-passport-promo .passport-atm-back-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f5d88f;font-size:clamp(8px,1.5vw,12px);font-weight:900;letter-spacing:1.2px}
+#teerth-passport-promo .passport-atm-back-top span:first-child{font-size:clamp(12px,2.2vw,18px);color:#fff}
+#teerth-passport-promo .passport-atm-back-copy{text-align:center}
+#teerth-passport-promo .passport-atm-back-kicker{font-size:clamp(6px,1.05vw,9px);font-weight:900;letter-spacing:1.5px;color:#e8c36e}
+#teerth-passport-promo .passport-atm-back-copy h2{margin:4px 0;color:#fff;font-size:clamp(15px,3vw,25px);line-height:1.18}
+#teerth-passport-promo .passport-atm-back-copy h2 em{font-style:normal;color:#f3cd72}
+#teerth-passport-promo .passport-atm-back-copy p{margin:4px 0 0;color:#e9e4d8;font-size:clamp(8px,1.5vw,12px)}
+#teerth-passport-promo .passport-atm-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#teerth-passport-promo .passport-atm-benefits>div{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 3px;border:1px solid #d9b45b99;border-radius:9px;background:#071426b8;text-align:center}
+#teerth-passport-promo .passport-atm-benefits b{display:grid;place-items:center;width:clamp(23px,4vw,34px);height:clamp(23px,4vw,34px);border:1px solid #e8c36e;border-radius:50%;color:#f5d88f;font-size:clamp(12px,2vw,18px)}
+#teerth-passport-promo .passport-atm-benefits span{color:#fff;font-size:clamp(7px,1.25vw,10px);font-weight:800;white-space:nowrap}
+#teerth-passport-promo .passport-atm-back-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#teerth-passport-promo .passport-atm-back-actions button,#teerth-passport-promo .passport-atm-back-actions a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 12px;border:1px solid #e8c36e;border-radius:8px;font-size:clamp(8px,1.45vw,12px);font-weight:900;text-decoration:none}
+#teerth-passport-promo .passport-atm-back-return{background:#10233c;color:#f6d78b;cursor:pointer}
+#teerth-passport-promo .passport-atm-back-actions a{background:linear-gradient(135deg,#fff0b5,#e6b94e 55%,#c18b29);color:#17120a}
+#teerth-passport-promo .passport-atm-back-actions a span{font-size:17px}
+#teerth-passport-promo .passport-atm-tap{color:#ffe39a}
+@media(max-width:520px){
+ #teerth-passport-promo .passport-atm-flip{aspect-ratio:1.586/1}
+ #teerth-passport-promo .passport-atm-back{padding:10px;border-radius:15px;gap:4px}
+ #teerth-passport-promo .passport-atm-back-top{font-size:7px;letter-spacing:.5px}
+ #teerth-passport-promo .passport-atm-back-top span:first-child{font-size:12px}
+ #teerth-passport-promo .passport-atm-back-copy h2{font-size:clamp(14px,4.2vw,19px);margin:3px 0}
+ #teerth-passport-promo .passport-atm-back-copy p{font-size:8px}
+ #teerth-passport-promo .passport-atm-benefits{gap:4px}
+ #teerth-passport-promo .passport-atm-benefits>div{padding:5px 1px;gap:3px;border-radius:7px}
+ #teerth-passport-promo .passport-atm-benefits span{font-size:7px;letter-spacing:-.2px}
+ #teerth-passport-promo .passport-atm-back-actions button,#teerth-passport-promo .passport-atm-back-actions a{min-height:30px;padding:6px 8px;font-size:8px}
+}
+@media(max-width:360px){
+ #teerth-passport-promo .passport-atm-back{padding:8px}
+ #teerth-passport-promo .passport-atm-back-copy h2{font-size:13px}
+ #teerth-passport-promo .passport-atm-benefits span{font-size:6px}
+ #teerth-passport-promo .passport-atm-back-actions button,#teerth-passport-promo .passport-atm-back-actions a{font-size:7px;padding:5px 6px}
+}
+@media(prefers-reduced-motion:reduce){#teerth-passport-promo .passport-atm-flip{transition:none}}
+</style>
+<script id="jktour24-passport-atm-flip-script">
+(function(){
+ const wrap=document.getElementById('passportAtmFlip');
+ if(!wrap)return;
+ const front=wrap.querySelector('.passport-atm-card');
+ const backButton=wrap.querySelector('.passport-atm-back-return');
+ function flip(showBack){
+  wrap.classList.toggle('is-flipped',showBack);
+  front.setAttribute('aria-expanded',String(showBack));
+  front.setAttribute('aria-label',showBack?'पासपोर्ट का अगला हिस्सा देखें':'पासपोर्ट कार्ड पलटकर इसके फायदे देखें');
+ }
+ front.addEventListener('click',()=>flip(true));
+ front.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(true)}});
+ backButton.addEventListener('click',()=>flip(false));
+})();
+</script>
 </body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
