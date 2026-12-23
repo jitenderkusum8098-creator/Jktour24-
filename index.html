@@ -610,6 +610,7 @@ body.customer-yatra-modal-open{overflow:hidden}
  <div class="passport-book-teaser-wrap">
   <button type="button" class="passport-book-cover" id="openPilgrimBook" aria-label="मेरा तीर्थ यात्रा पासपोर्ट खोलें">
    <span class="passport-book-cover-glow"></span>
+   <span class="passport-book-back-face" aria-hidden="true"><span class="back-mark">✦</span><strong>JKTOUR24</strong><small>मेरा तीर्थ यात्रा पासपोर्ट</small><small>YOUR SACRED JOURNEY • YOUR MEMORIES</small></span>
    <span class="passport-book-cover-brand"><img src="logo.svg" alt=""> JKTOUR24</span>
    <span class="passport-book-cover-emblem">✦</span>
    <span class="passport-book-cover-kicker">YOUR DIGITAL PILGRIMAGE JOURNEY</span>
@@ -617,7 +618,7 @@ body.customer-yatra-modal-open{overflow:hidden}
    <span class="passport-book-cover-sub">हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद</span>
    <span class="passport-book-cover-bottom">✦ GOLDEN PASS · OPEN YOUR JOURNEY ✦</span>
   </button>
-  <p class="passport-book-teaser-hint">📖 अपनी तीर्थ पासपोर्ट बुक खोलने के लिए क्लिक करें</p>
+  <p class="passport-book-teaser-hint">👆 किताब को 360° घुमाने के लिए स्वाइप करें · खोलने के लिए टैप करें</p>
  </div>
  <div class="passport-book-modal" id="pilgrimBookModal" aria-hidden="true">
   <button type="button" class="passport-book-close" id="closePilgrimBook" aria-label="बंद करें">×</button>
@@ -1555,7 +1556,31 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  }
  function show(){modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';spread=0;render()}
  function hide(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
- open.addEventListener('click',show);close.addEventListener('click',hide);
+ 
+ let coverAngle=-12,coverDragging=false,coverStartX=0,coverStartAngle=coverAngle,coverDragged=false;
+ function paintCover(){open.style.transform='perspective(1100px) rotateY('+coverAngle+'deg) rotateX(1deg)';}
+ open.style.transformStyle='preserve-3d';
+ open.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  coverDragging=true;coverDragged=false;coverStartX=e.clientX;coverStartAngle=coverAngle;
+  open.setPointerCapture(e.pointerId);
+ });
+ open.addEventListener('pointermove',e=>{
+  if(!coverDragging)return;
+  const dx=e.clientX-coverStartX;
+  if(Math.abs(dx)>5)coverDragged=true;
+  coverAngle=coverStartAngle+dx*.9;
+  paintCover();
+ });
+ function finishCoverDrag(){
+  if(!coverDragging)return;
+  coverDragging=false;
+  if(coverDragged){open.dataset.dragged='1';setTimeout(()=>{delete open.dataset.dragged},250)}
+ }
+ open.addEventListener('pointerup',finishCoverDrag);
+ open.addEventListener('pointercancel',finishCoverDrag);
+ open.addEventListener('click',e=>{if(open.dataset.dragged==='1'){e.preventDefault();e.stopImmediatePropagation();return}show()});
+ close.addEventListener('click',hide);
  next.addEventListener('click',()=>{spread=spread===3?0:Math.min(3,spread+1);render()});
  prev.addEventListener('click',()=>{spread=Math.max(0,spread-1);render()});
  modal.addEventListener('click',e=>{if(e.target===modal)hide()});
@@ -1808,6 +1833,52 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  }
  #teerth-passport-promo .passport-book-inner-symbol{font-size:36px!important}
  #teerth-passport-promo .passport-book-cover-inside small{font-size:8px!important}
+}
+
+
+/* Interactive 360-degree spin for the homepage passport book */
+#teerth-passport-promo .passport-book-teaser-wrap{perspective:1400px!important}
+#teerth-passport-promo .passport-book-cover{
+ transform-style:preserve-3d!important;
+ backface-visibility:visible!important;
+ cursor:grab!important;
+ touch-action:pan-y!important;
+ user-select:none!important;
+ -webkit-user-select:none!important;
+ transition:box-shadow .25s ease!important;
+}
+#teerth-passport-promo .passport-book-cover:active{cursor:grabbing!important}
+#teerth-passport-promo .passport-book-cover>*:not(.passport-book-back-face){
+ backface-visibility:hidden!important;
+}
+#teerth-passport-promo .passport-book-back-face{
+ position:absolute!important;inset:0!important;z-index:5!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:14px!important;padding:24px!important;
+ border:2px solid #d9b45d!important;border-radius:5px 13px 13px 5px!important;
+ background:radial-gradient(ellipse at 50% 35%,#173b58 0%,#0b2742 48%,#050e1b 100%)!important;
+ color:#f4d58b!important;text-align:center!important;
+ transform:rotateY(180deg) translateZ(1px)!important;
+ backface-visibility:hidden!important;pointer-events:none!important;
+ box-shadow:inset 0 0 0 7px #d8b65b20,inset 0 0 24px #0008!important;
+}
+#teerth-passport-promo .passport-book-back-face:before{
+ content:"";position:absolute;inset:12px;border:1px solid #dcb85e;pointer-events:none;
+}
+#teerth-passport-promo .passport-book-back-face strong{
+ font-size:clamp(20px,4vw,30px)!important;letter-spacing:2px!important;
+}
+#teerth-passport-promo .passport-book-back-face small{
+ font-size:10px!important;letter-spacing:1.4px!important;color:#e7d7b0!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-mark{
+ font-size:38px!important;color:#e8c36e!important;
+}
+@media(max-width:600px){
+ #teerth-passport-promo .passport-book-back-face{gap:11px!important;padding:16px!important}
+ #teerth-passport-promo .passport-book-back-face strong{font-size:clamp(18px,5vw,25px)!important}
+ #teerth-passport-promo .passport-book-back-face small{font-size:8px!important}
 }
 
 </style></body></html>
