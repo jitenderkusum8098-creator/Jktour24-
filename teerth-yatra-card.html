@@ -432,26 +432,36 @@ $('cancelTourBookTitle').addEventListener('click',()=>{$('tourBookEditor').class
 $('saveTourBookTitle').addEventListener('click',async()=>{const title=$('tourBookTitleInput').value.trim(),token=localStorage.getItem('jktour24_teerth_token');if(title.length<2){$('tourBookMessage').textContent='नाम कम-से-कम 2 अक्षर का लिखें।';return;}const btn=$('saveTourBookTitle');btn.disabled=true;btn.textContent='सेव हो रहा है…';try{const result=await api('passport_update_tour_book_title',{token,title});currentPassport.user.tour_book_title=result.tour_book_title;$('tourBookTitle').textContent=result.tour_book_title;$('tourBookEditor').classList.add('hide');$('tourBookMessage').textContent='बुक का नाम सेव हो गया।';}catch(e){$('tourBookMessage').textContent=e.message;}finally{btn.disabled=false;btn.textContent='सेव करें';}});
 $('share').addEventListener('click',async()=>{
  const id=$('yatraId').textContent,url=new URL('teerth-yatra-share.html',location.href);url.searchParams.set('id',id);
- const name=$('name').textContent||'यात्री',count=$('count').textContent||'0',percent=$('percent').textContent||'0%';
- const details='🙏 JKTour24 Super Teerth Master Card\nयात्री: '+name+'\nYatra ID: '+id+'\nपूरे किए मंदिर: '+count+'\n100 तीर्थ लक्ष्य: '+percent;
- const msg=details+'\nयात्री का सार्वजनिक कार्ड देखें: '+url.href;
+ const name=$('name').textContent||'यात्री',isBharat=!$('bharatBookSlide').hidden,bookTitle=isBharat?($('tourBookTitle').textContent||'भारत दर्शन'):'मेरा तीर्थ यात्रा पासपोर्ट';
+ const msg='🙏 JKTour24 डिजिटल पासपोर्ट\nयात्री: '+name+'\nदोनों किताबें देखें: '+url.href;
  try{
   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');
-  const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#06152d');bg.addColorStop(.58,'#12385b');bg.addColorStop(1,'#071a35');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
-  ctx.strokeStyle='#dfbd69';ctx.lineWidth=12;ctx.strokeRect(34,34,1012,1282);ctx.strokeStyle='#dfbd6970';ctx.lineWidth=2;ctx.strokeRect(58,58,964,1234);
-  ctx.textAlign='center';ctx.fillStyle='#f6d98e';ctx.font='bold 34px Arial';ctx.fillText('JKTOUR24  ·  TEERTH YATRA COMMUNITY',540,150);
-  ctx.font='100px Arial';ctx.fillText('🛕',540,310);ctx.fillStyle='#ffe5a1';ctx.font='bold 64px Arial';ctx.fillText('SUPER TEERTH MASTER CARD',540,420);
-  ctx.fillStyle='#dce5f0';ctx.font='34px Arial';ctx.fillText('यात्री का तीर्थ यात्रा पासपोर्ट',540,485);
-  ctx.fillStyle='#fff8e8';ctx.beginPath();ctx.roundRect(110,550,860,190,24);ctx.fill();ctx.fillStyle='#73551e';ctx.font='bold 26px Arial';ctx.fillText('तीर्थ यात्री / YATRI',540,615);
-  ctx.fillStyle='#10213a';ctx.font='bold 54px Arial';ctx.fillText(name,540,690);
-  ctx.fillStyle='#f6d98e';ctx.font='bold 34px Arial';ctx.fillText('UNIQUE YATRA ID',540,830);ctx.font='bold 40px Arial';ctx.fillText(id,540,890);
-  const stats=[['मंदिर पूरे',count],['दर्शन बाकी',$('remaining').textContent||'—'],['लक्ष्य पूरा',percent]];
-  stats.forEach((a,i)=>{const x=105+i*300;ctx.beginPath();ctx.roundRect(x,960,270,150,20);ctx.fillStyle='#ffffff15';ctx.fill();ctx.fillStyle='#ffe09a';ctx.font='bold 42px Arial';ctx.fillText(a[1],x+135,1025);ctx.fillStyle='#e1e8f1';ctx.font='26px Arial';ctx.fillText(a[0],x+135,1070);});
-  ctx.fillStyle='#f6d98e';ctx.font='bold 30px Arial';ctx.fillText('मेरी तीर्थ यात्रा · JKTour24',540,1190);ctx.fillStyle='#e1e8f1';ctx.font='22px Arial';ctx.fillText('सत्यापित दर्शन ही उपलब्धि में गिने जाते हैं',540,1240);
+  ctx.fillStyle='#f7f3e9';ctx.fillRect(0,0,1080,1350);
+  const shadow=ctx.createLinearGradient(130,0,930,1350);shadow.addColorStop(0,'#00000000');shadow.addColorStop(1,'#00000022');ctx.fillStyle=shadow;ctx.fillRect(0,0,1080,1350);
+  ctx.save();ctx.translate(540,665);ctx.rotate(-.012);
+  ctx.fillStyle='#050b13';ctx.fillRect(-365,-555,730,1110);
+  ctx.fillStyle='#b58b39';ctx.fillRect(-350,-570,720,1110);
+  const cover=ctx.createLinearGradient(-340,-560,340,540);cover.addColorStop(0,'#173f61');cover.addColorStop(.5,'#0b2b4d');cover.addColorStop(1,'#061a34');ctx.fillStyle=cover;ctx.fillRect(-340,-560,700,1090);
+  ctx.strokeStyle='#e5c46c';ctx.lineWidth=8;ctx.strokeRect(-320,-540,660,1050);ctx.lineWidth=2;ctx.strokeRect(-303,-523,626,1016);
+  ctx.fillStyle='#061426';ctx.fillRect(-340,-560,22,1090);ctx.fillStyle='#d7b65f';ctx.fillRect(-318,-560,5,1090);
+  ctx.textAlign='center';ctx.fillStyle='#f6d98e';ctx.strokeStyle='#e6bd62';ctx.lineWidth=4;
+  ctx.beginPath();ctx.roundRect(-135,-475,90,90,22);ctx.stroke();ctx.font='bold 58px Arial';ctx.fillText('JK',-90,-414);
+  ctx.font='bold 35px Arial';ctx.letterSpacing='7px';ctx.fillText('JKTOUR24',95,-415);ctx.letterSpacing='0px';
+  ctx.font='105px Arial';ctx.fillText('✦',0,-245);
+  ctx.font='bold 22px Arial';ctx.letterSpacing='4px';ctx.fillText(isBharat?'YOUR DIGITAL INDIA JOURNEY':'YOUR DIGITAL PILGRIMAGE JOURNEY',0,-165);ctx.letterSpacing='0px';
+  ctx.font='bold 76px "Noto Sans Devanagari",Arial';ctx.font='bold 76px "Noto Sans Devanagari",Arial';ctx.fillText(bookTitle,0,-35);
+  ctx.fillStyle='#dce5f0';ctx.font='32px "Noto Sans Devanagari",Arial';ctx.fillText(isBharat?'भारत के शहर · संस्कृति · यादगार सफर':'हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद',0,45);
+  const plaque=ctx.createLinearGradient(-270,100,270,245);plaque.addColorStop(0,'#fff4d2');plaque.addColorStop(1,'#e7c66f');ctx.fillStyle=plaque;ctx.beginPath();ctx.roundRect(-270,105,540,145,72);ctx.fill();
+  ctx.strokeStyle='#f1d887';ctx.lineWidth=5;ctx.stroke();
+  ctx.fillStyle='#74531c';ctx.font='bold 20px Arial';ctx.letterSpacing='3px';ctx.fillText(isBharat?'PERSONAL INDIA TRAVEL BOOK':'PERSONAL PILGRIMAGE PASSPORT',0,155);ctx.letterSpacing='0px';
+  ctx.fillStyle='#172b45';ctx.font='bold 48px "Noto Sans Devanagari",Arial';ctx.fillText(name.length>22?name.slice(0,22):name,0,215);
+  ctx.fillStyle='#f6d98e';ctx.font='bold 23px Arial';ctx.fillText(isBharat?'✦ DISCOVER INDIA · OPEN YOUR JOURNEY ✦':'✦ GOLDEN PASS · OPEN YOUR JOURNEY ✦',0,340);
+  ctx.restore();
+  ctx.textAlign='center';ctx.fillStyle='#775a25';ctx.font='bold 30px Arial';ctx.fillText('JKTour24 · आपकी दो डिजिटल यात्रा किताबें',540,1240);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(blob){const file=new File([blob],'JKTour24-Teerth-Passport.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'JKTour24 Super Teerth Master Card',text:msg});return;}}
+  if(blob){const file=new File([blob],'JKTour24-Digital-Passport-Book.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'JKTour24 डिजिटल पासपोर्ट',text:msg});return;}}
  }catch(e){}
- try{if(navigator.share){await navigator.share({title:'JKTour24 Super Teerth Master Card',text:msg,url:url.href});return;}}catch(e){}
+ try{if(navigator.share){await navigator.share({title:'JKTour24 डिजिटल पासपोर्ट',text:msg,url:url.href});return;}}catch(e){}
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
 });
 $('logout').addEventListener('click',async()=>{const token=localStorage.getItem('jktour24_teerth_token');try{await api('passport_logout',{token});}catch{}localStorage.removeItem('jktour24_teerth_token');localStorage.removeItem('jktour24_teerth_user');window.location.href='teerth-yatra-passport.html';});
