@@ -1025,5 +1025,53 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 }
 </style>
 
+
+<style id="jktour24-passport-atm-card-v1">
+/* Turn the homepage passport promotion into a compact ATM-style premium card. */
+#teerth-passport-promo{padding:24px 4%;background:linear-gradient(180deg,#f8f5ed 0%,#fff 100%)}
+#teerth-passport-promo .passport-promo-inner{
+ position:relative;display:block;width:min(100%,760px);aspect-ratio:1.586/1;min-height:0;
+ margin:0 auto;border:2px solid #d9b85e;border-radius:22px;overflow:hidden;
+ background:linear-gradient(125deg,#06172e 0%,#10375a 62%,#342817 100%);
+ box-shadow:inset 0 1px 0 #fff7,0 5px 0 #9c762d,0 12px 24px rgba(7,26,53,.28),0 24px 42px rgba(7,26,53,.14);
+ transform:perspective(1000px) rotateX(1deg) rotateY(-1deg);
+}
+#teerth-passport-promo .passport-promo-inner:before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 24%,transparent 72%,rgba(240,201,111,.12)),
+ radial-gradient(circle at 92% 10%,rgba(240,201,111,.2),transparent 34%);
+}
+#teerth-passport-promo .passport-promo-visual{
+ position:absolute;inset:0;z-index:0;min-height:0;height:100%;padding:0;opacity:.25;
+ background-position:center;background-size:cover;order:initial;
+}
+#teerth-passport-promo .passport-promo-badge{display:none}
+#teerth-passport-promo .passport-promo-copy{
+ position:relative;z-index:2;width:100%;height:100%;padding:clamp(15px,3vw,28px);
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ background:linear-gradient(90deg,rgba(5,20,40,.94),rgba(5,20,40,.72) 70%,rgba(5,20,40,.48));
+}
+#teerth-passport-promo .passport-promo-kicker{font-size:clamp(8px,1.5vw,11px);letter-spacing:1.3px}
+#teerth-passport-promo .passport-promo-copy h2{font-size:clamp(20px,4vw,34px);line-height:1.12;margin:8px 0;color:#ffe2a0;text-shadow:0 2px 8px #0008}
+#teerth-passport-promo .passport-promo-copy p{font-size:clamp(10px,1.8vw,14px);line-height:1.45;margin:0 0 9px;max-width:590px}
+#teerth-passport-promo .passport-promo-points{gap:6px;margin:2px 0 10px}
+#teerth-passport-promo .passport-promo-points span{font-size:clamp(8px,1.5vw,11px);padding:5px 8px}
+#teerth-passport-promo .passport-promo-btn{min-height:34px;padding:8px 13px;border-radius:7px;font-size:clamp(10px,1.7vw,13px);box-shadow:0 3px 10px #0004}
+@media(max-width:680px){
+ #teerth-passport-promo{padding:18px 4%}
+ #teerth-passport-promo .passport-promo-inner{width:100%;aspect-ratio:1.586/1;min-height:0;border-radius:17px;transform:none;box-shadow:inset 0 1px 0 #fff7,0 4px 0 #9c762d,0 12px 22px rgba(7,26,53,.24)}
+ #teerth-passport-promo .passport-promo-copy{padding:13px 15px}
+ #teerth-passport-promo .passport-promo-kicker{font-size:8px;letter-spacing:.7px}
+ #teerth-passport-promo .passport-promo-copy h2{font-size:clamp(18px,5.4vw,24px);margin:6px 0}
+ #teerth-passport-promo .passport-promo-copy p{font-size:10px;line-height:1.35;margin-bottom:6px}
+ #teerth-passport-promo .passport-promo-points{gap:4px;margin:0 0 7px}
+ #teerth-passport-promo .passport-promo-points span{font-size:8px;padding:4px 6px}
+ #teerth-passport-promo .passport-promo-btn{min-height:29px;padding:6px 10px;font-size:10px}
+}
+@media(max-width:360px){
+ #teerth-passport-promo .passport-promo-points span:last-child{display:none}
+ #teerth-passport-promo .passport-promo-copy p{font-size:9px}
+}
+</style>
 </body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
