@@ -709,7 +709,11 @@ Deno.serve(async(req:Request)=>{
    if(!user||!place)return json({error:"यात्री या सक्रिय पर्यटन स्थल नहीं मिला।"},404);
    const {data:existing,error:lookupError}=await db.from("jktour24_tourism_passport_visits").select("id").eq("user_id",userId).eq("tour_place_id",placeId).eq("visited_on",visitedOn).maybeSingle();
    if(lookupError)return json({error:"इस तारीख का रिकॉर्ड जाँच नहीं हो पाया।"},500);
-   if(existing)return json({error:"इस जगह की इस तारीख की यात्रा पहले से दर्ज है।"},409);
+   if(existing){
+    const {data:record,error}=await db.from("jktour24_tourism_passport_visits").update({verified:true,verified_at:new Date().toISOString(),verified_by:ctx.user.email||ctx.user.id,notes:"Admin द्वारा सत्यापित"}).eq("id",existing.id).select("id").single();
+    if(error||!record)return json({error:"पुराना भारत दर्शन दोबारा सत्यापित नहीं हो पाया।"},500);
+    return json({ok:true,id:record.id});
+   }
    const {data:record,error}=await db.from("jktour24_tourism_passport_visits").insert({user_id:userId,tour_place_id:placeId,shared_place_id:place.shared_place_id,visited_on:visitedOn,verified:true,verified_at:new Date().toISOString(),verified_by:ctx.user.email||ctx.user.id,notes:"Admin द्वारा सत्यापित"}).select("id").single();
    if(error||!record)return json({error:"भारत दर्शन सत्यापित नहीं हो पाया।"},500);
    return json({ok:true,id:record.id});
