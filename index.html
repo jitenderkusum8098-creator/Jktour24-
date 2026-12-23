@@ -540,7 +540,23 @@
   #featured-package .tour-card{border-width:2px!important;border-radius:23px!important}
 }
 </style>
-</head>
+<style id="jktour24-travel-photo-original-ratio-lightbox-v1">
+.customer-yatra-track{align-items:center}
+.customer-yatra-card{display:flex;flex-direction:column;justify-content:center}
+.customer-yatra-media{flex:0 0 auto}
+.customer-yatra-copy{pointer-events:none}
+.customer-yatra-lightbox{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:58px 56px 30px;background:rgba(2,6,13,.96);backdrop-filter:blur(8px)}
+.customer-yatra-lightbox.is-open{display:flex}
+.customer-yatra-lightbox figure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0;width:100%;height:100%;min-width:0}
+.customer-yatra-lightbox img{display:block;max-width:100%;max-height:calc(100% - 42px);width:auto;height:auto;object-fit:contain;border:2px solid #e7c36f;border-radius:12px;box-shadow:0 12px 45px #000b}
+.customer-yatra-lightbox figcaption{max-width:90%;color:#f5dfaa;text-align:center;font-size:14px;line-height:1.5}
+.customer-yatra-lightbox button{position:absolute;z-index:2;border:1px solid #f7dc98;background:linear-gradient(135deg,#ffe8a4,#d49c36);color:#121722;border-radius:50%;width:44px;height:44px;font-size:29px;line-height:1;cursor:pointer;box-shadow:0 5px 18px #0008}
+.customer-yatra-lightbox-close{top:14px;right:14px;font-size:30px!important}
+.customer-yatra-lightbox-prev{left:10px;top:50%;transform:translateY(-50%)}
+.customer-yatra-lightbox-next{right:10px;top:50%;transform:translateY(-50%)}
+body.customer-yatra-modal-open{overflow:hidden}
+@media(max-width:600px){.customer-yatra-lightbox{padding:58px 40px 24px}.customer-yatra-lightbox img{max-width:100%;max-height:calc(100% - 52px);border-radius:9px}.customer-yatra-lightbox button{width:34px;height:34px;font-size:23px}.customer-yatra-lightbox-close{top:12px;right:10px}.customer-yatra-lightbox-prev{left:4px}.customer-yatra-lightbox-next{right:4px}.customer-yatra-lightbox figcaption{font-size:12px}}
+</style></head>
 <body>
 <header class="top"><div class="brand"><img class="brand-logo" src="logo.svg" alt="JKTour24 logo"><div>JKTOUR24<small>TRAVEL MORE, WORRY LESS</small></div></div><a class="my-booking-shortcut" id="myBookingShortcut" href="booking-status.html" aria-label="मेरी बुकिंग देखें">🎫 <span>My Booking</span></a><button class="mobile-menu-toggle" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><nav class="nav" id="primary-navigation"><a href="#package">पैकेज</a><a href="booking.html?package=khatu">🚌 बस बुकिंग</a><a href="yatra-saathi.html">🧭 Yatra Saathi</a><a href="#itinerary">यात्रा कार्यक्रम</a><a href="#included">क्या शामिल है</a><a href="#contact">संपर्क</a></nav></header>
 <section class="hero" id="package" aria-label="JKTOUR24 उज्जैन और ओंकारेश्वर यात्रा बैनर"></section>
@@ -1173,10 +1189,10 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 .customer-yatra-viewport{overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:12px 0 20px}
 .customer-yatra-viewport::-webkit-scrollbar{display:none}
 .customer-yatra-track{display:flex;align-items:stretch;gap:16px;width:max-content;min-width:100%;padding:0 calc((100vw - min(100vw - 112px,760px))/2);box-sizing:border-box}
-.customer-yatra-card{position:relative;flex:0 0 min(76vw,520px);width:min(76vw,520px);height:clamp(390px,54vw,540px);overflow:hidden;border:3px solid #e7c36f;border-radius:24px;background:#111c2b;box-shadow:0 15px 38px #0009,inset 0 1px #fff8;scroll-snap-align:center;transform:scale(.965);transition:transform .3s ease,box-shadow .3s ease}
+.customer-yatra-card{position:relative;flex:0 0 min(76vw,520px);width:min(76vw,520px);height:auto;align-self:center;overflow:hidden;border:3px solid #e7c36f;border-radius:24px;background:#111c2b;box-shadow:0 15px 38px #0009,inset 0 1px #fff8;scroll-snap-align:center;transform:scale(.965);transition:transform .3s ease,box-shadow .3s ease}
 .customer-yatra-card.is-active{transform:scale(1);box-shadow:0 18px 42px #0009,0 0 0 2px #f6db9b77,0 0 22px #e7c36f25}
-.customer-yatra-media{display:block;width:100%;height:100%;object-fit:cover;background:#111}
-.customer-yatra-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#030812e8);pointer-events:none}
+.customer-yatra-media{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#111;cursor:zoom-in}.customer-yatra-card video.customer-yatra-media{cursor:pointer}
+.customer-yatra-card:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(180deg,transparent,#030812d9);pointer-events:none}
 .customer-yatra-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:24px 25px 22px}
 .customer-yatra-copy strong{display:block;font-size:clamp(21px,3vw,29px);color:#fff;font-weight:900;text-shadow:0 2px 10px #000}
 .customer-yatra-copy p{margin:5px 0 0;color:#f0dba9;font-size:12px;line-height:1.5}
@@ -1188,7 +1204,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 .customer-yatra-dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:#68717e;cursor:pointer;transition:all .2s}
 .customer-yatra-dot.active{width:24px;background:#e9c36b}
 .customer-yatra-loading,.customer-yatra-empty{width:min(700px,80vw);min-height:180px;display:grid;place-items:center;text-align:center;padding:30px;border:1px dashed #b9944c;border-radius:16px;color:#e8d4a5;background:#ffffff08}
-@media(max-width:600px){.customer-yatra{padding:35px 0 30px}.customer-yatra-heading{margin-bottom:15px}.customer-yatra-heading p{font-size:12px}.customer-yatra-stage{padding:0 28px}.customer-yatra-track{gap:10px;padding:0 calc((100vw - 84vw)/2)}.customer-yatra-card{flex-basis:84vw;width:84vw;height:clamp(390px,112vw,460px);border-width:3px;border-radius:22px}.customer-yatra-arrow{width:34px;height:34px;font-size:25px}.customer-yatra-prev{left:1px}.customer-yatra-next{right:1px}.customer-yatra-copy{padding:20px 18px 19px}.customer-yatra-copy strong{font-size:22px}.customer-yatra-type{top:10px;right:10px;font-size:10px}.customer-yatra-foot{font-size:10px}}
+@media(max-width:600px){.customer-yatra{padding:35px 0 30px}.customer-yatra-heading{margin-bottom:15px}.customer-yatra-heading p{font-size:12px}.customer-yatra-stage{padding:0 28px}.customer-yatra-track{gap:10px;padding:0 calc((100vw - 84vw)/2)}.customer-yatra-card{flex-basis:84vw;width:84vw;height:auto;max-height:72vh;border-width:3px;border-radius:22px}.customer-yatra-arrow{width:34px;height:34px;font-size:25px}.customer-yatra-prev{left:1px}.customer-yatra-next{right:1px}.customer-yatra-copy{padding:20px 18px 19px}.customer-yatra-copy strong{font-size:22px}.customer-yatra-media{max-height:72vh}.customer-yatra-type{top:10px;right:10px;font-size:10px}.customer-yatra-foot{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.customer-yatra-viewport{scroll-behavior:auto}.customer-yatra-card,.customer-yatra-dot{transition:none}}
 </style>
 
@@ -1211,6 +1227,21 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   dots.innerHTML=cards.map((x,i)=>'<button type="button" class="customer-yatra-dot'+(i===0?' active':'')+'" aria-label="याद '+(i+1)+'" data-index="'+i+'"></button>').join("");
   dots.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>go(Number(b.dataset.index))));
   go(0);paintActive();
+  if(!document.getElementById("customerYatraLightbox")){
+   const modal=document.createElement("div");modal.id="customerYatraLightbox";modal.className="customer-yatra-lightbox";modal.setAttribute("aria-hidden","true");
+   modal.innerHTML='<button type="button" class="customer-yatra-lightbox-close" aria-label="बंद करें">×</button><button type="button" class="customer-yatra-lightbox-prev" aria-label="पिछली फोटो">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="customer-yatra-lightbox-next" aria-label="अगली फोटो">›</button>';
+   document.body.appendChild(modal);
+   const photo=modal.querySelector("img"),caption=modal.querySelector("figcaption");
+   let photoIndex=0;
+   function showPhoto(i){const photos=cards.filter(x=>x.media_type!=="video");if(!photos.length)return;photoIndex=(i+photos.length)%photos.length;const x=photos[photoIndex];photo.src=x.media_url;photo.alt=x.title||"यात्रा के खूबसूरत पल";caption.textContent=(x.title||"यात्रा के खूबसूरत पल")+(x.caption?" — "+x.caption:"");}
+   function closePhoto(){modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("customer-yatra-modal-open");photo.removeAttribute("src")}
+   track.addEventListener("click",e=>{const img=e.target.closest(".customer-yatra-card img.customer-yatra-media");if(!img)return;const card=img.closest(".customer-yatra-card");const visible=[...track.querySelectorAll(".customer-yatra-card")].filter(el=>el.querySelector("img.customer-yatra-media"));showPhoto(visible.indexOf(card));modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("customer-yatra-modal-open")});
+   modal.querySelector(".customer-yatra-lightbox-close").addEventListener("click",closePhoto);
+   modal.querySelector(".customer-yatra-lightbox-prev").addEventListener("click",()=>showPhoto(photoIndex-1));
+   modal.querySelector(".customer-yatra-lightbox-next").addEventListener("click",()=>showPhoto(photoIndex+1));
+   modal.addEventListener("click",e=>{if(e.target===modal)closePhoto()});
+   document.addEventListener("keydown",e=>{if(!modal.classList.contains("is-open"))return;if(e.key==="Escape")closePhoto();if(e.key==="ArrowLeft")showPhoto(photoIndex-1);if(e.key==="ArrowRight")showPhoto(photoIndex+1)});
+  }
  }
  document.querySelector(".customer-yatra-prev")?.addEventListener("click",()=>go(activeIndex()-1));
  document.querySelector(".customer-yatra-next")?.addEventListener("click",()=>go(activeIndex()+1));
