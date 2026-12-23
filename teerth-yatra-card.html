@@ -69,6 +69,43 @@
 .book-slide.show-back:before,.book-slide.show-back:after{visibility:hidden}
 .book-rotate-hint{text-align:center;color:#e9ca7b;font-size:11px;font-weight:800;margin:7px auto 0;letter-spacing:.2px}
 @media(max-width:500px){.book-back-face .back-ornament{margin:25px 0 15px}.book-back-face .back-title{font-size:23px}}
+
+/* Full-screen clean presentation matching the supplied JKTOUR24 reference */
+html,body{min-height:100%;background:#fbfaf5!important}
+body{background:#fbfaf5!important}
+.wrap{width:100%!important;max-width:none!important;margin:0 auto!important;padding:0 12px 38px!important}
+.eyebrow{display:none!important}
+.card{width:100%!important;max-width:none!important;margin:0!important;padding:22px 12px 35px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fbfaf5!important;color:#17243a!important;overflow:visible!important}
+.card:before{display:none!important}
+.card>.top,.card>.title,.card>.caption{display:none!important}
+.book-carousel{width:100%!important;max-width:none!important;margin:0 auto!important;padding:12px 0 0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.book-carousel-head{display:none!important}
+.book-carousel-stage{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;margin:0 auto!important;gap:0!important}
+.book-arrow{display:none!important}
+.book-slide{width:min(82vw,480px)!important;max-width:480px!important;height:auto!important;aspect-ratio:0.68!important;min-height:0!important;margin:10px auto 22px!important;padding:6% 5% 5% 10%!important;border:2px solid #d9b75b!important;border-radius:5px 13px 13px 5px!important;background:radial-gradient(ellipse at 65% 30%,#153b5c 0%,#0a2949 48%,#061b35 100%)!important;box-shadow:-10px 8px 0 #050b13,-14px 12px 0 #b38d3c,0 25px 36px #0004,inset 5px 0 0 #06101d,inset 10px 0 0 #c8a85a!important;transform:perspective(1100px) rotateY(-4deg)!important;overflow:hidden!important}
+.book-slide:before{left:4.5%!important;top:4%!important;bottom:4%!important;width:2.2%!important}
+.book-slide:after{right:0!important;width:2.5%!important}
+.book-cover-kicker{margin:8% 0 0!important;gap:3%!important;font-size:clamp(10px,2.4vw,15px)!important;letter-spacing:clamp(1px,.5vw,3px)!important}
+.cover-jk-mark{width:clamp(34px,8vw,48px)!important;height:clamp(34px,8vw,48px)!important;font-size:clamp(17px,4vw,24px)!important}
+.book-symbol{font-size:clamp(35px,8vw,52px)!important;margin:7% 0 5%!important}
+.book-cover-eyebrow{font-size:clamp(8px,1.8vw,11px)!important;letter-spacing:clamp(1px,.35vw,2px)!important;margin-bottom:4%!important}
+.book-cover-title{font-size:clamp(26px,6.3vw,39px)!important;line-height:1.48!important;margin:0 auto 4%!important}
+.book-slide p.book-cover-tagline{font-size:clamp(11px,2.5vw,15px)!important;line-height:1.7!important;max-width:95%!important;margin:5% auto!important}
+.book-cover-foot{font-size:clamp(9px,2vw,12px)!important;letter-spacing:clamp(.5px,.3vw,1.5px)!important;margin-top:auto!important;margin-bottom:5%!important}
+.book-carousel-bottom{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;margin:6px auto 22px!important;color:#806329!important}
+.book-carousel-bottom #bookHint{font-size:clamp(12px,3vw,16px)!important;font-weight:800!important;text-align:center!important;line-height:1.5!important}
+.book-dots{display:flex!important}
+.book-rotate-hint{font-size:13px!important;color:#806329!important;margin:10px auto 20px!important}
+#openFullPassport{margin:12px auto 20px!important;min-width:210px!important;display:block!important}
+#tourBookCatalog{max-width:900px!important;margin:20px auto!important}
+.namebox,.idrow,.stats,.progress-head,.track,.quick-progress,.section,.footnote,.actions{max-width:900px;margin-left:auto!important;margin-right:auto!important}
+.namebox{margin-top:22px!important}
+@media(max-width:500px){
+.card{padding:14px 8px 28px!important}
+.book-slide{width:min(86vw,390px)!important;aspect-ratio:.68!important;margin:7px auto 16px!important}
+.book-cover-title{font-size:clamp(25px,7vw,32px)!important}
+.book-carousel-bottom #bookHint{padding:0 8px}
+}
 </style></head><body>
 <header><div class="brand">JKTOUR24<small>SUPER TEERTH PASSPORT</small></div><a class="headlink" href="teerth-yatra-passport.html">← पासपोर्ट पेज</a></header>
 <main class="wrap"><div class="eyebrow">🙏 आपकी आध्यात्मिक यात्रा का डिजिटल साथी 🙏</div><div id="loading" class="status">आपका Super Teerth Master Card तैयार किया जा रहा है…</div><div id="error" class="status error hide"></div>
