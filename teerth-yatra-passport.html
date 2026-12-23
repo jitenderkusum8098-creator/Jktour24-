@@ -110,5 +110,6 @@ function render(){list.innerHTML=missions.map(m=>{const done=m.places.filter((_,
 
 render();
 loadAdminMandirs().then(render);
+setInterval(()=>loadAdminMandirs().then(render),60000);
 refreshPassport();
 </script></body></html>
