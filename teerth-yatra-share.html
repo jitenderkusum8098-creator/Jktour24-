@@ -465,7 +465,7 @@ async function sharePassport(mode='message'){
 
  const id=$('yatraId').textContent,url=new URL('teerth-yatra-share.html',location.href);url.searchParams.set('id',id);
  const name=$('name').textContent||'यात्री',isBharat=!$('bharatBookSlide').hidden,bookTitle=isBharat?($('tourBookTitle').textContent||'भारत दर्शन'):'मेरा तीर्थ यात्रा पासपोर्ट';
- const msg=mode==='status'?'मेरी भारत दर्शन और तीर्थ यात्रा की कहानी देखिए! ❤️ JKTour24 के साथ कम बजट में आप भी शानदार यात्राएँ कर सकते हैं।': '🙏 नमस्कार दोस्तों! ❤️\\n\\nमैंने JKTour24 के साथ अपनी भारत दर्शन और तीर्थ यात्रा का खूबसूरत सफर शुरू किया है। 🚌\\n\\nअब तक मैं कहाँ-कहाँ घूम चुका हूँ और किन तीर्थ स्थलों के दर्शन किए हैं, मेरी डिजिटल पासपोर्ट बुक में देखिए। 📖\\n\\n👇 मेरी यात्रा यहाँ देखें:\\n'+url.href+'\\n\\nदोस्तों, घूमने के लिए बहुत पैसे नहीं, बस घूमने का शौक होना चाहिए! ❤️ आप भी मेरी तरह कम बजट में शानदार यात्राएँ कर सकते हैं।\\n\\n🌍 JKTour24 की ओर से आप सभी का स्वागत है!\\n\\nहमारा प्रयास है कि हर कोई किफायती टूर पैकेज के साथ भारत घूम सके और खूबसूरत यादें बना सके।\\n\\n🚌 धार्मिक यात्राएँ | भारत दर्शन | बजट टूर\\n\\nJKTour24 – सफर आपका, यादें हमेशा के लिए! ❤️\\n\\n🌐 हमारी वेबसाइट:\\nhttps://jitenderkusum8098-creator.github.io/Jktour24-/';
+ const msg=mode==='status'?'मेरी भारत दर्शन और तीर्थ यात्रा की कहानी देखिए! ❤️ JKTour24 के साथ कम बजट में आप भी शानदार यात्राएँ कर सकते हैं।': '🙏 नमस्कार दोस्तों! ❤️\n\nमैंने JKTour24 के साथ अपनी भारत दर्शन और तीर्थ यात्रा का खूबसूरत सफर शुरू किया है। 🚌\n\nअब तक मैं कहाँ-कहाँ घूम चुका हूँ और किन तीर्थ स्थलों के दर्शन किए हैं, मेरी डिजिटल पासपोर्ट बुक में देखिए। 📖\n\n👇 मेरी यात्रा यहाँ देखें:\n'+url.href+'\n\nदोस्तों, घूमने के लिए बहुत पैसे नहीं, बस घूमने का शौक होना चाहिए! ❤️ आप भी मेरी तरह कम बजट में शानदार यात्राएँ कर सकते हैं।\n\n🌍 JKTour24 की ओर से आप सभी का स्वागत है!\n\nहमारा प्रयास है कि हर कोई किफायती टूर पैकेज के साथ भारत घूम सके और खूबसूरत यादें बना सके।\n\n🚌 धार्मिक यात्राएँ | भारत दर्शन | बजट टूर\n\nJKTour24 – सफर आपका, यादें हमेशा के लिए! ❤️\n\n🌐 हमारी वेबसाइट:\nhttps://jitenderkusum8098-creator.github.io/Jktour24-/';
  try{
   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');
   ctx.fillStyle='#f7f3e9';ctx.fillRect(0,0,1080,1350);
@@ -501,7 +501,6 @@ async function sharePassport(mode='message'){
  try{if(navigator.share){await navigator.share({title:'JKTour24 डिजिटल पासपोर्ट',text:msg,url:url.href});return;}}catch(e){}
  if(mode==='status'){$('statusHelp').style.display='block';alert('Status के लिए पासपोर्ट फोटो सेव करके WhatsApp में लगाएँ। फिर Sticker → Link में कॉपी किया लिंक पेस्ट करें.');}
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
-});
 }
 $('share').addEventListener('click',()=>sharePassport('message'));
 $('statusShare').addEventListener('click',()=>sharePassport('status'));
