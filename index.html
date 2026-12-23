@@ -688,6 +688,7 @@ body.customer-yatra-modal-open{overflow:hidden}
       <div class="passport-book-page-rule"></div><small>आप अकेले यात्री नहीं • हम साथ हैं</small>
      </article>
      <div id="passportMissionPages" class="passport-mission-pages" aria-live="polite"></div>
+     <div id="passportIndiaPages" class="passport-mission-pages" aria-live="polite"></div>
      <article class="passport-book-page left-page">
       <span class="passport-book-page-no">05 • आपकी कहानी</span>
       <span class="passport-book-page-icon">📸</span>
@@ -1617,6 +1618,30 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  let missionData=[];
  const missionHost=document.getElementById('passportMissionPages');
  const safeText=value=>String(value??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+ const indiaHost=document.getElementById('passportIndiaPages');
+ async function loadIndiaPages(){
+  try{
+   const api='https://whpsbuubyszcqtzwwinb.supabase.co/functions/v1/jktour24-bookings';
+   const key='sb_publishable_hzgQGEVIMU5YKB1WXQaY5w_bsAgcm8S';
+   const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({action:'public_tour_catalog'})});
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(d.error||'भारत दर्शन सूची लोड नहीं हुई');
+   const states=d.states||[],cities=d.cities||[],places=d.places||[];
+   let pageNo=1,html='';
+   for(const state of states){
+    for(const city of cities.filter(x=>x.state_id===state.id)){
+     const cityPlaces=places.filter(x=>x.city_id===city.id);
+     for(let start=0;start<cityPlaces.length;start+=2){
+      const group=cityPlaces.slice(start,start+2),no=String(pageNo++).padStart(2,'0');
+      html+='<article class="passport-book-page india-only '+(pageNo%2?'left-page':'right-page')+'"><span class="passport-book-page-no">'+no+' • '+safeText(state.state_name)+' · '+safeText(city.city_name)+'</span><span class="passport-book-page-icon">🇮🇳</span><h3>'+safeText(city.city_name)+'<br>दर्शनीय स्थल</h3><div class="passport-temple-list">'+group.map(p=>'<span><b>'+safeText(p.jktour24_shared_places?.display_name||'पर्यटन स्थल')+'</b><br><small>'+safeText(p.description||'')+'</small></span>').join('')+'</div><div class="passport-book-page-rule"></div><small>'+safeText(state.state_name)+' • भारत दर्शन • JKTour24</small></article>';
+     }
+    }
+   }
+   indiaHost.innerHTML=html||'<article class="passport-book-page india-only left-page"><h3>भारत दर्शन सूची उपलब्ध नहीं है</h3><p>Admin द्वारा जोड़े गए शहर और पर्यटन स्थल यहाँ दिखाई देंगे।</p></article>';
+  }catch(e){
+   indiaHost.innerHTML='<article class="passport-book-page india-only left-page"><h3>भारत दर्शन लोड नहीं हुआ</h3><p>इंटरनेट कनेक्शन जाँचकर किताब दोबारा खोलें।</p></article>';
+  }
+ }
  async function loadMissionPages(){
   try{
    const api='https://whpsbuubyszcqtzwwinb.supabase.co/functions/v1/jktour24-bookings';
@@ -1638,16 +1663,17 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   }
  }
  function render(){
-  const pages=book.querySelectorAll('.passport-book-page');
+  const allPages=[...book.querySelectorAll('.passport-book-page')];
+  const pages=allPages.filter(p=>selectedBook==='india'?p.classList.contains('india-only'):!p.classList.contains('india-only'));
   const totalSpreads=Math.ceil(pages.length/2);
   const labels=['कवर'];
   for(let i=0;i<totalSpreads;i++){const first=i*2+1,last=Math.min(i*2+2,pages.length);labels.push('पन्ने '+first+'–'+last);}
   count.textContent=labels[spread]||'कवर';progress.textContent=labels[spread]||'कवर';
   prev.disabled=spread===0;next.textContent=spread===0?(selectedBook==='india'?'भारत दर्शन खोलें →':'किताब खोलें →'):spread>=totalSpreads?'फिर से पढ़ें ↻':'अगले पन्ने →';
   book.classList.toggle('is-open',spread>0);
-  pages.forEach((p,i)=>p.style.display=(i>=Math.max(0,(spread-1)*2)&&i<spread*2)?'flex':'none');
+  allPages.forEach(p=>{const i=pages.indexOf(p);p.style.display=i>=Math.max(0,(spread-1)*2)&&i<spread*2?'flex':'none';});
  }
- function show(){selectBook('pilgrim');loadMissionPages().then(render);modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';spread=0;render()}
+ function show(){selectBook('pilgrim');loadMissionPages().then(render);modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';spread=0;loadIndiaPages().then(render);render()}
  function hide(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  
  let coverAngle=-12,coverDragging=false,coverStartX=0,coverStartAngle=coverAngle,coverDragged=false;
