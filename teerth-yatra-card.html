@@ -382,7 +382,7 @@ function renderTourBook(d,selectedStateId,selectedCityId){
   const pilgrimCount=pilgrimVisits.filter(v=>tourNorm(v.temple_name)===tourNorm(name)).length;
   return {name,total:tourismCount+pilgrimCount};
  };
- const allPlaces=states.flatMap(st=>cities.filter(c=>c.state_id===st.id).flatMap(c=>places.filter(p=>p.city_id===c.id))));
+ const allPlaces=states.flatMap(st=>cities.filter(c=>c.state_id===st.id).flatMap(c=>places.filter(p=>p.city_id===c.id)));
  const totalStates=states.length,totalCities=cities.length,totalPlaces=allPlaces.length;
  const completed=allPlaces.filter(p=>placeStatus(p).total>0).length,remaining=Math.max(0,totalPlaces-completed),pct=totalPlaces?Math.round(completed/totalPlaces*100):0;
  const state=states.find(x=>String(x.id)===String(selectedStateId))||states[0];
