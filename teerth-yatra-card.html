@@ -53,6 +53,22 @@
 .book-dot{width:12px!important;height:12px!important}
 #openFullPassport{display:block!important;margin:20px auto 0!important;min-width:190px!important;background:linear-gradient(135deg,#ffe28b,#d9a932)!important;color:#14233a!important;border:0!important;border-radius:12px!important;padding:15px 24px!important;font-weight:900!important}
 @media(max-width:500px){.book-slide{width:min(100%,310px)!important;height:440px!important;min-height:440px!important;padding:27px 15px 24px 34px!important}.book-cover-kicker{font-size:12px!important;letter-spacing:2px!important}.book-cover-title{font-size:29px!important}.book-symbol{margin:24px 0 18px!important}.book-cover-foot{font-size:9px!important}.book-carousel-stage{grid-template-columns:22px minmax(0,1fr) 22px!important}}
+
+/* 360-degree interactive hardcover rotation */
+.book-slide{touch-action:pan-y;cursor:grab;transform-style:preserve-3d!important;user-select:none;-webkit-user-select:none}
+.book-slide.is-rotating{cursor:grabbing;transition:none!important}
+.book-slide>*:not(.book-back-face){backface-visibility:hidden}
+.book-slide .book-back-face{position:absolute!important;inset:0!important;z-index:5!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:38px 24px 28px 42px!important;border:2px solid #d9b75b!important;border-radius:5px 12px 12px 5px!important;background:radial-gradient(ellipse at 65% 35%,#173e60,#08213e 75%)!important;color:#f5d98d!important;text-align:center!important;transform:rotateY(180deg)!important;backface-visibility:hidden!important;opacity:0;pointer-events:none;box-shadow:inset 0 0 0 7px #d9b75b22}
+.book-back-face .back-brand{font-size:14px;letter-spacing:4px;font-weight:900}
+.book-back-face .back-ornament{font-size:44px;margin:38px 0 20px}
+.book-back-face .back-title{font-size:25px;line-height:1.5;font-weight:900}
+.book-back-face .back-copy{font-size:13px;line-height:1.9;color:#e1e8f1;margin-top:18px}
+.book-back-face .back-footer{font-size:10px;letter-spacing:1.5px;font-weight:900;margin-top:auto}
+.book-slide.show-back .book-back-face{opacity:1}
+.book-slide.show-back>*:not(.book-back-face){visibility:hidden}
+.book-slide.show-back:before,.book-slide.show-back:after{visibility:hidden}
+.book-rotate-hint{text-align:center;color:#e9ca7b;font-size:11px;font-weight:800;margin:7px auto 0;letter-spacing:.2px}
+@media(max-width:500px){.book-back-face .back-ornament{margin:25px 0 15px}.book-back-face .back-title{font-size:23px}}
 </style></head><body>
 <header><div class="brand">JKTOUR24<small>SUPER TEERTH PASSPORT</small></div><a class="headlink" href="teerth-yatra-passport.html">← पासपोर्ट पेज</a></header>
 <main class="wrap"><div class="eyebrow">🙏 आपकी आध्यात्मिक यात्रा का डिजिटल साथी 🙏</div><div id="loading" class="status">आपका Super Teerth Master Card तैयार किया जा रहा है…</div><div id="error" class="status error hide"></div>
@@ -70,6 +86,7 @@
 <div class="book-cover-title">मेरा तीर्थ<br>यात्रा पासपोर्ट</div>
 <p class="book-cover-tagline">हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद</p>
 <div class="book-cover-foot">✦ GOLDEN PASS · OPEN YOUR JOURNEY ✦</div>
+<div class="book-back-face" aria-hidden="true"><div class="back-brand">JKTOUR24</div><div class="back-ornament">✦</div><div class="back-title">मेरा तीर्थ यात्रा पासपोर्ट</div><div class="back-copy">हर यात्रा एक यादगार कहानी है।<br>आपकी आध्यात्मिक यात्रा का साथी।</div><div class="back-footer">JOURNEYS · PEOPLE · STORIES</div></div>
 </section>
 <section class="book-slide" id="bharatBookSlide" aria-label="भारत दर्शन" hidden>
 <div class="book-cover-kicker"><span class="cover-jk-mark">JK</span><span>JKTOUR24</span></div>
@@ -78,6 +95,7 @@
 <div class="book-cover-title" id="tourBookTitle">भारत दर्शन</div>
 <p class="book-cover-tagline">भारत के शहर · संस्कृति · यादगार सफर</p>
 <div class="book-cover-foot">✦ DISCOVER INDIA · OPEN YOUR JOURNEY ✦</div>
+<div class="book-back-face" aria-hidden="true"><div class="back-brand">JKTOUR24</div><div class="back-ornament">✦</div><div class="back-title">भारत दर्शन</div><div class="back-copy">भारत के शहर · संस्कृति · यादगार सफर।</div><div class="back-footer">DISCOVER INDIA · TRAVEL MORE</div></div>
 <button type="button" id="editTourBookTitle" class="btn primary" style="padding:10px 13px">✏️ अपनी बुक का नाम बदलें</button>
 <div id="tourBookEditor" class="hide" style="margin-top:12px">
 <label for="tourBookTitleInput" style="display:block;color:#ffe5a1;font-size:12px;font-weight:800;margin-bottom:6px">अपनी बुक का नया नाम लिखें</label>
@@ -160,6 +178,8 @@ function renderSelectedMission(){const key=$('missionSelect').value,m=allMission
 async function loadMissionData(visits){const r=await Promise.all([api('teerth_list_missions'),api('teerth_list_mandirs'),api('teerth_list_package_links')]);allMissions=r[0].missions||[];allMandirs=r[1].mandirs||r[1].temples||[];packageLinks=r[2].links||[];$('missionSelect').innerHTML='<option value="">अपना अगला पड़ाव चुनें</option>'+allMissions.map(x=>'<option value="'+esc(x.mission_key)+'">'+esc(x.icon||'🛕')+' '+esc(x.mission_title)+'</option>').join('');renderMissionSummary(visits);renderCustomerCatalogs(visits);$('missionSelect').addEventListener('change',renderSelectedMission);}
 
 function updateBookSelection(book){const isBharat=book==='bharat';const teerth=$('teerthBookSlide'),bharat=$('bharatBookSlide');teerth.hidden=isBharat; bharat.hidden=!isBharat;$('tourBookCatalog').hidden=!isBharat;$('bookPosition').textContent=isBharat?'BOOK 2 / 2':'BOOK 1 / 2';$('bookHint').textContent=isBharat?'← स्वाइप करके तीर्थ पासपोर्ट देखें →':'← स्वाइप करके भारत दर्शन बुक देखें →';document.querySelectorAll('.book-dot').forEach(b=>b.classList.toggle('active',b.dataset.book===book));$('pilgrimageQuickProgress').classList.toggle('book-only-hidden',isBharat);['pilgrimageMissionSummary','pilgrimageNextStop','pilgrimageHistory','pilgrimageAwards'].forEach(id=>$(id).classList.toggle('book-only-hidden',isBharat));const visits=currentPassport?.visits||[];let count=0,total=100;if(isBharat){const places=(currentPassport?.tour_places||[]).filter(p=>p.active!==false&&p.id);const allIds=new Set(places.map(p=>String(p.id)));const doneIds=new Set((currentPassport?.tour_visits||[]).filter(v=>v.verified&&v.tour_place_id&&allIds.has(String(v.tour_place_id))).map(v=>String(v.tour_place_id)));total=allIds.size;count=doneIds.size;$('countLabel').textContent='पूरी की गई जगहें';$('remainingLabel').textContent='जगहें बाकी';$('percentLabel').textContent='लक्ष्य पूरा';$('progressTitle').textContent='आपकी भारत दर्शन यात्रा';}else{const keys=new Set(visits.map(v=>String(v.temple_key||v.temple_name||'')).filter(Boolean));count=Math.min(100,keys.size);total=100;$('countLabel').textContent='सत्यापित दर्शन';$('remainingLabel').textContent='दर्शन बाकी';$('percentLabel').textContent='लक्ष्य पूरा';$('progressTitle').textContent='आपकी 100 तीर्थ यात्रा';}const pct=total?Math.min(100,Math.round(count/total*100)):0;$('count').textContent=count;$('remaining').textContent=Math.max(0,total-count);$('percent').textContent=pct+'%';$('progressLabel').textContent=count+' / '+total;$('fill').style.width=pct+'%';localStorage.setItem('jktour24_selected_passport_book',book);}
+
+function bindBookRotation(){document.querySelectorAll('.book-slide').forEach(book=>{let down=false,lastX=0,angle=0;book.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label'))return;down=true;lastX=e.clientX;book.setPointerCapture(e.pointerId);book.classList.add('is-rotating');e.stopPropagation();});book.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-lastX;lastX=e.clientX;angle=(angle+dx*1.25)%360;if(angle<0)angle+=360;book.style.setProperty('transform','perspective(1100px) rotateY('+angle+'deg)','important');book.classList.toggle('show-back',angle>90&&angle<270);e.stopPropagation();});const finish=e=>{if(!down)return;down=false;book.classList.remove('is-rotating');e.stopPropagation();};book.addEventListener('pointerup',finish);book.addEventListener('pointercancel',finish);book.addEventListener('lostpointercapture',()=>{down=false;book.classList.remove('is-rotating')});});}
 function bindBookCarousel(){const host=$('bookCarousel');let startX=0;host.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});host.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)updateBookSelection(dx<0?'bharat':'teerth')},{passive:true});$('bookPrev').addEventListener('click',()=>updateBookSelection('teerth'));$('bookNext').addEventListener('click',()=>updateBookSelection('bharat'));document.querySelectorAll('.book-dot').forEach(b=>b.addEventListener('click',()=>updateBookSelection(b.dataset.book)));}
 
 let viewerPageOpen=false;
@@ -197,6 +217,8 @@ $('saveTourBookTitle').addEventListener('click',async()=>{const title=$('tourBoo
 $('share').addEventListener('click',async()=>{const id=$('yatraId').textContent;const url=new URL('teerth-yatra-share.html',location.href);url.searchParams.set('id',id);const details='🙏 JKTour24 Super Teerth Master Card\nयात्री: '+$('name').textContent+'\nYatra ID: '+id+'\nपूरे किए मंदिर: '+$('count').textContent+'\n100 तीर्थ लक्ष्य: '+$('percent').textContent;const msg=details+'\nयात्री का सार्वजनिक कार्ड देखें: '+url.href;if(navigator.share){try{await navigator.share({title:'JKTour24 Super Teerth Master Card',text:details,url:url.href});return;}catch(e){}}window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
 $('logout').addEventListener('click',async()=>{const token=localStorage.getItem('jktour24_teerth_token');try{await api('passport_logout',{token});}catch{}localStorage.removeItem('jktour24_teerth_token');localStorage.removeItem('jktour24_teerth_user');window.location.href='teerth-yatra-passport.html';});
 bindBookCarousel();
+bindBookRotation();
+const rotateHint=document.createElement('div');rotateHint.className='book-rotate-hint';rotateHint.textContent='👆 किताब को 360° घुमाने के लिए कवर पर उंगली से खींचें';$('bookCarousel').appendChild(rotateHint);
 bindPassportViewer();
 load();
 </script></body></html>
