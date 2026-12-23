@@ -67,6 +67,30 @@ html,body{max-width:100%;overflow-x:hidden}
 .tour-city-status{margin:7px 0!important;padding:7px!important}
 @media(max-width:600px){.india-city-tab{flex-basis:calc(25% - 7px);min-width:78px;padding:10px 7px;font-size:12px}.india-place-checks{grid-template-columns:1fr}.india-city-date{align-items:flex-start}.india-city-date input{width:100%;max-width:none}}
 </style>
+<style id="india-darshan-two-column-final-override">
+/* final override must load after all earlier India Darshan styles */
+#app .traveler-carousel .traveler-item.india-open.open{flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#app .traveler-item.india-open.open .india-traveler-detail,
+#app .traveler-item.india-open.open .india-traveler-detail .traveler,
+#app .traveler-item.india-open.open .india-state-section,
+#app .traveler-item.india-open.open .india-city-panel{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#app .traveler-item.india-open.open .india-place-checks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#app .traveler-item.india-open.open .india-place-check{display:flex!important;align-items:center!important;gap:7px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:10px 7px!important}
+#app .traveler-item.india-open.open .india-place-check input{width:19px!important;height:19px!important;flex:0 0 19px!important;margin:0!important}
+#app .traveler-item.india-open.open .india-place-check span{display:flex!important;flex:1 1 0!important;flex-direction:column!important;min-width:0!important;overflow-wrap:anywhere!important}
+#app .traveler-item.india-open.open .india-place-check b{display:block!important;font-size:clamp(10px,3vw,14px)!important;line-height:1.35!important;overflow-wrap:anywhere!important;word-break:normal!important}
+#app .traveler-item.india-open.open .india-place-check small{display:block!important;font-size:10px!important;line-height:1.3!important}
+#app .traveler-item.india-open.open .india-city-date,
+#app .traveler-item.india-open.open .india-city-date input,
+#app .traveler-item.india-open.open .save-tour-city{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+@media(max-width:390px){
+ #app .traveler-item.india-open.open .india-place-checks{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app .traveler-item.india-open.open .india-place-check{padding:8px 5px!important;gap:5px!important}
+ #app .traveler-item.india-open.open .india-place-check input{width:17px!important;height:17px!important;flex-basis:17px!important}
+ #app .traveler-item.india-open.open .india-place-check b{font-size:10px!important}
+ #app .traveler-item.india-open.open .india-place-check small{font-size:9px!important}
+}
+</style>
 </head><body><header class="top"><b>👥 JKTour24 · हमारे तीर्थ यात्री</b><button id="logout" class="btn hidden">लॉगआउट</button></header><main class="wrap">
 <section id="loginBox" class="card hidden"><div id="loginMsg" class="msg"></div></section>
 <section id="app"><div class="card"><h1>👥 हमारे तीर्थ यात्री</h1><p>यह पेज केवल तीर्थ यात्रियों, मिशन/पड़ाव और सत्यापित दर्शन के लिए है।</p><button class="btn" id="refresh">↻ रिफ्रेश</button><button class="btn" id="all">सभी यात्री</button><div id="msg" class="msg" role="status">तीर्थ यात्रियों का डेटा लोड हो रहा है…</div><div id="stats" class="stats"><div class="stat"><b>—</b><span>कुल पंजीकृत यात्री</span></div><div class="stat"><b>—</b><span>कुल मिशन / पड़ाव</span></div><div class="stat"><b>—</b><span>पूरे पड़ाव</span></div><div class="stat"><b>—</b><span>सत्यापित अलग मंदिर</span></div></div></div><div class="card"><h2 id="listTitle">सभी पंजीकृत यात्री</h2><p class="muted" style="margin:-4px 0 12px">🛕 तीर्थ यात्री पासपोर्ट · 🇮🇳 भारत दर्शन</p><div class="field"><label>यात्री खोजें</label><input id="search" placeholder="नाम, मोबाइल या Yatra ID"></div><div id="users" class="traveler-carousel"><p>पंजीकृत यात्रियों की सूची लोड हो रही है…</p></div></div><div class="card np-book-card" id="newPassport"><button type="button" class="np-book-cover" id="npBookCover" aria-expanded="false"><span class="np-book-brand">✦ JKTOUR24 ✦</span><span class="np-book-star">✦</span><strong>नया तीर्थ<br>यात्रा पासपोर्ट</strong><small>ADMIN • CREATE NEW PASSPORT</small><span class="np-book-tagline">हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद</span><span class="np-book-open">📖 किताब खोलने के लिए टैप करें</span></button><div id="newPassportForm" hidden><h2>🪪 नया तीर्थ पासपोर्ट बनाएँ</h2><p class="muted">यात्री के लिए पासपोर्ट बनाएँ और उसकी यात्रा के मौजूदा मिशन चुनें। चयन केवल इसी यात्री के पासपोर्ट में जुड़ेगा।</p>
