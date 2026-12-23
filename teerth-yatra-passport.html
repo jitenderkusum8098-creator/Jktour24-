@@ -100,11 +100,7 @@ document.getElementById('passportRegister').addEventListener('submit',async e=>{
 document.getElementById('passportTogglePassword').addEventListener('click',()=>{const input=document.getElementById('passportLoginPassword'),button=document.getElementById('passportTogglePassword');const visible=input.type==='password';input.type=visible?'text':'password';button.textContent=visible?'🙈 छिपाएँ':'👁 दिखाएँ';button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',visible?'पासवर्ड छिपाएँ':'पासवर्ड दिखाएँ');});
 document.getElementById('passportLogin').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{setPassportMessage('लॉगिन हो रहा है…');const data=await passportApi('passport_login',{full_name:f.get('full_name'),mobile:f.get('mobile'),password:f.get('password')});localStorage.setItem('jktour24_teerth_token',data.token);localStorage.setItem('jktour24_teerth_user',JSON.stringify(data.user));window.location.href='teerth-yatra-card.html';}catch(err){setPassportMessage(err.message);}});
 document.getElementById('passportLogout').addEventListener('click',async()=>{const token=localStorage.getItem('jktour24_teerth_token');try{await passportApi('passport_logout',{token});}catch{}localStorage.removeItem('jktour24_teerth_token');localStorage.removeItem('jktour24_teerth_user');document.getElementById('passportDashboard').hidden=true;setPassportMessage('आप लॉगआउट हो गए हैं।',true);});
-document.getElementById('passportShare').addEventListener('click',async()=>{const user=JSON.parse(localStorage.getItem('jktour24_teerth_user')||'{}');const count=document.getElementById('passportCount').textContent;const msg='🙏 मेरा तीर्थ यात्रा पासपोर्ट | JKTour24
-यात्री: '+(user.full_name||'')+'
-यात्रा ID: '+(user.yatra_id||'')+'
-सत्यापित दर्शन: '+count+'
-लक्ष्य: 100 तीर्थ स्थल';const url='https://wa.me/?text='+encodeURIComponent(msg);window.open(url,'_blank','noopener');});
+document.getElementById('passportShare').addEventListener('click',async()=>{const user=JSON.parse(localStorage.getItem('jktour24_teerth_user')||'{}');const count=document.getElementById('passportCount').textContent;const msg='🙏 मेरा तीर्थ यात्रा पासपोर्ट | JKTour24\\nयात्री: '+(user.full_name||'')+'\\nयात्रा ID: '+(user.yatra_id||'')+'\\nसत्यापित दर्शन: '+count+'\\nलक्ष्य: '+(totalActiveTeerth||100)+' तीर्थ स्थल';const url='https://wa.me/?text='+encodeURIComponent(msg);window.open(url,'_blank','noopener');});
 
 const checked={};
 const list=document.getElementById('missionList');
