@@ -95,7 +95,7 @@ function renderTourBook(d){
      const tourismCount=tourVisits.filter(v=>v.tour_place_id===place.id&&v.verified).length;
      const pilgrimCount=pilgrimVisits.filter(v=>tourNorm(v.temple_name)===tourNorm(name)).length;
      const total=tourismCount+pilgrimCount;
-     return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 9px;background:#fff;border:1px solid #e3e7ed;border-radius:8px"><span style="font-size:13px">'+(place.place_type==='temple'?'🛕':'📌')+' '+esc(name)+'</span><b style="white-space:nowrap;color:'+(total?'#17834a':'#778399')+';font-size:12px">'+(total?total+' बार':'बाकी')+'</b></div>';
+     return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 9px;background:#fff;border:1px solid #e3e7ed;border-radius:8px"><span style="font-size:13px">'+(place.place_type==='temple'?'🛕':'📌')+' '+esc(name)+'</span><b style="white-space:nowrap;color:'+(total?'#17834a':'#778399')+';font-size:12px">'+(total?'✓ '+total+' बार':'बाकी')+'</b></div>';
     }).join('')+'</div>':'<small style="color:#758196">अभी जगहें नहीं जोड़ी गईं।</small>')+'</div>';
   }).join(''):'<small style="color:#758196">अभी शहर नहीं जोड़े गए।</small>')+'</section>';
  }).join('');
