@@ -212,36 +212,45 @@ body{background:#fbfaf5!important}
 .book-owner span{font-size:8px;letter-spacing:1.5px;font-weight:800;color:#e9ca7b;line-height:1.3}
 .book-owner strong{font-size:clamp(17px,4vw,23px);font-weight:900;color:#ffe4a0;line-height:1.3;overflow-wrap:anywhere;text-shadow:0 1px 4px #0007}
 
-/* Bharat Darshan scorecard: match the navy-and-gold passport dashboard */
-.bharat-catalog{margin:14px 0 20px;padding:16px;border:1px solid #d9b75b;border-radius:20px;background:linear-gradient(145deg,#071a33,#102f50 58%,#081d38);color:#f7dfa0;box-shadow:inset 0 0 0 2px #d9b75b18,0 12px 28px #06142625}
-.bharat-catalog h3{margin:0 0 7px;color:#ffe3a0;font-size:20px;font-weight:900}
-.bharat-catalog>p{margin:0 0 15px;color:#dce5f0;font-size:13px}
-.bharat-catalog section{margin:13px 0;padding:12px;border:1px solid #d9b75b;border-radius:15px;background:linear-gradient(145deg,#102d4b,#0a203b);color:#f6dfa0;box-shadow:0 5px 13px #0003}
+
+/* Interactive state > city > tourist-place selector */
+.bharat-catalog{margin:14px 0 20px;padding:15px;border:1px solid #d9b75b;border-radius:20px;background:linear-gradient(145deg,#071a33,#102f50 58%,#081d38);color:#f7dfa0;box-shadow:inset 0 0 0 2px #d9b75b18,0 12px 28px #06142625}
+.bharat-catalog h3{margin:0 0 6px;color:#ffe3a0;font-size:20px;font-weight:900}
+.bharat-catalog>p{margin:0 0 12px;color:#dce5f0;font-size:13px}
 .india-score-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 1px 12px}
 .india-score-head span{display:block;font-size:9px;letter-spacing:1.4px;color:#e7c66e;font-weight:900}
 .india-score-head strong{display:block;margin-top:4px;font-size:19px;color:#ffe5a5}
 .india-score-head>b{font-size:27px;color:#ffdf83}
-.india-score-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.india-score-stats>div{min-width:0;padding:12px 5px;border:1px solid #d9b75b;border-radius:12px;background:#0b2340;text-align:center}
-.india-score-stats b{display:block;font-size:20px;color:#ffdf8d;overflow-wrap:anywhere}
-.india-score-stats small{display:block;margin-top:4px;color:#e1e8f1;font-size:10px}
-.india-score-track{height:9px;margin:13px 0 17px;border-radius:20px;background:#526174;overflow:hidden}
+.india-total-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.india-total-grid>div{min-width:0;padding:12px 4px;border:1px solid #d9b75b;border-radius:12px;background:#0b2340;text-align:center}
+.india-total-grid b{display:block;font-size:23px;color:#ffdf8d}
+.india-total-grid small,.india-completion-row small{display:block;margin-top:4px;color:#e1e8f1;font-size:10px}
+.india-completion-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 11px;border:1px solid #526b83;border-radius:11px;background:#102c49}
+.india-completion-row b{font-size:17px;color:#ffe09a}
+.india-completion-row>div:first-child b{color:#a8edbd}
+.india-completion-row>strong{font-size:13px;color:#f7d77f;white-space:nowrap}
+.india-score-track{height:8px;margin:10px 0 18px;border-radius:20px;background:#526174;overflow:hidden}
 .india-score-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#d4a93e,#ffecaa)}
-.india-state-head,.india-city-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.india-state-head h4{margin:0;color:#ffe2a0;font-size:17px}
-.india-state-head>b{white-space:nowrap;color:#f4d47c;font-size:11px}
-.india-city-card{margin-top:10px;padding:11px;border:1px solid #47617d;border-radius:12px;background:linear-gradient(145deg,#183a5c,#102a48)}
-.india-city-head{margin-bottom:9px}
-.india-city-head>b{color:#fff0c2;font-size:15px}
-.india-city-head>span{color:#e9ca7b;font-size:11px;font-weight:800}
+.india-picker-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 8px}
+.india-picker-title b{font-size:14px;color:#ffe4a5}
+.india-picker-title small{font-size:10px;color:#d7e1ec}
+.india-carousel{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c9a653 #102944}
+.india-choice{flex:0 0 auto;min-width:112px;max-width:170px;padding:10px 12px;border:1px solid #9b854f;border-radius:12px;background:linear-gradient(145deg,#142f4e,#0b203a);color:#f5e7c2;text-align:left;scroll-snap-align:start;cursor:pointer}
+.india-choice span{display:block;font-size:13px;font-weight:800;white-space:nowrap}
+.india-choice small{display:block;margin-top:5px;color:#c9d5e2;font-size:10px}
+.india-choice.active{border:2px solid #f2d276;background:linear-gradient(145deg,#294a68,#132b48);box-shadow:0 0 0 2px #e6c66b25}
+.india-selected-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 9px;padding:11px 12px;border:1px solid #d9b75b;border-radius:12px;background:#102c49}
+.india-selected-heading span{display:block;color:#e9c976;font-size:10px;font-weight:800}
+.india-selected-heading b{display:block;margin-top:3px;color:#fff0c2;font-size:17px}
+.india-selected-heading strong{white-space:nowrap;color:#f6d989;font-size:12px}
 .india-place-list{display:grid;gap:7px}
 .india-place-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 9px;border:1px solid #b8964b;border-radius:10px;background:#0a203a;color:#f6f0e3}
 .india-place-name{min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 .india-place-status{flex:none;white-space:nowrap;padding:5px 8px;border:1px solid #d9b75b;border-radius:20px;font-size:11px}
 .india-place-status.is-done{color:#baf0c5;background:#123d36;border-color:#4baf7b}
 .india-place-status.is-pending{color:#f3d88f;background:#26364a;border-color:#9b8755}
-.india-muted,.india-empty{color:#dce5f0!important;font-size:12px}
-@media(max-width:390px){.bharat-catalog{padding:12px}.india-score-stats{gap:5px}.india-score-stats>div{padding:10px 3px}.india-score-stats b{font-size:17px}.india-place-row{padding:9px 7px}.india-place-name{font-size:12px}.india-place-status{font-size:10px;padding:4px 6px}}
+.india-empty{color:#dce5f0!important;font-size:12px}
+@media(max-width:390px){.bharat-catalog{padding:12px}.india-total-grid{gap:5px}.india-total-grid>div{padding:10px 2px}.india-total-grid b{font-size:20px}.india-total-grid small{font-size:9px}.india-completion-row{gap:5px;padding:9px 7px}.india-completion-row b{font-size:15px}.india-choice{min-width:104px;padding:9px}.india-place-row{padding:9px 7px}.india-place-name{font-size:12px}.india-place-status{font-size:10px;padding:4px 6px}}
 </style></head><body>
 <header><div class="brand">JKTOUR24<small>SUPER TEERTH PASSPORT</small></div><a class="headlink" href="teerth-yatra-passport.html">← पासपोर्ट पेज</a></header>
 <main class="wrap"><div class="eyebrow">🙏 आपकी आध्यात्मिक यात्रा का डिजिटल साथी 🙏</div><div id="loading" class="status">आपका Super Teerth Master Card तैयार किया जा रहा है…</div><div id="error" class="status error hide"></div>
@@ -364,7 +373,7 @@ function closePassportViewer(){$('passportViewer').classList.remove('open');docu
 function viewerOpenPage(){viewerPageOpen=true;$('viewerBook').style.display='none';$('viewerPage').classList.add('open');$('viewerLabel').textContent='पन्ने';$('viewerCurrent').textContent='पन्ने';}
 function bindPassportViewer(){const controls=document.createElement('div');controls.className='passport-book-actions';const open=document.createElement('button');open.type='button';open.className='btn primary';open.id='openFullPassport';open.textContent='📖 किताब खोलें';const change=document.createElement('button');change.type='button';change.className='btn secondary';change.id='changePassportBook';change.textContent='🔄 दूसरी बुक देखें';change.addEventListener('click',()=>{const next=localStorage.getItem('jktour24_selected_passport_book')==='bharat'?'teerth':'bharat';updateBookSelection(next);change.textContent=next==='bharat'?'🔄 तीर्थ पासपोर्ट':'🔄 भारत दर्शन';});controls.append(open,change);$('bookCarousel').appendChild(controls);open.addEventListener('click',openPassportViewer);$('viewerClose').addEventListener('click',closePassportViewer);$('viewerOpenPage').addEventListener('click',viewerOpenPage);$('viewerNext').addEventListener('click',()=>{if(!viewerPageOpen)viewerOpenPage();else setViewerBook('bharat')});$('viewerPrev').addEventListener('click',()=>{if(viewerPageOpen){$('viewerBook').style.display='flex';$('viewerPage').classList.remove('open');viewerPageOpen=false;$('viewerLabel').textContent='कवर';$('viewerCurrent').textContent='कवर';}else setViewerBook('teerth')});$('viewerBackCover').addEventListener('click',()=>{ $('viewerBook').style.display='flex';$('viewerPage').classList.remove('open');viewerPageOpen=false;$('viewerLabel').textContent='कवर';$('viewerCurrent').textContent='कवर';});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePassportViewer()});}
 function tourNorm(s){return String(s||'').normalize('NFKC').trim().toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
-function renderTourBook(d){
+function renderTourBook(d,selectedStateId,selectedCityId){
  const host=$('tourBookCatalogList'),states=d.tour_states||[],cities=d.tour_cities||[],places=d.tour_places||[],tourVisits=d.tour_visits||[],pilgrimVisits=(d.visits||[]).filter(v=>v.verified);
  if(!states.length){host.innerHTML='<p class="india-empty">अभी Admin ने भारत दर्शन के राज्य और शहर नहीं जोड़े हैं। जोड़ते ही वे यहाँ दिखेंगे।</p>';return;}
  const placeStatus=place=>{
@@ -373,24 +382,39 @@ function renderTourBook(d){
   const pilgrimCount=pilgrimVisits.filter(v=>tourNorm(v.temple_name)===tourNorm(name)).length;
   return {name,total:tourismCount+pilgrimCount};
  };
- const allPlaces=states.flatMap(st=>cities.filter(c=>c.state_id===st.id).flatMap(c=>places.filter(p=>p.city_id===c.id)));
- const completed=allPlaces.filter(p=>placeStatus(p).total>0).length,total=allPlaces.length,pct=total?Math.round(completed/total*100):0;
- const summary='<div class="india-score-head"><div><span>🇮🇳 BHARAT DARSHAN SCORE</span><strong>मेरी भारत दर्शन यात्रा</strong></div><b>'+pct+'%</b></div>'+
- '<div class="india-score-stats"><div><b>'+completed+' / '+total+'</b><small>स्थल देखे</small></div><div><b>'+Math.max(0,total-completed)+'</b><small>बाकी स्थल</small></div><div><b>'+pct+'%</b><small>यात्रा पूरी</small></div></div>'+
- '<div class="india-score-track"><i style="width:'+pct+'%"></i></div>';
- const html=states.map(state=>{
-  const stateCities=cities.filter(c=>c.state_id===state.id),statePlaces=stateCities.flatMap(c=>places.filter(p=>p.city_id===c.id)),stateDone=statePlaces.filter(p=>placeStatus(p).total>0).length;
-  return '<section class="india-state-card"><div class="india-state-head"><h4>📍 '+esc(state.state_name)+'</h4><b>'+stateDone+'/'+statePlaces.length+' स्थल</b></div>'+
-  (stateCities.length?stateCities.map(city=>{
-   const cityPlaces=places.filter(p=>p.city_id===city.id),cityDone=cityPlaces.filter(p=>placeStatus(p).total>0).length;
-   return '<div class="india-city-card"><div class="india-city-head"><b>🏙️ '+esc(city.city_name)+'</b><span>'+cityDone+'/'+cityPlaces.length+' पूरे</span></div>'+
-    (cityPlaces.length?'<div class="india-place-list">'+cityPlaces.map(place=>{
-     const status=placeStatus(place),done=status.total>0;
-     return '<div class="india-place-row"><span class="india-place-name">'+(place.place_type==='temple'?'🛕':'📌')+' '+esc(status.name)+'</span><b class="india-place-status '+(done?'is-done':'is-pending')+'">'+(done?'✓ देखा':'◷ बाकी')+'</b></div>';
-    }).join('')+'</div>':'<small class="india-muted">अभी जगहें नहीं जोड़ी गईं।</small>')+'</div>';
-  }).join(''):'<small class="india-muted">अभी शहर नहीं जोड़े गए।</small>')+'</section>';
- }).join('');
- host.innerHTML=summary+html;
+ const allPlaces=states.flatMap(st=>cities.filter(c=>c.state_id===st.id).flatMap(c=>places.filter(p=>p.city_id===c.id))));
+ const totalStates=states.length,totalCities=cities.length,totalPlaces=allPlaces.length;
+ const completed=allPlaces.filter(p=>placeStatus(p).total>0).length,remaining=Math.max(0,totalPlaces-completed),pct=totalPlaces?Math.round(completed/totalPlaces*100):0;
+ const state=states.find(x=>String(x.id)===String(selectedStateId))||states[0];
+ const stateCities=cities.filter(c=>String(c.state_id)===String(state.id));
+ const city=stateCities.find(x=>String(x.id)===String(selectedCityId))||stateCities[0]||null;
+ const statePlaces=stateCities.flatMap(c=>places.filter(p=>String(p.city_id)===String(c.id)));
+ const stateDone=statePlaces.filter(p=>placeStatus(p).total>0).length;
+ const cityPlaces=city?places.filter(p=>String(p.city_id)===String(city.id)):[];
+ const cityDone=cityPlaces.filter(p=>placeStatus(p).total>0).length;
+ const stats='<div class="india-score-head"><div><span>🇮🇳 BHARAT DARSHAN SCORE</span><strong>मेरी भारत दर्शन यात्रा</strong></div><b>'+pct+'%</b></div>'+
+ '<div class="india-total-grid"><div><b>'+totalStates+'</b><small>कुल राज्य</small></div><div><b>'+totalCities+'</b><small>कुल शहर</small></div><div><b>'+totalPlaces+'</b><small>कुल पर्यटन स्थल</small></div></div>'+
+ '<div class="india-completion-row"><div><b>✓ '+completed+'</b><small>पूरे किए</small></div><div><b>'+remaining+'</b><small>बाकी स्थल</small></div><strong>'+pct+'% पूरा</strong></div><div class="india-score-track"><i style="width:'+pct+'%"></i></div>';
+ const stateCarousel='<div class="india-picker-title"><b>1. राज्य चुनें</b><small>राज्य पर टैप करें</small></div><div class="india-carousel" aria-label="राज्य चुनें">'+states.map(st=>{
+  const cs=cities.filter(c=>String(c.state_id)===String(st.id)),ps=cs.flatMap(c=>places.filter(p=>String(p.city_id)===String(c.id))),done=ps.filter(p=>placeStatus(p).total>0).length;
+  return '<button type="button" class="india-choice '+(String(st.id)===String(state.id)?'active':'')+'" data-india-state="'+esc(String(st.id))+'"><span>📍 '+esc(st.state_name)+'</span><small>'+done+'/'+ps.length+' स्थल</small></button>';
+ }).join('')+'</div>';
+ const cityCarousel=stateCities.length?'<div class="india-picker-title"><b>2. शहर चुनें</b><small>'+esc(state.state_name)+'</small></div><div class="india-carousel" aria-label="शहर चुनें">'+stateCities.map(ct=>{
+  const ps=places.filter(p=>String(p.city_id)===String(ct.id)),done=ps.filter(p=>placeStatus(p).total>0).length;
+  return '<button type="button" class="india-choice city-choice '+(city&&String(ct.id)===String(city.id)?'active':'')+'" data-india-city="'+esc(String(ct.id))+'"><span>🏙️ '+esc(ct.city_name)+'</span><small>'+done+'/'+ps.length+' स्थल</small></button>';
+ }).join('')+'</div>':'<p class="india-empty">इस राज्य में अभी शहर नहीं जोड़े गए हैं।</p>';
+ const placesPanel=city?'<div class="india-selected-heading"><div><span>3. घूमने की जगहें</span><b>'+esc(city.city_name)+'</b></div><strong>'+cityDone+'/'+cityPlaces.length+' पूरे</strong></div>'+
+ (cityPlaces.length?'<div class="india-place-list">'+cityPlaces.map(place=>{
+  const status=placeStatus(place),done=status.total>0;
+  return '<div class="india-place-row"><span class="india-place-name">'+(place.place_type==='temple'?'🛕':'📌')+' '+esc(status.name)+'</span><b class="india-place-status '+(done?'is-done':'is-pending')+'">'+(done?'✓ देखा':'◷ बाकी')+'</b></div>';
+ }).join('')+'</div>':'<p class="india-empty">इस शहर में अभी घूमने की जगहें नहीं जोड़ी गई हैं।</p>'):'';
+ host.innerHTML=stats+stateCarousel+cityCarousel+placesPanel;
+ host.onclick=e=>{
+  const stateButton=e.target.closest('[data-india-state]');
+  if(stateButton){renderTourBook(d,stateButton.getAttribute('data-india-state'));return;}
+  const cityButton=e.target.closest('[data-india-city]');
+  if(cityButton)renderTourBook(d,state.id,cityButton.getAttribute('data-india-city'));
+ };
 }
 function fillCard(d){currentPassport=d;const u=d.user||{},visits=d.visits||[],templeKey=v=>String(v.temple_key||v.temple_name||''),unique=new Set(visits.map(templeKey).filter(Boolean)),n=Math.min(100,unique.size);renderTourBook(d);const passportOwner=(u.full_name||'यात्री').trim();$('teerthBookOwner').querySelector('strong').textContent=passportOwner;$('bharatBookOwner').querySelector('strong').textContent=passportOwner;$('name').textContent=u.full_name||'यात्री';$('tourBookTitle').textContent=u.tour_book_title||'भारत दर्शन';$('tourBookTitleInput').value=u.tour_book_title||'भारत दर्शन';$('profileLine').textContent='उम्र: '+(u.age||'—')+' वर्ष';$('yatraId').textContent=u.yatra_id||'—';$('details').textContent='मोबाइल: '+(u.mobile||'—')+' · पता: '+(u.address||'—');updateBookSelection(localStorage.getItem('jktour24_selected_passport_book')||'teerth');$('historyStats').textContent='100 में गिने गए अलग-अलग तीर्थ स्थल: '+n+' · सत्यापित दर्शन/दोबारा दर्शन रिकॉर्ड: '+visits.length;const hist=$('history');hist.textContent='';if(!visits.length)hist.textContent='अभी कोई दर्शन सत्यापित नहीं है। यात्रा पूरी होने पर अधिकृत टीम रिकॉर्ड अपडेट करेगी।';else{const groups=new Map();visits.forEach(v=>{const k=templeKey(v);if(!k)return;if(!groups.has(k))groups.set(k,{name:v.temple_name||'तीर्थ स्थल',rows:[]});groups.get(k).rows.push(v)});[...groups.values()].forEach(g=>{const p=document.createElement('p');p.textContent='✓ '+g.name+' — '+g.rows.length+' बार दर्शन'+g.rows.map(v=>v.visited_on?' · '+v.visited_on:'').filter(Boolean).join('');hist.appendChild(p)});} $('loading').classList.add('hide');$('error').classList.add('hide');$('masterCard').classList.remove('hide');$('actions').classList.remove('hide');loadMissionData(visits).then(()=>{const done=allMissions.filter(m=>missionProgress(m,visits).done);$('awards').textContent=done.length?done.map(m=>'🏅 '+m.mission_title+' — मिशन पूरा').join(' · '):'अभी कोई मिशन पूरा होने का बैज दर्ज नहीं है।';}).catch(e=>{$('missionSummary').textContent='मिशन लोड नहीं हो सके: '+(e?.message||'सर्वर से डेटा नहीं मिला')+'। पेज Refresh करके फिर कोशिश करें।'});}
 async function load(){const token=localStorage.getItem('jktour24_teerth_token');if(!token){$('loading').classList.add('hide');$('error').textContent='कृपया पहले Join या Login करें।';$('error').classList.remove('hide');const a=document.createElement('a');a.href='teerth-yatra-passport.html';a.textContent='पासपोर्ट पेज पर जाएँ';a.className='btn primary';$('error').appendChild(document.createElement('br'));$('error').appendChild(a);return;}try{const d=await api('passport_me',{token});fillCard(d);}catch(e){$('loading').classList.add('hide');$('error').textContent=e.message+' कृपया दोबारा Login करें।';$('error').classList.remove('hide');}}
