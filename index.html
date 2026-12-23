@@ -610,7 +610,20 @@ body.customer-yatra-modal-open{overflow:hidden}
  <div class="passport-book-teaser-wrap">
   <button type="button" class="passport-book-cover" id="openPilgrimBook" aria-label="मेरा तीर्थ यात्रा पासपोर्ट खोलें">
    <span class="passport-book-cover-glow"></span>
-   <span class="passport-book-back-face" aria-hidden="true"><span class="back-mark">✦</span><strong>JKTOUR24</strong><small class="back-hindi">मेरा तीर्थ यात्रा पासपोर्ट</small><span class="back-rule">✦ ━━━━━━━━━ ✦</span><small>YOUR SACRED JOURNEY • YOUR MEMORIES</small><small class="back-footer">TRAVEL MORE • WORRY LESS</small></span>
+   <span class="passport-book-back-face" aria-hidden="true">
+    <span class="back-mark">✦</span>
+    <strong>JKTOUR24</strong>
+    <small class="back-tagline">TRAVEL MORE • WORRY LESS</small>
+    <span class="back-rule">✦ ━━━━━━━━━ ✦</span>
+    <span class="back-section-title">☎ CONTACT US</span>
+    <strong class="back-phone">8860742376</strong>
+    <strong class="back-phone">7836875115</strong>
+    <span class="back-section-title">⌖ ADDRESS</span>
+    <small class="back-address">4/9 Kishangarh, Mehrauli<br>Near Gaushala Mandir<br>Agrawal Sweet Ke Pass<br>110030</small>
+    <span class="back-section-title">FOUNDER</span>
+    <strong class="back-founder">Jitender Yadav &amp; Kusum</strong>
+    <small class="back-footer">EXPLORE • TRAVEL • DISCOVER</small>
+   </span>
    <span class="passport-book-cover-brand"><img src="logo.svg" alt=""> JKTOUR24</span>
    <span class="passport-book-cover-emblem">✦</span>
    <span class="passport-book-cover-kicker">YOUR DIGITAL PILGRIMAGE JOURNEY</span>
@@ -1984,6 +1997,56 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  #teerth-passport-promo .passport-book-back-face strong{font-size:22px!important}
  #teerth-passport-promo .passport-book-back-face .back-hindi{font-size:15px!important}
  #teerth-passport-promo .passport-book-back-face .back-footer{bottom:26px!important;font-size:8px!important}
+}
+
+
+/* Back cover contact and founder details */
+#teerth-passport-promo .passport-book-back-face{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:clamp(5px,1.2vh,10px)!important;
+ padding:clamp(20px,4vw,32px) clamp(14px,3vw,24px)!important;
+ text-align:center!important;overflow:hidden!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-mark{font-size:clamp(20px,4vw,30px)!important}
+#teerth-passport-promo .passport-book-back-face strong{
+ font-size:clamp(17px,3.8vw,25px)!important;letter-spacing:2px!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-tagline{
+ font-size:clamp(7px,1.5vw,10px)!important;letter-spacing:1.1px!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-rule{
+ font-size:10px!important;line-height:1!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-section-title{
+ color:#e8c36e!important;font-size:clamp(8px,1.6vw,11px)!important;
+ font-weight:800!important;letter-spacing:1.3px!important;
+ border-top:1px solid #c9a44f!important;border-bottom:1px solid #c9a44f!important;
+ padding:4px 10px!important;width:90%!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-phone{
+ font-size:clamp(14px,3vw,20px)!important;letter-spacing:1.2px!important;
+ color:#fff4d5!important;line-height:1.15!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-address{
+ font-size:clamp(8px,1.65vw,11px)!important;letter-spacing:.2px!important;
+ line-height:1.35!important;color:#fff4d5!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-founder{
+ font-size:clamp(10px,2vw,14px)!important;letter-spacing:.2px!important;
+}
+#teerth-passport-promo .passport-book-back-face .back-footer{
+ position:static!important;bottom:auto!important;margin-top:3px!important;
+ font-size:clamp(7px,1.5vw,10px)!important;letter-spacing:1px!important;
+}
+@media(max-width:600px){
+ #teerth-passport-promo .passport-book-back-face{gap:5px!important;padding:18px 12px!important}
+ #teerth-passport-promo .passport-book-back-face .back-mark{font-size:21px!important}
+ #teerth-passport-promo .passport-book-back-face strong{font-size:18px!important}
+ #teerth-passport-promo .passport-book-back-face .back-phone{font-size:15px!important}
+ #teerth-passport-promo .passport-book-back-face .back-address{font-size:9px!important;line-height:1.3!important}
+ #teerth-passport-promo .passport-book-back-face .back-section-title{font-size:8px!important;padding:3px 8px!important}
+ #teerth-passport-promo .passport-book-back-face .back-founder{font-size:11px!important}
+ #teerth-passport-promo .passport-book-back-face .back-footer{font-size:7px!important}
 }
 
 </style></body></html>
