@@ -243,14 +243,14 @@ body{background:#fbfaf5!important}
 .india-selected-heading span{display:block;color:#e9c976;font-size:10px;font-weight:800}
 .india-selected-heading b{display:block;margin-top:3px;color:#fff0c2;font-size:17px}
 .india-selected-heading strong{white-space:nowrap;color:#f6d989;font-size:12px}
-.india-place-list{display:grid;gap:7px}
-.india-place-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 9px;border:1px solid #b8964b;border-radius:10px;background:#0a203a;color:#f6f0e3}
-.india-place-name{min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
-.india-place-status{flex:none;white-space:nowrap;padding:5px 8px;border:1px solid #d9b75b;border-radius:20px;font-size:11px}
+.india-place-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.india-place-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;min-height:94px;padding:10px 8px;border:1px solid #b8964b;border-radius:10px;background:#0a203a;color:#f6f0e3}
+.india-place-name{display:block;width:100%;min-width:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.india-place-status{align-self:flex-end;flex:none;white-space:nowrap;padding:4px 6px;border:1px solid #d9b75b;border-radius:20px;font-size:10px}
 .india-place-status.is-done{color:#baf0c5;background:#123d36;border-color:#4baf7b}
 .india-place-status.is-pending{color:#f3d88f;background:#26364a;border-color:#9b8755}
 .india-empty{color:#dce5f0!important;font-size:12px}
-@media(max-width:390px){.bharat-catalog{padding:12px}.india-total-grid{gap:5px}.india-total-grid>div{padding:10px 2px}.india-total-grid b{font-size:20px}.india-total-grid small{font-size:9px}.india-completion-row{gap:5px;padding:9px 7px}.india-completion-row b{font-size:15px}.india-choice{min-width:104px;padding:9px}.india-place-row{padding:9px 7px}.india-place-name{font-size:12px}.india-place-status{font-size:10px;padding:4px 6px}}
+@media(max-width:390px){.bharat-catalog{padding:12px}.india-total-grid{gap:5px}.india-total-grid>div{padding:10px 2px}.india-total-grid b{font-size:20px}.india-total-grid small{font-size:9px}.india-completion-row{gap:5px;padding:9px 7px}.india-completion-row b{font-size:15px}.india-choice{min-width:104px;padding:9px}.india-place-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.india-place-row{min-height:88px;padding:8px 6px}.india-place-name{font-size:11px}.india-place-status{font-size:9px;padding:3px 5px}}
 </style></head><body>
 <header><div class="brand">JKTOUR24<small>SUPER TEERTH PASSPORT</small></div><a class="headlink" href="teerth-yatra-passport.html">← पासपोर्ट पेज</a></header>
 <main class="wrap"><div class="eyebrow">🙏 आपकी आध्यात्मिक यात्रा का डिजिटल साथी 🙏</div><div id="loading" class="status">आपका Super Teerth Master Card तैयार किया जा रहा है…</div><div id="error" class="status error hide"></div>
