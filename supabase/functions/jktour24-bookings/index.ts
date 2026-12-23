@@ -619,5 +619,65 @@ Deno.serve(async(req:Request)=>{
   }
   return json({teerth_cities:teerthCities,passenger:{name:b.customer_name,ticket_number:b.ticket_number,travel_date:b.travel_date,package_name:b.package_name,pickup_point:b.pickup_point,pickup_time:b.pickup_time},journey,attendance:attendance||[],room_assignments:roomData,review_hotels:reviewHotels||[],experience_events:experienceEvents||[],my_reviews:myReviews||[],my_review_media:myMedia||[]});
  }
+
+ // Teerth Passport customer authentication. Legacy hashes are PBKDF2-SHA256, 150000 iterations.
+ const passportHex=(bytes:Uint8Array)=>Array.from(bytes).map(x=>x.toString(16).padStart(2,"0")).join("");
+ const passportHash=async(password:string,salt:string)=>{
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:150000,hash:"SHA-256"},key,256);
+  return passportHex(new Uint8Array(bits));
+ };
+ const passportTokenHash=async(token:string)=>{
+  const bits=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));
+  return passportHex(new Uint8Array(bits));
+ };
+ const passportToken=()=>passportHex(crypto.getRandomValues(new Uint8Array(32)));
+ const passportSession=async(userId:string)=>{
+  const token=passportToken(),tokenHash=await passportTokenHash(token);
+  const expiresAt=new Date(Date.now()+30*24*60*60*1000).toISOString();
+  const {error}=await db.from("jktour24_teerth_passport_sessions").insert({user_id:userId,token_hash:tokenHash,expires_at:expiresAt});
+  if(error)throw error;return token;
+ };
+ const passportUserShape=(u:any)=>({id:u.id,yatra_id:u.yatra_id,full_name:u.full_name,age:u.age,mobile:u.mobile,address:u.address,created_at:u.created_at});
+ if(body.action==="passport_register"){
+  const u=body.user||{},fullName=bounded(u.full_name,120),mobile=String(u.mobile||"").replace(/\D/g,""),age=Number(u.age),address=bounded(u.address,500);
+  if(fullName.length<2||!/^[0-9]{10}$/.test(mobile)||!Number.isInteger(age)||age<1||age>120||address.length<4)return json({error:"नाम, सही 10 अंकों का मोबाइल, उम्र और पूरा पता भरें।"},400);
+  const {data:existing,error:lookupError}=await db.from("jktour24_teerth_passport_users").select("id").eq("mobile",mobile).maybeSingle();
+  if(lookupError)return json({error:"अकाउंट जाँच नहीं हो पाया।"},500);
+  if(existing)return json({error:"इस मोबाइल नंबर से पासपोर्ट पहले से बना है। Login करें।"},409);
+  const salt=crypto.randomUUID()+crypto.randomUUID(),passwordHash=await passportHash(mobile,salt);
+  const yatraId="JKT-YT-"+crypto.randomUUID().replace(/-/g,"").slice(0,8).toUpperCase();
+  const {data:user,error}=await db.from("jktour24_teerth_passport_users").insert({yatra_id:yatraId,full_name:fullName,age,mobile,address,password_salt:salt,password_hash:passwordHash}).select("id,yatra_id,full_name,age,mobile,address,created_at").single();
+  if(error)return json({error:"पासपोर्ट नहीं बन पाया। कृपया दोबारा कोशिश करें।"},500);
+  try{const token=await passportSession(user.id);return json({ok:true,token,user:passportUserShape(user),verified_count:0,visits:[]},201);}
+  catch(_){return json({error:"पासपोर्ट बन गया है, लेकिन Login session नहीं बन पाया। Login करें।"},500);}
+ }
+ if(body.action==="passport_login"){
+  const fullName=bounded(body.full_name,120),mobile=String(body.mobile||"").replace(/\D/g,""),password=String(body.password||"");
+  if(!fullName||!/^[0-9]{10}$/.test(mobile)||!password)return json({error:"नाम, मोबाइल और पासवर्ड भरें।"},400);
+  const {data:user,error}=await db.from("jktour24_teerth_passport_users").select("id,yatra_id,full_name,age,mobile,address,password_salt,password_hash,created_at").eq("mobile",mobile).maybeSingle();
+  if(error)return json({error:"अकाउंट जाँच नहीं हो पाया।"},500);
+  if(!user||user.full_name.trim().toLowerCase()!==fullName.trim().toLowerCase())return json({error:"नाम या मोबाइल नंबर सही नहीं है।"},401);
+  if(await passportHash(password,user.password_salt)!==user.password_hash)return json({error:"पासवर्ड गलत है। पहली बार Login कर रहे हैं तो रजिस्ट्रेशन के समय वाला मोबाइल नंबर पासवर्ड डालें।"},401);
+  const token=await passportSession(user.id);
+  const {count}=await db.from("jktour24_teerth_passport_visits").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("verified",true);
+  return json({ok:true,token,user:passportUserShape(user),verified_count:count||0});
+ }
+ if(body.action==="passport_me"){
+  const token=bounded(body.token,128);if(!token)return json({error:"Login session नहीं मिला।"},401);
+  const tokenHash=await passportTokenHash(token);
+  const {data:session,error:sessionError}=await db.from("jktour24_teerth_passport_sessions").select("id,user_id,expires_at").eq("token_hash",tokenHash).gt("expires_at",new Date().toISOString()).maybeSingle();
+  if(sessionError||!session)return json({error:"Login की अवधि समाप्त हो गई है। दोबारा Login करें।"},401);
+  const {data:user,error:userError}=await db.from("jktour24_teerth_passport_users").select("id,yatra_id,full_name,age,mobile,address,created_at").eq("id",session.user_id).maybeSingle();
+  if(userError||!user)return json({error:"पासपोर्ट अकाउंट नहीं मिला।"},404);
+  const {data:visits,error:visitError}=await db.from("jktour24_teerth_passport_visits").select("id,temple_key,temple_name,mission_key,visited_on,verified,created_at").eq("user_id",user.id).order("created_at",{ascending:true});
+  if(visitError)return json({error:"दर्शन रिकॉर्ड लोड नहीं हो पाए।"},500);
+  return json({ok:true,token,user:passportUserShape(user),verified_count:(visits||[]).filter((v:any)=>v.verified).length,visits:visits||[]});
+ }
+ if(body.action==="passport_logout"){
+  const token=bounded(body.token,128);if(token){const tokenHash=await passportTokenHash(token);await db.from("jktour24_teerth_passport_sessions").delete().eq("token_hash",tokenHash);}
+  return json({ok:true});
+ }
+
  return json({error:"Unknown action"},400);
 });
