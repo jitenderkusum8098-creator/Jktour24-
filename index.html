@@ -1558,7 +1558,11 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  function hide(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  
  let coverAngle=-12,coverDragging=false,coverStartX=0,coverStartAngle=coverAngle,coverDragged=false;
- function paintCover(){open.style.setProperty('transform','perspective(1100px) rotateY('+coverAngle+'deg) rotateX(1deg)','important');}
+ function paintCover(){
+  open.style.setProperty('transform','perspective(1100px) rotateY('+coverAngle+'deg) rotateX(1deg)','important');
+  const normalized=((coverAngle%360)+360)%360;
+  open.classList.toggle('is-back',normalized>90&&normalized<270);
+ }
  open.style.transformStyle='preserve-3d';
  open.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
@@ -1925,6 +1929,13 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   right:-16px!important;width:17px!important;
  }
 }
+
+
+/* Swap front/back artwork cleanly during 360-degree rotation */
+#teerth-passport-promo .passport-book-cover:not(.is-back) .passport-book-back-face{visibility:hidden!important;opacity:0!important}
+#teerth-passport-promo .passport-book-cover.is-back .passport-book-back-face{visibility:visible!important;opacity:1!important;transform:rotateY(180deg) translateZ(2px)!important}
+#teerth-passport-promo .passport-book-cover.is-back>*:not(.passport-book-back-face){visibility:hidden!important;opacity:0!important}
+#teerth-passport-promo .passport-book-cover:not(.is-back)>:not(.passport-book-back-face){visibility:visible!important;opacity:1!important}
 
 </style></body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
