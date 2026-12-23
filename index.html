@@ -956,5 +956,35 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  });
 })();
 </script>
+
+<style id="jktour24-side-by-side-package-actions-v1">
+#featured-package .tour-action-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;padding:0 18px 10px;align-items:stretch}
+#featured-package .tour-action-row>.tour-cta,
+#featured-package .tour-action-row>.tour-share-btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;height:42px;min-height:42px;margin:0;padding:6px 8px;border-radius:10px;font-size:12px;line-height:1.15;text-align:center;white-space:normal}
+#featured-package .tour-action-row>.tour-cta{background:#e8b64e;color:#172033;font-weight:900;text-decoration:none}
+#featured-package .tour-action-row>.tour-share-btn{border:1px solid #1f9d63;background:#eaf8f0;color:#11613b;font-weight:800;font-family:Arial,sans-serif;cursor:pointer}
+@media(max-width:520px){#featured-package .tour-action-row{gap:7px;padding:0 15px 9px}#featured-package .tour-action-row>.tour-cta,#featured-package .tour-action-row>.tour-share-btn{height:40px;min-height:40px;padding:5px 5px;font-size:11px;letter-spacing:-.2px}}
+</style>
+<script id="jktour24-side-by-side-package-actions-script">
+(function(){
+ function compactActions(){
+  document.querySelectorAll('#featured-package .tour-card').forEach(function(card){
+   if(card.querySelector('.tour-action-row'))return;
+   var details=card.querySelector('.tour-bottom>.tour-cta');
+   var share=card.querySelector('.tour-share-actions .tour-share-btn');
+   if(!details||!share)return;
+   var row=document.createElement('div');
+   row.className='tour-action-row';
+   details.parentNode.insertBefore(row,details);
+   row.appendChild(details);
+   row.appendChild(share);
+   var oldShare=card.querySelector('.tour-share-actions');
+   if(oldShare)oldShare.remove();
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',compactActions,{once:true});
+ else compactActions();
+})();
+</script>
 </body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
