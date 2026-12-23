@@ -601,7 +601,20 @@ body.customer-yatra-modal-open{overflow:hidden}
 body.customer-yatra-modal-open{overflow:hidden}
 @media(max-width:560px){.customer-yatra{padding:20px 0 23px}.customer-yatra-inner{padding:0 10px}.customer-yatra-stage{height:clamp(325px,105vw,390px);margin-top:8px}.customer-yatra-card{width:78%;border-radius:21px}.customer-yatra-copy{padding:15px 14px 16px;gap:8px}.customer-yatra-copy p{font-size:11px}.customer-yatra-card[data-position="-1"]{transform:translateX(calc(-50% - 27%)) translateY(13px) rotateY(17deg) scale(.86)}.customer-yatra-card[data-position="1"]{transform:translateX(calc(-50% + 27%)) translateY(13px) rotateY(-17deg) scale(.86)}.customer-yatra-foot{gap:12px}.customer-yatra-lightbox{padding:58px 40px 24px}.customer-yatra-lightbox img{max-width:100%;max-height:calc(100% - 52px);border-radius:9px}.customer-yatra-lightbox button{width:34px;height:34px;font-size:23px}.customer-yatra-lightbox-close{top:12px;right:10px}.customer-yatra-lightbox-prev{left:4px}.customer-yatra-lightbox-next{right:4px}.customer-yatra-lightbox figcaption{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.customer-yatra-card{transition:none!important}}
-</style></head>
+</style>
+<style id="jktour24-passport-create-quick-button-style">
+#teerth-passport-promo .passport-create-quick-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ margin:13px auto 0;padding:9px 17px;min-height:38px;
+ border:1px solid #c39a48;border-radius:999px;
+ background:linear-gradient(135deg,#fff9e9,#f1dfb4);
+ color:#17304b;text-decoration:none;font-size:12px;font-weight:850;
+ box-shadow:0 3px 10px #8d6a3020;transition:transform .2s,box-shadow .2s;
+}
+#teerth-passport-promo .passport-create-quick-button:active{transform:scale(.97)}
+#teerth-passport-promo .passport-create-quick-button span{color:#98712b;font-size:16px;line-height:1}
+</style>
+</head>
 <body>
 <header class="top"><div class="brand"><img class="brand-logo" src="logo.svg" alt="JKTour24 logo"><div>JKTOUR24<small>TRAVEL MORE, WORRY LESS</small></div></div><a class="my-booking-shortcut" id="myBookingShortcut" href="booking-status.html" aria-label="मेरी बुकिंग देखें">🎫 <span>My Booking</span></a><button class="mobile-menu-toggle" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><nav class="nav" id="primary-navigation"><a href="#package">पैकेज</a><a href="booking.html?package=khatu">🚌 बस बुकिंग</a><a href="yatra-saathi.html">🧭 Yatra Saathi</a><a href="#itinerary">यात्रा कार्यक्रम</a><a href="#included">क्या शामिल है</a><a href="#contact">संपर्क</a></nav></header>
 <section class="hero" id="package" aria-label="JKTOUR24 उज्जैन और ओंकारेश्वर यात्रा बैनर"></section>
@@ -632,6 +645,7 @@ body.customer-yatra-modal-open{overflow:hidden}
    <span class="passport-book-cover-bottom">✦ GOLDEN PASS · OPEN YOUR JOURNEY ✦</span>
   </button>
   <p class="passport-book-teaser-hint">👆 किताब को 360° घुमाने के लिए स्वाइप करें · खोलने के लिए टैप करें</p>
+  <a class="passport-create-quick-button" id="passport-create-quick-button" href="teerth-yatra-passport.html">🪪 अपना तीर्थ पासपोर्ट बनाएँ <span>→</span></a>
  </div>
  <div class="passport-book-modal" id="pilgrimBookModal" aria-hidden="true">
   <button type="button" class="passport-book-close" id="closePilgrimBook" aria-label="बंद करें">×</button>
