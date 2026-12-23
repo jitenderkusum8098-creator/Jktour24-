@@ -892,7 +892,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   const btn=e.target.closest('.tour-share-btn');if(!btn)return;
   const title=btn.dataset.shareTitle||'JKTour24 Tour Package';
   const url=new URL(btn.dataset.shareUrl,location.href).href;
-  const message='🙏 JKTour24 प्रस्तुत करता है\\n\\n🛕 '+title+'\\n\\n✨ यात्रा की पूरी जानकारी, फोटो और Day-wise Itinerary देखें।\\n\\n🎟️ पैकेज की जानकारी और ONLINE BOOKING के लिए यहाँ क्लिक करें:\\n👇 '+url+'\\n\\n❤️ अपनी सीट आज ही बुक करें!\\n\\nJKTour24 – आपकी तीर्थ यात्रा का भरोसेमंद साथी।';
+  const message='🙏 JKTour24 प्रस्तुत करता है\n\n🛕 '+title+'\n\n✨ यात्रा की पूरी जानकारी, फोटो और Day-wise Itinerary देखें।\n\n🎟️ पैकेज की जानकारी और ONLINE BOOKING के लिए यहाँ क्लिक करें:\n👇 '+url+'\n\n❤️ अपनी सीट आज ही बुक करें!\n\nJKTour24 – आपकी तीर्थ यात्रा का भरोसेमंद साथी।';
 
   window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');
  });
