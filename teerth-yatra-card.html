@@ -31,6 +31,28 @@
 .book-carousel{padding:15px}
 .book-carousel-bottom{margin-top:12px}
 @media(max-width:500px){.book-slide{width:min(100%,310px);height:440px;min-height:440px;padding:25px 14px 20px 34px}.book-cover-kicker{font-size:10px;letter-spacing:2px}.book-cover-title{font-size:27px}.book-symbol{margin:18px 0 12px}.book-cover-art{margin:18px 0 10px}.book-carousel-stage{grid-template-columns:26px minmax(0,1fr) 26px;gap:4px}.book-arrow{width:26px;height:38px}}
+
+/* Exact front-cover typography inspired by the JKTOUR24 luxury passport reference */
+.book-carousel{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0!important}
+.book-carousel-head{display:none!important}
+.book-carousel-stage{grid-template-columns:24px minmax(0,1fr) 24px!important;gap:5px!important;margin:0 auto!important;max-width:470px}
+.book-slide{box-sizing:border-box;width:min(100%,350px)!important;max-width:350px!important;height:470px!important;min-height:470px!important;margin:8px auto 18px!important;padding:35px 22px 28px 40px!important;border:2px solid #d9b75b!important;border-radius:5px 12px 12px 5px!important;background:radial-gradient(ellipse at 68% 34%,#153b5c 0%,#0a2949 48%,#061b35 100%)!important;box-shadow:-10px 8px 0 #050b13,-14px 12px 0 #b38d3c,0 24px 35px #0005,inset 5px 0 0 #06101d,inset 10px 0 0 #c8a85a!important;transform:perspective(1100px) rotateY(-4deg)!important;overflow:hidden!important}
+.book-slide:before{left:17px!important;top:14px!important;bottom:14px!important;width:7px!important}
+.book-slide:after{right:0!important;width:8px!important}
+.book-slide>*{position:relative;z-index:1;flex-shrink:0}
+.book-cover-kicker{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;margin:28px 0 0!important;font-size:14px!important;letter-spacing:3px!important}
+.cover-jk-mark{width:42px!important;height:42px!important;border-radius:9px!important;font-size:21px!important}
+.book-symbol{font-size:42px!important;margin:30px 0 22px!important}
+.book-cover-eyebrow{font-size:9px!important;letter-spacing:2px!important;color:#e9d18b!important;margin:0 0 15px!important;text-align:center!important}
+.book-cover-title{font-size:clamp(27px,6.5vw,35px)!important;line-height:1.55!important;max-width:280px!important;margin:0 auto 12px!important}
+.book-slide p.book-cover-tagline{font-size:12px!important;letter-spacing:.2px!important;line-height:1.7!important;text-transform:none!important;max-width:260px!important;margin:10px auto!important;color:#e0e5ed!important}
+.book-cover-foot{margin-top:auto!important;margin-bottom:18px!important;font-size:10px!important;letter-spacing:1.2px!important;color:#f3d88e!important;text-align:center!important}
+.book-carousel-bottom{justify-content:center!important;gap:15px!important;margin:14px auto!important;color:#94752e!important}
+.book-carousel-bottom #bookHint{font-size:12px!important}
+.book-dots{gap:10px!important}
+.book-dot{width:12px!important;height:12px!important}
+#openFullPassport{display:block!important;margin:20px auto 0!important;min-width:190px!important;background:linear-gradient(135deg,#ffe28b,#d9a932)!important;color:#14233a!important;border:0!important;border-radius:12px!important;padding:15px 24px!important;font-weight:900!important}
+@media(max-width:500px){.book-slide{width:min(100%,310px)!important;height:440px!important;min-height:440px!important;padding:27px 15px 24px 34px!important}.book-cover-kicker{font-size:12px!important;letter-spacing:2px!important}.book-cover-title{font-size:29px!important}.book-symbol{margin:24px 0 18px!important}.book-cover-foot{font-size:9px!important}.book-carousel-stage{grid-template-columns:22px minmax(0,1fr) 22px!important}}
 </style></head><body>
 <header><div class="brand">JKTOUR24<small>SUPER TEERTH PASSPORT</small></div><a class="headlink" href="teerth-yatra-passport.html">← पासपोर्ट पेज</a></header>
 <main class="wrap"><div class="eyebrow">🙏 आपकी आध्यात्मिक यात्रा का डिजिटल साथी 🙏</div><div id="loading" class="status">आपका Super Teerth Master Card तैयार किया जा रहा है…</div><div id="error" class="status error hide"></div>
@@ -42,16 +64,20 @@
 <div class="book-carousel-stage">
 <button type="button" class="book-arrow" id="bookPrev" aria-label="पिछली बुक">‹</button>
 <section class="book-slide" id="teerthBookSlide" aria-label="मेरा तीर्थ यात्रा पासपोर्ट">
-<div class="book-cover-kicker"><span class="cover-jk-mark">JK</span><span>JKTOUR24</span></div><div class="book-symbol">✦</div>
-<div class="book-cover-title">मेरा तीर्थ यात्रा पासपोर्ट</div>
-<p>हर दर्शन एक यादगार पड़ाव, हर यात्रा एक नई उपलब्धि।</p>
-<div class="book-cover-art">🛕 🙏 🛕</div><div class="book-cover-foot">100 तीर्थ स्थल · आध्यात्मिक सफर</div>
+<div class="book-cover-kicker"><span class="cover-jk-mark">JK</span><span>JKTOUR24</span></div>
+<div class="book-symbol">✦</div>
+<div class="book-cover-eyebrow">YOUR DIGITAL PILGRIMAGE JOURNEY</div>
+<div class="book-cover-title">मेरा तीर्थ<br>यात्रा पासपोर्ट</div>
+<p class="book-cover-tagline">हर दर्शन एक उपलब्धि · हर यात्रा एक नई याद</p>
+<div class="book-cover-foot">✦ GOLDEN PASS · OPEN YOUR JOURNEY ✦</div>
 </section>
 <section class="book-slide" id="bharatBookSlide" aria-label="भारत दर्शन" hidden>
-<div class="book-cover-kicker"><span class="cover-jk-mark">JK</span><span>JKTOUR24</span></div><div class="book-symbol">✦</div>
+<div class="book-cover-kicker"><span class="cover-jk-mark">JK</span><span>JKTOUR24</span></div>
+<div class="book-symbol">✦</div>
+<div class="book-cover-eyebrow">YOUR DIGITAL INDIA JOURNEY</div>
 <div class="book-cover-title" id="tourBookTitle">भारत दर्शन</div>
-<p>भारत के शहरों, राज्यों और दर्शनीय स्थलों की आपकी निजी यात्रा बुक।</p>
-<div class="book-cover-art">🇮🇳 🏰 🏞️</div>
+<p class="book-cover-tagline">भारत के शहर · संस्कृति · यादगार सफर</p>
+<div class="book-cover-foot">✦ DISCOVER INDIA · OPEN YOUR JOURNEY ✦</div>
 <button type="button" id="editTourBookTitle" class="btn primary" style="padding:10px 13px">✏️ अपनी बुक का नाम बदलें</button>
 <div id="tourBookEditor" class="hide" style="margin-top:12px">
 <label for="tourBookTitleInput" style="display:block;color:#ffe5a1;font-size:12px;font-weight:800;margin-bottom:6px">अपनी बुक का नया नाम लिखें</label>
