@@ -1636,7 +1636,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   const labels=['कवर'];
   for(let i=0;i<totalSpreads;i++){const first=i*2+1,last=Math.min(i*2+2,pages.length);labels.push('पन्ने '+first+'–'+last);}
   count.textContent=labels[spread]||'कवर';progress.textContent=labels[spread]||'कवर';
-  prev.disabled=spread===0;next.textContent=spread===0?'किताब खोलें →':spread>=totalSpreads?'फिर से पढ़ें ↻':'अगले पन्ने →';
+  prev.disabled=spread===0;next.textContent=spread===0?(selectedBook==='india'?'भारत दर्शन खोलें →':'किताब खोलें →'):spread>=totalSpreads?'फिर से पढ़ें ↻':'अगले पन्ने →';
   book.classList.toggle('is-open',spread>0);
   pages.forEach((p,i)=>p.style.display=(i>=Math.max(0,(spread-1)*2)&&i<spread*2)?'flex':'none');
  }
