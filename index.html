@@ -1592,7 +1592,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   bookChoices.forEach(btn=>{const active=btn.dataset.bookChoice===type;btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active));});
   if(type==='india'){
    count.textContent='भारत दर्शन';progress.textContent='भारत दर्शन';
-   coverTitle.innerHTML='भारत<br>दर्शन';coverSub.textContent='शहर • दर्शनीय स्थल • भारत की यादें';openLabel.textContent='भारत दर्शन खोलें →';
+   coverTitle.textContent='भारत दर्शन';coverSub.textContent='शहर • दर्शनीय स्थल • भारत की यादें';openLabel.textContent='भारत दर्शन खोलें →';
   }else{
    count.textContent='कवर';progress.textContent='कवर';
    coverTitle.innerHTML='मेरा तीर्थ<br>यात्रा पासपोर्ट';coverSub.textContent='YOUR SACRED JOURNEY • YOUR MEMORIES';openLabel.textContent='पन्ने खोलें →';
@@ -1667,7 +1667,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  open.addEventListener('pointercancel',finishCoverDrag);
  open.addEventListener('click',e=>{if(open.dataset.dragged==='1'){e.preventDefault();e.stopImmediatePropagation();return}show()});
  close.addEventListener('click',hide);
- next.addEventListener('click',()=>{if(spread===0&&selectedBook==='india'){window.location.href='teerth-yatra-passport.html#passportLogin';return;}const total=Math.ceil(book.querySelectorAll('.passport-book-page').length/2);spread=spread>=total?0:Math.min(total,spread+1);render()});
+ next.addEventListener('click',()=>{const total=Math.ceil(book.querySelectorAll('.passport-book-page').length/2);spread=spread>=total?0:Math.min(total,spread+1);render()});
+ cover.addEventListener('click',()=>{if(spread===0)next.click()});
  prev.addEventListener('click',()=>{spread=Math.max(0,spread-1);render()});
  modal.addEventListener('click',e=>{if(e.target===modal)hide()});
  document.addEventListener('keydown',e=>{if(!modal.classList.contains('is-open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
