@@ -592,7 +592,25 @@
 </div>
 </section>
 
-<section class="upcoming-trips" id="upcomingTrips" aria-labelledby="upcomingTripsTitle"><div class="upcoming-head"><div><h2 id="upcomingTripsTitle">🚌 हमारी आने वाली यात्राएँ</h2><p>जिस यात्रा की तारीख निकल गई है, वह यहाँ अपने-आप नहीं दिखेगी।</p><div class="upcoming-swipe-hint">👉 कार्ड को बाएँ स्वाइप करें · अगली यात्रा देखें →</div></div></div><div class="upcoming-carousel-wrap"><button class="upcoming-arrow left" type="button" aria-label="पिछली यात्रा">‹</button><div class="upcoming-carousel" id="upcomingTripsCarousel"></div><button class="upcoming-arrow right" type="button" aria-label="अगली यात्रा">›</button></div></section><section class="package-area" id="featured-package">
+<section class="upcoming-trips" id="upcomingTrips" aria-labelledby="upcomingTripsTitle"><div class="upcoming-head"><div><h2 id="upcomingTripsTitle">🚌 हमारी आने वाली यात्राएँ</h2><p>जिस यात्रा की तारीख निकल गई है, वह यहाँ अपने-आप नहीं दिखेगी।</p><div class="upcoming-swipe-hint">👉 कार्ड को बाएँ स्वाइप करें · अगली यात्रा देखें →</div></div></div><div class="upcoming-carousel-wrap"><button class="upcoming-arrow left" type="button" aria-label="पिछली यात्रा">‹</button><div class="upcoming-carousel" id="upcomingTripsCarousel"></div><button class="upcoming-arrow right" type="button" aria-label="अगली यात्रा">›</button></div></section>
+<section class="customer-yatra" id="customer-yatra" aria-labelledby="customer-yatra-title">
+ <div class="customer-yatra-inner">
+  <div class="customer-yatra-heading">
+   <span class="customer-yatra-kicker">REAL TRIPS • REAL PEOPLE • REAL MEMORIES</span>
+   <h2 id="customer-yatra-title">यात्रा के खूबसूरत पल <span>✦</span></h2>
+   <p>हमारे यात्रियों की यात्रा से जुड़ी यादगार तस्वीरें और वीडियो।</p>
+  </div>
+  <div class="customer-yatra-stage">
+   <button class="customer-yatra-arrow customer-yatra-prev" type="button" aria-label="पिछली याद">‹</button>
+   <div class="customer-yatra-viewport" id="customerYatraViewport">
+    <div class="customer-yatra-track" id="customerYatraTrack"><div class="customer-yatra-loading">📸 यात्रियों की खूबसूरत यादें लोड हो रही हैं…</div></div>
+   </div>
+   <button class="customer-yatra-arrow customer-yatra-next" type="button" aria-label="अगली याद">›</button>
+  </div>
+  <div class="customer-yatra-foot"><div class="customer-yatra-dots" id="customerYatraDots" aria-label="Carousel slides"></div><span>← स्वाइप करें और अगली याद देखें →</span></div>
+ </div>
+</section>
+<section class="package-area" id="featured-package">
 <div class="tour-heading"><span class="tour-kicker">JKTOUR24 • यादगार तीर्थ यात्राएँ</span><h2 class="section-title">चलिए, एक यादगार सफ़र पर ❤️</h2><p class="sub">आस्था के दर्शन, अपनों का साथ और आरामदायक यात्रा — अपनी अगली मंज़िल चुनिए।</p></div>
 <div class="tour-budget-finder" id="tourBudgetFilter" aria-label="बजट के अनुसार यात्रा चुनें">
   <h3>💰 अपने बजट में यात्रा चुनें</h3>
@@ -1139,5 +1157,66 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 }
 @media(prefers-reduced-motion:reduce){#teerth-passport-promo .passport-atm-card{transition:none}}
 </style>
+
+<style id="jktour24-customer-yatra-carousel-v1">
+.customer-yatra{position:relative;overflow:hidden;padding:48px 0 42px;background:radial-gradient(ellipse at 50% 0%,#24344b 0%,#101b2b 48%,#070b12 100%);color:#fff}
+.customer-yatra:before,.customer-yatra:after{content:"";position:absolute;pointer-events:none;width:280px;height:280px;border:1px solid #d9ad5540;border-radius:50%;filter:blur(.2px)}
+.customer-yatra:before{left:-190px;top:130px;box-shadow:0 0 0 24px #d9ad5508,0 0 0 48px #d9ad5506}
+.customer-yatra:after{right:-190px;bottom:20px;box-shadow:0 0 0 24px #d9ad5508,0 0 0 48px #d9ad5506}
+.customer-yatra-inner{position:relative;z-index:1;max-width:1120px;margin:auto}
+.customer-yatra-heading{text-align:center;padding:0 18px;margin:0 auto 26px}
+.customer-yatra-kicker{display:block;color:#e7c477;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:9px}
+.customer-yatra-heading h2{margin:0;color:#fff0c9;font-size:clamp(26px,4vw,38px);line-height:1.2;text-shadow:0 3px 18px #0008}
+.customer-yatra-heading h2 span{color:#e8bd5d}
+.customer-yatra-heading p{margin:9px auto 0;color:#c5ccd7;font-size:13px;line-height:1.6}
+.customer-yatra-stage{position:relative;padding:0 48px}
+.customer-yatra-viewport{overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:12px 0 20px}
+.customer-yatra-viewport::-webkit-scrollbar{display:none}
+.customer-yatra-track{display:flex;align-items:stretch;gap:16px;width:max-content;min-width:100%;padding:0 calc((100vw - min(100vw - 112px,760px))/2);box-sizing:border-box}
+.customer-yatra-card{position:relative;flex:0 0 min(74vw,700px);width:min(74vw,700px);height:clamp(260px,43vw,430px);overflow:hidden;border:2px solid #e7c36f;border-radius:20px;background:#111c2b;box-shadow:0 12px 34px #0008, inset 0 1px #fff7;scroll-snap-align:center;transform:scale(.965);transition:transform .3s ease,box-shadow .3s ease}
+.customer-yatra-card.is-active{transform:scale(1);box-shadow:0 18px 42px #0009,0 0 0 1px #f6db9b55}
+.customer-yatra-media{display:block;width:100%;height:100%;object-fit:cover;background:#111}
+.customer-yatra-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#030812e8);pointer-events:none}
+.customer-yatra-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:20px 22px 18px}
+.customer-yatra-copy strong{display:block;font-size:clamp(17px,2.4vw,24px);color:#fff;font-weight:900;text-shadow:0 2px 8px #000}
+.customer-yatra-copy p{margin:5px 0 0;color:#f0dba9;font-size:12px;line-height:1.5}
+.customer-yatra-type{position:absolute;z-index:3;right:15px;top:15px;padding:7px 11px;border-radius:30px;background:#080d17d9;border:1px solid #e7c36f;color:#f9dfa0;font-size:11px;font-weight:800}
+.customer-yatra-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid #f7dc98;border-radius:50%;background:linear-gradient(135deg,#ffe8a4,#d49c36);color:#121722;font-size:34px;line-height:1;box-shadow:0 5px 15px #0007;cursor:pointer}
+.customer-yatra-prev{left:4px}.customer-yatra-next{right:4px}
+.customer-yatra-foot{display:flex;flex-direction:column;align-items:center;gap:9px;color:#c8ced8;font-size:11px}
+.customer-yatra-dots{display:flex;align-items:center;justify-content:center;gap:8px;min-height:13px}
+.customer-yatra-dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:#68717e;cursor:pointer;transition:all .2s}
+.customer-yatra-dot.active{width:24px;background:#e9c36b}
+.customer-yatra-loading,.customer-yatra-empty{width:min(700px,80vw);min-height:180px;display:grid;place-items:center;text-align:center;padding:30px;border:1px dashed #b9944c;border-radius:16px;color:#e8d4a5;background:#ffffff08}
+@media(max-width:600px){.customer-yatra{padding:35px 0 30px}.customer-yatra-heading{margin-bottom:15px}.customer-yatra-heading p{font-size:12px}.customer-yatra-stage{padding:0 28px}.customer-yatra-track{gap:10px;padding:0 calc((100vw - 84vw)/2)}.customer-yatra-card{flex-basis:84vw;width:84vw;height:clamp(230px,67vw,330px);border-radius:15px}.customer-yatra-arrow{width:34px;height:34px;font-size:25px}.customer-yatra-prev{left:1px}.customer-yatra-next{right:1px}.customer-yatra-copy{padding:15px}.customer-yatra-copy strong{font-size:18px}.customer-yatra-type{top:10px;right:10px;font-size:10px}.customer-yatra-foot{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.customer-yatra-viewport{scroll-behavior:auto}.customer-yatra-card,.customer-yatra-dot{transition:none}}
+</style>
+
+<script id="jktour24-customer-yatra-carousel-script">
+(function(){
+ const track=document.getElementById("customerYatraTrack"),view=document.getElementById("customerYatraViewport"),dots=document.getElementById("customerYatraDots");
+ if(!track||!view||!window.supabase)return;
+ const sb=window.supabase.createClient("https://whpsbuubyszcqtzwwinb.supabase.co","sb_publishable_hzgQGEVIMU5YKB1WXQaY5w_bsAgcm8S");
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let cards=[];
+ function activeIndex(){const all=[...track.querySelectorAll(".customer-yatra-card")];if(!all.length)return 0;const center=view.scrollLeft+view.clientWidth/2;let best=0,dist=Infinity;all.forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-center);if(d<dist){dist=d;best=i}});return best}
+ function paintActive(){const i=activeIndex();track.querySelectorAll(".customer-yatra-card").forEach((el,n)=>el.classList.toggle("is-active",n===i));dots.querySelectorAll("button").forEach((el,n)=>el.classList.toggle("active",n===i))}
+ function go(i){const el=track.querySelectorAll(".customer-yatra-card")[Math.max(0,Math.min(i,cards.length-1))];if(el){view.scrollTo({left:el.offsetLeft-view.offsetLeft-(view.clientWidth-el.offsetWidth)/2,behavior:"smooth"});}}
+ async function load(){
+  const {data,error}=await sb.from("jktour24_travel_memories").select("id,title,caption,media_type,media_url,created_at").eq("is_published",true).eq("show_in_customer_carousel",true).order("sort_order",{ascending:false}).limit(40);
+  if(error){track.innerHTML='<div class="customer-yatra-empty">गैलरी अभी लोड नहीं हो पाई। कृपया बाद में देखें।</div>';return}
+  cards=data||[];
+  if(!cards.length){track.innerHTML='<div class="customer-yatra-empty">📸<br>यात्रियों की खूबसूरत तस्वीरें और वीडियो जल्द यहाँ दिखाई देंगे।</div>';return}
+  track.innerHTML=cards.map((x,i)=>'<article class="customer-yatra-card'+(i===0?' is-active':'')+'">'+(x.media_type==="video"?'<video class="customer-yatra-media" src="'+esc(x.media_url)+'" controls playsinline preload="metadata"></video>':'<img class="customer-yatra-media" src="'+esc(x.media_url)+'" alt="'+esc(x.title||"यात्रा के खूबसूरत पल")+'" loading="lazy">')+'<span class="customer-yatra-type">'+(x.media_type==="video"?"▶ VIDEO":"📷 PHOTO")+'</span><div class="customer-yatra-copy"><strong>'+esc(x.title||"यात्रा के खूबसूरत पल")+'</strong>'+(x.caption?'<p>'+esc(x.caption)+'</p>':'')+'</div></article>').join("");
+  dots.innerHTML=cards.map((x,i)=>'<button type="button" class="customer-yatra-dot'+(i===0?' active':'')+'" aria-label="याद '+(i+1)+'" data-index="'+i+'"></button>').join("");
+  dots.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>go(Number(b.dataset.index))));
+  go(0);paintActive();
+ }
+ document.querySelector(".customer-yatra-prev")?.addEventListener("click",()=>go(activeIndex()-1));
+ document.querySelector(".customer-yatra-next")?.addEventListener("click",()=>go(activeIndex()+1));
+ view.addEventListener("scroll",()=>{window.requestAnimationFrame(paintActive)},{passive:true});
+ load();
+})();
+</script>
 </body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
