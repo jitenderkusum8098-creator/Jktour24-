@@ -970,12 +970,13 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  function compactActions(){
   document.querySelectorAll('#featured-package .tour-card').forEach(function(card){
    if(card.querySelector('.tour-action-row'))return;
-   var details=card.querySelector('.tour-bottom>.tour-cta');
+   var bottom=card.querySelector('.tour-bottom');
+   var details=bottom&&bottom.querySelector(':scope > .tour-cta');
    var share=card.querySelector('.tour-share-actions .tour-share-btn');
-   if(!details||!share)return;
+   if(!bottom||!details||!share)return;
    var row=document.createElement('div');
    row.className='tour-action-row';
-   details.parentNode.insertBefore(row,details);
+   bottom.insertAdjacentElement('afterend',row);
    row.appendChild(details);
    row.appendChild(share);
    var oldShare=card.querySelector('.tour-share-actions');
