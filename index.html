@@ -607,7 +607,7 @@
    </div>
    <button class="customer-yatra-arrow customer-yatra-next" type="button" aria-label="अगली याद">›</button>
   </div>
-  <div class="customer-yatra-foot"><div class="customer-yatra-dots" id="customerYatraDots" aria-label="Carousel slides"></div><span>← स्वाइप करें और अगली याद देखें →</span></div>
+  <div class="customer-yatra-foot"><strong class="customer-yatra-count" id="customerYatraCount">1 / 1</strong><div class="customer-yatra-dots" id="customerYatraDots" aria-label="Carousel slides"></div><span>← स्वाइप करें और अगली याद देखें →</span></div>
  </div>
 </section>
 <section class="package-area" id="featured-package">
@@ -1173,34 +1173,34 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 .customer-yatra-viewport{overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:12px 0 20px}
 .customer-yatra-viewport::-webkit-scrollbar{display:none}
 .customer-yatra-track{display:flex;align-items:stretch;gap:16px;width:max-content;min-width:100%;padding:0 calc((100vw - min(100vw - 112px,760px))/2);box-sizing:border-box}
-.customer-yatra-card{position:relative;flex:0 0 min(74vw,700px);width:min(74vw,700px);height:clamp(260px,43vw,430px);overflow:hidden;border:2px solid #e7c36f;border-radius:20px;background:#111c2b;box-shadow:0 12px 34px #0008, inset 0 1px #fff7;scroll-snap-align:center;transform:scale(.965);transition:transform .3s ease,box-shadow .3s ease}
-.customer-yatra-card.is-active{transform:scale(1);box-shadow:0 18px 42px #0009,0 0 0 1px #f6db9b55}
+.customer-yatra-card{position:relative;flex:0 0 min(76vw,520px);width:min(76vw,520px);height:clamp(390px,54vw,540px);overflow:hidden;border:3px solid #e7c36f;border-radius:24px;background:#111c2b;box-shadow:0 15px 38px #0009,inset 0 1px #fff8;scroll-snap-align:center;transform:scale(.965);transition:transform .3s ease,box-shadow .3s ease}
+.customer-yatra-card.is-active{transform:scale(1);box-shadow:0 18px 42px #0009,0 0 0 2px #f6db9b77,0 0 22px #e7c36f25}
 .customer-yatra-media{display:block;width:100%;height:100%;object-fit:cover;background:#111}
 .customer-yatra-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#030812e8);pointer-events:none}
-.customer-yatra-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:20px 22px 18px}
-.customer-yatra-copy strong{display:block;font-size:clamp(17px,2.4vw,24px);color:#fff;font-weight:900;text-shadow:0 2px 8px #000}
+.customer-yatra-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:24px 25px 22px}
+.customer-yatra-copy strong{display:block;font-size:clamp(21px,3vw,29px);color:#fff;font-weight:900;text-shadow:0 2px 10px #000}
 .customer-yatra-copy p{margin:5px 0 0;color:#f0dba9;font-size:12px;line-height:1.5}
-.customer-yatra-type{position:absolute;z-index:3;right:15px;top:15px;padding:7px 11px;border-radius:30px;background:#080d17d9;border:1px solid #e7c36f;color:#f9dfa0;font-size:11px;font-weight:800}
+.customer-yatra-type{position:absolute;z-index:3;right:16px;top:16px;padding:9px 14px;border-radius:30px;background:#080d17e8;border:1px solid #e7c36f;color:#f9dfa0;font-size:12px;font-weight:900;box-shadow:0 4px 14px #0005}
 .customer-yatra-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid #f7dc98;border-radius:50%;background:linear-gradient(135deg,#ffe8a4,#d49c36);color:#121722;font-size:34px;line-height:1;box-shadow:0 5px 15px #0007;cursor:pointer}
 .customer-yatra-prev{left:4px}.customer-yatra-next{right:4px}
 .customer-yatra-foot{display:flex;flex-direction:column;align-items:center;gap:9px;color:#c8ced8;font-size:11px}
-.customer-yatra-dots{display:flex;align-items:center;justify-content:center;gap:8px;min-height:13px}
+.customer-yatra-count{font-size:12px;letter-spacing:1px;color:#f1d28a;font-weight:900}.customer-yatra-dots{display:flex;align-items:center;justify-content:center;gap:8px;min-height:13px}
 .customer-yatra-dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:#68717e;cursor:pointer;transition:all .2s}
 .customer-yatra-dot.active{width:24px;background:#e9c36b}
 .customer-yatra-loading,.customer-yatra-empty{width:min(700px,80vw);min-height:180px;display:grid;place-items:center;text-align:center;padding:30px;border:1px dashed #b9944c;border-radius:16px;color:#e8d4a5;background:#ffffff08}
-@media(max-width:600px){.customer-yatra{padding:35px 0 30px}.customer-yatra-heading{margin-bottom:15px}.customer-yatra-heading p{font-size:12px}.customer-yatra-stage{padding:0 28px}.customer-yatra-track{gap:10px;padding:0 calc((100vw - 84vw)/2)}.customer-yatra-card{flex-basis:84vw;width:84vw;height:clamp(230px,67vw,330px);border-radius:15px}.customer-yatra-arrow{width:34px;height:34px;font-size:25px}.customer-yatra-prev{left:1px}.customer-yatra-next{right:1px}.customer-yatra-copy{padding:15px}.customer-yatra-copy strong{font-size:18px}.customer-yatra-type{top:10px;right:10px;font-size:10px}.customer-yatra-foot{font-size:10px}}
+@media(max-width:600px){.customer-yatra{padding:35px 0 30px}.customer-yatra-heading{margin-bottom:15px}.customer-yatra-heading p{font-size:12px}.customer-yatra-stage{padding:0 28px}.customer-yatra-track{gap:10px;padding:0 calc((100vw - 84vw)/2)}.customer-yatra-card{flex-basis:84vw;width:84vw;height:clamp(390px,112vw,460px);border-width:3px;border-radius:22px}.customer-yatra-arrow{width:34px;height:34px;font-size:25px}.customer-yatra-prev{left:1px}.customer-yatra-next{right:1px}.customer-yatra-copy{padding:20px 18px 19px}.customer-yatra-copy strong{font-size:22px}.customer-yatra-type{top:10px;right:10px;font-size:10px}.customer-yatra-foot{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.customer-yatra-viewport{scroll-behavior:auto}.customer-yatra-card,.customer-yatra-dot{transition:none}}
 </style>
 
 <script id="jktour24-customer-yatra-carousel-script">
 (function(){
- const track=document.getElementById("customerYatraTrack"),view=document.getElementById("customerYatraViewport"),dots=document.getElementById("customerYatraDots");
+ const track=document.getElementById("customerYatraTrack"),view=document.getElementById("customerYatraViewport"),dots=document.getElementById("customerYatraDots"),count=document.getElementById("customerYatraCount");
  if(!track||!view||!window.supabase)return;
  const sb=window.supabase.createClient("https://whpsbuubyszcqtzwwinb.supabase.co","sb_publishable_hzgQGEVIMU5YKB1WXQaY5w_bsAgcm8S");
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  let cards=[];
  function activeIndex(){const all=[...track.querySelectorAll(".customer-yatra-card")];if(!all.length)return 0;const center=view.scrollLeft+view.clientWidth/2;let best=0,dist=Infinity;all.forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-center);if(d<dist){dist=d;best=i}});return best}
- function paintActive(){const i=activeIndex();track.querySelectorAll(".customer-yatra-card").forEach((el,n)=>el.classList.toggle("is-active",n===i));dots.querySelectorAll("button").forEach((el,n)=>el.classList.toggle("active",n===i))}
+ function paintActive(){const i=activeIndex();track.querySelectorAll(".customer-yatra-card").forEach((el,n)=>el.classList.toggle("is-active",n===i));dots.querySelectorAll("button").forEach((el,n)=>el.classList.toggle("active",n===i));if(count)count.textContent=(i+1)+" / "+cards.length}
  function go(i){const el=track.querySelectorAll(".customer-yatra-card")[Math.max(0,Math.min(i,cards.length-1))];if(el){view.scrollTo({left:el.offsetLeft-view.offsetLeft-(view.clientWidth-el.offsetWidth)/2,behavior:"smooth"});}}
  async function load(){
   const {data,error}=await sb.from("jktour24_travel_memories").select("id,title,caption,media_type,media_url,created_at").eq("is_published",true).in("display_location",["yatra_ke_pal","both"]).order("sort_order",{ascending:false}).limit(40);
