@@ -662,23 +662,7 @@ body.customer-yatra-modal-open{overflow:hidden}
       <div class="passport-book-stamps"><span>भरोसा</span><span>अपनापन</span><span>यादें</span></div>
       <div class="passport-book-page-rule"></div><small>आप अकेले यात्री नहीं • हम साथ हैं</small>
      </article>
-     <article class="passport-book-page left-page">
-      <span class="passport-book-page-no">03 • उज्जैन दर्शन सूची</span>
-      <span class="passport-book-page-icon">🔱</span>
-      <h3>उज्जैन के पावन<br>दर्शन • भाग 1</h3>
-      <p>देखिए, आपने इन पवित्र स्थलों में से कितने स्थानों पर दर्शन किए हैं। अपनी याद के लिए हर पूरे किए दर्शन पर निशान लगाएँ।</p>
-      <div class="passport-temple-list"><span>□ महाकालेश्वर ज्योतिर्लिंग</span><span>□ हरसिद्धि माता मंदिर</span><span>□ काल भैरव मंदिर</span><span>□ मंगलनाथ मंदिर</span><span>□ चिंतामन गणेश मंदिर</span></div>
-      <div class="passport-book-page-rule"></div><small>आपके दर्शन • आपकी उपलब्धि</small>
-     </article>
-     <article class="passport-book-page right-page">
-      <span class="passport-book-page-no">04 • उज्जैन दर्शन सूची</span>
-      <span class="passport-book-page-icon">🙏</span>
-      <h3>उज्जैन के पावन<br>दर्शन • भाग 2</h3>
-      <p>उज्जैन की आध्यात्मिक विरासत को और करीब से जानिए। आपने इनमें से कितने स्थान देखे हैं?</p>
-      <div class="passport-temple-list"><span>□ गढ़कालिका माता मंदिर</span><span>□ गोपाल मंदिर</span><span>□ सांदीपनि आश्रम</span><span>□ भर्तृहरि गुफा</span><span>□ रामघाट</span></div>
-      <div class="passport-book-feature">आपने 10 में से कितने दर्शन पूरे किए?</div>
-      <div class="passport-book-page-rule"></div><small>हर दर्शन एक अनमोल याद</small>
-     </article>
+     <div id="passportMissionPages" class="passport-mission-pages" aria-live="polite"></div>
      <article class="passport-book-page left-page">
       <span class="passport-book-page-no">05 • आपकी कहानी</span>
       <span class="passport-book-page-icon">📸</span>
@@ -1562,12 +1546,34 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  const modal=document.getElementById('pilgrimBookModal'),open=document.getElementById('openPilgrimBook'),close=document.getElementById('closePilgrimBook'),book=document.getElementById('pilgrimBookObject'),cover=document.getElementById('pilgrimBookCover'),prev=document.getElementById('pilgrimBookPrev'),next=document.getElementById('pilgrimBookNext'),count=document.getElementById('pilgrimBookPageCount'),progress=document.getElementById('pilgrimBookProgress');
  if(!modal||!open||!book)return;
  let spread=0;
+ const missionData=[
+  {icon:'🙏',title:'खाटू श्याम जी',sub:'खाटू और आसपास के प्रमुख दर्शन',places:['श्री खाटू श्याम जी मंदिर','श्याम कुंड','गौरीशंकर मंदिर (यदि रूट में शामिल हो)']},
+  {icon:'🌺',title:'9 देवी + शिवखोड़ी + हरिद्वार',sub:'JKTour24 के प्रकाशित 9 देवी itinerary के अनुसार',places:['माँ मनसा देवी, पंचकुला','माँ नैना देवी','माँ चिंतपूर्णी देवी','माँ ज्वाला जी','माँ बगलामुखी','माँ कांगड़ा देवी / ब्रजेश्वरी देवी','माँ चामुंडा देवी','माँ वैष्णो देवी','श्री शिवखोड़ी धाम','माँ शाकुंभरी देवी','हरिद्वार गंगा आरती']},
+  {icon:'🪷',title:'मथुरा-वृंदावन',sub:'ब्रज के प्रमुख मंदिर और दर्शन स्थल',places:['श्रीकृष्ण जन्मभूमि मंदिर, मथुरा','द्वारकाधीश मंदिर, मथुरा','विश्राम घाट, मथुरा','बांके बिहारी मंदिर, वृंदावन','प्रेम मंदिर, वृंदावन','इस्कॉन श्रीकृष्ण-बलराम मंदिर','राधा रमण मंदिर','निधिवन','गोवर्धन परिक्रमा / दानघाटी मंदिर','बरसाना राधा रानी मंदिर','नंदगाँव नंद भवन']},
+  {icon:'🔱',title:'12 ज्योतिर्लिंग मिशन',sub:'भारत के 12 ज्योतिर्लिंग',places:['सोमनाथ, गुजरात','मल्लिकार्जुन, श्रीशैलम','महाकालेश्वर, उज्जैन','ओंकारेश्वर, मध्य प्रदेश','केदारनाथ, उत्तराखंड','भीमाशंकर, महाराष्ट्र','काशी विश्वनाथ, वाराणसी','त्र्यंबकेश्वर, नासिक','वैद्यनाथ / बैद्यनाथ धाम','नागेश्वर, द्वारका क्षेत्र','रामेश्वरम, तमिलनाडु','घृष्णेश्वर, महाराष्ट्र']},
+  {icon:'🚩',title:'भारत के चार धाम',sub:'चार धाम तीर्थ मिशन',places:['बद्रीनाथ धाम','द्वारका धाम','जगन्नाथ पुरी','रामेश्वरम']},
+  {icon:'🏔️',title:'छोटा चार धाम',sub:'उत्तराखंड के चार पवित्र धाम',places:['यमुनोत्री धाम','गंगोत्री धाम','केदारनाथ धाम','बद्रीनाथ धाम']},
+  {icon:'🕉️',title:'उज्जैन दर्शन',sub:'उज्जैन और ओंकारेश्वर के प्रमुख पड़ाव',places:['श्री महाकालेश्वर ज्योतिर्लिंग','श्री हरसिद्धि माता मंदिर','श्री काल भैरव मंदिर','श्री मंगलनाथ मंदिर','राम घाट','श्री ओंकारेश्वर ज्योतिर्लिंग','श्री ममलेश्वर ज्योतिर्लिंग']},
+  {icon:'🚩',title:'काशी एवं अयोध्या',sub:'दो पवित्र नगरों के प्रमुख दर्शन',places:['श्री काशी विश्वनाथ मंदिर','माँ अन्नपूर्णा मंदिर, काशी','काल भैरव मंदिर, काशी','दशाश्वमेध घाट / गंगा आरती','श्री राम जन्मभूमि मंदिर, अयोध्या','हनुमानगढ़ी, अयोध्या','कनक भवन, अयोध्या','सरयू आरती / राम की पैड़ी']},
+  {icon:'🙏',title:'कैंची धाम',sub:'नीम करौली बाबा आश्रम और आसपास',places:['श्री कैंची धाम आश्रम','नीम करौली बाबा मंदिर में दर्शन']},
+  {icon:'🌸',title:'51 शक्तिपीठ मिशन',sub:'विस्तृत सूची को परंपरा के अनुसार सत्यापित किया जाएगा',places:['माँ कामाख्या, असम','माँ ज्वाला जी, हिमाचल प्रदेश','माँ नैना देवी, हिमाचल प्रदेश','माँ चिंतपूर्णी, हिमाचल प्रदेश','माँ कालीघाट, कोलकाता','माँ त्रिपुर सुंदरी, त्रिपुरा','माँ वैष्णो देवी क्षेत्र, जम्मू','बाकी शक्तिपीठों की सत्यापित सूची जल्द जोड़ी जाएगी']}
+ ];
+ const missionHost=document.getElementById('passportMissionPages');
+ const safeText=value=>String(value).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+ if(missionHost){
+  missionHost.innerHTML=missionData.map((mission,index)=>{
+   const split=Math.ceil(mission.places.length/2),groups=[mission.places.slice(0,split),mission.places.slice(split)];
+   return groups.map((places,part)=>'<article class="passport-book-page '+(part===0?'left-page':'right-page')+'"><span class="passport-book-page-no">'+String(index+3+part).padStart(2,'0')+' • '+safeText(mission.title)+'</span><span class="passport-book-page-icon">'+mission.icon+'</span><h3>'+safeText(mission.title)+'<br>दर्शन सूची • भाग '+(part+1)+'</h3><p>'+safeText(mission.sub)+'। आपने इनमें से कितने पवित्र स्थलों के दर्शन किए हैं? पूरे किए दर्शन अपनी याद के लिए चिह्नित करें।</p><div class="passport-temple-list">'+places.map(place=>'<span>□ '+safeText(place)+'</span>').join('')+'</div><div class="passport-book-page-rule"></div><small>आपके दर्शन • आपकी उपलब्धि</small></article>').join('');
+  }).join('');
+ }
  function render(){
-  const labels=['कवर','पन्ने 1–2','पन्ने 3–4','पन्ने 5–6'];
-  count.textContent=labels[spread];progress.textContent=labels[spread];
-  prev.disabled=spread===0;next.textContent=spread===0?'किताब खोलें →':spread===3?'फिर से पढ़ें ↻':'अगले पन्ने →';
-  book.classList.toggle('is-open',spread>0);
   const pages=book.querySelectorAll('.passport-book-page');
+  const totalSpreads=Math.ceil(pages.length/2);
+  const labels=['कवर'];
+  for(let i=0;i<totalSpreads;i++){const first=i*2+1,last=Math.min(i*2+2,pages.length);labels.push('पन्ने '+first+'–'+last);}
+  count.textContent=labels[spread]||'कवर';progress.textContent=labels[spread]||'कवर';
+  prev.disabled=spread===0;next.textContent=spread===0?'किताब खोलें →':spread>=totalSpreads?'फिर से पढ़ें ↻':'अगले पन्ने →';
+  book.classList.toggle('is-open',spread>0);
   pages.forEach((p,i)=>p.style.display=(i>=Math.max(0,(spread-1)*2)&&i<spread*2)?'flex':'none');
  }
  function show(){modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';spread=0;render()}
@@ -1601,7 +1607,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  open.addEventListener('pointercancel',finishCoverDrag);
  open.addEventListener('click',e=>{if(open.dataset.dragged==='1'){e.preventDefault();e.stopImmediatePropagation();return}show()});
  close.addEventListener('click',hide);
- next.addEventListener('click',()=>{spread=spread===3?0:Math.min(3,spread+1);render()});
+ next.addEventListener('click',()=>{const total=Math.ceil(book.querySelectorAll('.passport-book-page').length/2);spread=spread>=total?0:Math.min(total,spread+1);render()});
  prev.addEventListener('click',()=>{spread=Math.max(0,spread-1);render()});
  modal.addEventListener('click',e=>{if(e.target===modal)hide()});
  document.addEventListener('keydown',e=>{if(!modal.classList.contains('is-open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
