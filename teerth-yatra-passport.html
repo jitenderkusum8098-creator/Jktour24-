@@ -70,6 +70,8 @@ async function loadAdminMandirs(){
   rows.forEach(row=>{if(!row.active||!row.mission_key||!row.temple_name)return;if(!groups.has(row.mission_key))groups.set(row.mission_key,[]);groups.get(row.mission_key).push(row)});
   const missionRows=Array.isArray(missionData.missions)?missionData.missions:[];
   totalActiveTeerth=rows.filter(row=>row.active!==false).length;
+  missions.length=0;
+  for(const key of [...groups.keys()])if(!missionRows.some(m=>m.mission_key===key))groups.delete(key);
   missionRows.forEach(m=>{if(!groups.has(m.mission_key))groups.set(m.mission_key,[])});
   groups.forEach((items,key)=>{
    items.sort((a,b)=>(Number(a.sort_order)||1)-(Number(b.sort_order)||1));
