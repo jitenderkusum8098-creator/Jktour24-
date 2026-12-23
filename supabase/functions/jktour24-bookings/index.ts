@@ -868,6 +868,20 @@ Deno.serve(async(req:Request)=>{
   const {count}=await db.from("jktour24_teerth_passport_visits").select("id",{count:"exact",head:true}).eq("user_id",user.id).eq("verified",true);
   return json({ok:true,token,user:passportUserShape(user),verified_count:count||0});
  }
+ if(body.action==="passport_public_profile"){
+  const yatraId=bounded(body.yatra_id,40).toUpperCase();
+  if(!/^JKT-YT-[A-F0-9]{8}$/.test(yatraId))return json({error:"साझा पासपोर्ट ID सही नहीं है।"},400);
+  const {data:user,error:userError}=await db.from("jktour24_teerth_passport_users").select("id,yatra_id,full_name,created_at").eq("yatra_id",yatraId).maybeSingle();
+  if(userError)return json({error:"यात्री का पासपोर्ट लोड नहीं हो पाया।"},500);
+  if(!user)return json({error:"इस ID का पासपोर्ट नहीं मिला।"},404);
+  const [{data:visits,error:visitError},{data:missions,error:missionError},{data:mandirs,error:mandirError}]=await Promise.all([
+   db.from("jktour24_teerth_passport_visits").select("temple_key,temple_name,mission_key,visited_on,verified,created_at").eq("user_id",user.id).eq("verified",true).order("created_at",{ascending:true}),
+   db.from("jktour24_teerth_missions").select("mission_key,mission_title,icon,padav_order").eq("active",true).order("padav_order",{ascending:true}),
+   db.from("jktour24_teerth_mandirs").select("id,mission_key,mission_title,temple_name,location,sort_order,active").eq("active",true).order("sort_order",{ascending:true})
+  ]);
+  if(visitError||missionError||mandirError)return json({error:"सत्यापित दर्शन सूची लोड नहीं हो पाई।"},500);
+  return json({user:{yatra_id:user.yatra_id,full_name:user.full_name,created_at:user.created_at,rank:0,medal:"🏅"},visits:visits||[],missions:missions||[],mandirs:mandirs||[]});
+ }
  if(body.action==="passport_me"){
   const token=bounded(body.token,128);if(!token)return json({error:"Login session नहीं मिला।"},401);
   const tokenHash=await passportTokenHash(token);
