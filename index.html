@@ -999,5 +999,32 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  else compactActions();
 })();
 </script>
+
+<style id="jktour24-compact-upcoming-cards-v1">
+/* Compact upcoming-trip cards: reduce mobile height without hiding package details. */
+.upcoming-card{border:1px solid #e4d5ae;box-shadow:0 7px 22px rgba(15,28,49,.08)}
+.upcoming-card-cover{height:155px;padding:12px}
+.upcoming-card-date{padding:7px 11px;font-size:11px}
+.upcoming-card-body{padding:16px 16px 15px}
+.upcoming-card-body h3{font-size:20px;margin:0 0 7px}
+.upcoming-card-body p{font-size:14px;line-height:1.45;margin:0 0 12px}
+.upcoming-meta{gap:7px;margin-bottom:13px}
+.upcoming-meta span{padding:5px 8px;font-size:11px}
+.upcoming-price{gap:9px;padding-top:11px;border-top:1px solid #f0eadc}
+.upcoming-price strong{font-size:24px;white-space:nowrap}
+.upcoming-price a{padding:10px 12px;font-size:12px;white-space:nowrap}
+@media(max-width:600px){
+ .upcoming-card-cover{height:145px}
+ .upcoming-card-body{padding:15px 14px 14px}
+ .upcoming-card-body h3{font-size:19px}
+ .upcoming-card-body p{font-size:13px;line-height:1.42;margin-bottom:10px}
+ .upcoming-meta{gap:6px;margin-bottom:11px}
+ .upcoming-meta span{font-size:10px;padding:5px 7px}
+ .upcoming-price{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px}
+ .upcoming-price strong{font-size:23px}
+ .upcoming-price a{font-size:11px;padding:10px 9px}
+}
+</style>
+
 </body></html>
 <!-- JKTour24 Pages publish refresh: Vaishno Devi + Shiv Khori package -->
