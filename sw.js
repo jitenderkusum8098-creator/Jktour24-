@@ -4,8 +4,7 @@ const SHELL=[
   '/index.html',
   '/manifest.webmanifest',
   '/admin-bookings.html',
-  '/visitor-tracking.js',
-  '/visitor-analytics-admin.html',
+
   '/admin-manifest.webmanifest',
   '/tour-admin.html',
   '/tour-management-admin.html',
