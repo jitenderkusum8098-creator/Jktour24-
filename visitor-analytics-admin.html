@@ -27,9 +27,10 @@ async function load(){
  $("activityRows").innerHTML=events.slice(0,100).map(x=>'<tr><td>'+fmt(x.created_at)+'</td><td>'+esc(x.event_type)+'</td><td>'+esc(x.page_path)+'</td><td>'+esc(x.element_label||x.package_slug||"—")+'</td></tr>').join("")||'<tr><td colspan="4">अभी कोई Activity नहीं है।</td></tr>';
  say("डेटा अपडेट हो गया · "+events.length+" events और "+leads.length+" leads");
 }
-$("login").onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMsg").textContent=error.message;return}show();await load()};
-async function show(){$("loginBox").hidden=true;$("app").hidden=false}
-$("logout").onclick=async()=>{await sb.auth.signOut();location.reload()};$("refresh").onclick=load;
+const adminOnlyMessage="यह पैनल केवल अधिकृत JKTour24 Admin के लिए है।";
+$("login").onclick=async()=>{const {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMsg").textContent=error.message;return}if(data.user?.app_metadata?.role!=="admin"){await sb.auth.signOut({scope:"local"});$("loginMsg").textContent=adminOnlyMessage;return}await show(data.user);await load()};
+async function show(user){if(user?.app_metadata?.role!=="admin")return false;$("loginBox").hidden=true;$("app").hidden=false;return true}
+$("logout").onclick=async()=>{await sb.auth.signOut({scope:"local"});location.reload()};$("refresh").onclick=load;
 $("leadRows").addEventListener("change",async e=>{const id=e.target.dataset.leadStatus;if(!id)return;const {error}=await sb.from("jktour24_website_leads").update({lead_status:e.target.value,updated_at:new Date().toISOString()}).eq("id",id);if(error){say("Lead स्थिति सेव नहीं हुई: "+error.message);return}say("Lead स्थिति अपडेट हो गई।")});
-sb.auth.getSession().then(async({data})=>{if(data.session){await show();await load()}});
+sb.auth.getSession().then(async({data})=>{if(data.session){if(data.session.user?.app_metadata?.role==="admin"){await show(data.session.user);await load()}else{await sb.auth.signOut({scope:"local"});$("loginMsg").textContent=adminOnlyMessage}}});
 </script></body></html>
