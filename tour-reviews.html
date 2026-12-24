@@ -23,4 +23,4 @@ function renderMedia(){const items=payload.media||[];$("tourMediaGallery").inner
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{active=t.dataset.panel;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));$("panelTitle").textContent=titles[active];if(payload)render()}));
 const initial=new URLSearchParams(location.search).get("type");if(["all","package","bus","hotel","food"].includes(initial)){active=initial;document.querySelector('.tab[data-panel="'+initial+'"]').click()}else $("panelTitle").textContent=titles.package;
 load();
-</script><script src="/visitor-tracking.js" defer></script></body></html>
+</script><script src="visitor-tracking.js" defer></script></body></html>
