@@ -21,4 +21,4 @@ $('verifiedVisits').textContent='सत्यापित दर्शन: '+dat
 $('search').addEventListener('input',render);$('missionFilter').addEventListener('change',render);
 async function init(){try{if(!/^JKT-YT-[A-F0-9]{8}$/.test(yatraId))throw Error('Yatra ID नहीं मिला। Master Card से दोबारा खोलें।');const d=await api('passport_public_profile',{yatra_id:yatraId});data={user:d.user||{},visits:d.visits||[],missions:d.missions||[],mandirs:d.mandirs||[]};$('traveler').textContent=(data.user.full_name||'यात्री')+' · '+yatraId;$('backLink').href='teerth-yatra-card.html';render()}catch(e){$('list').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
 init();
-</script><script src="/visitor-tracking.js" defer></script></body></html>
+</script><script src="visitor-tracking.js" defer></script></body></html>
