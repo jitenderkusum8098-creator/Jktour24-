@@ -12,7 +12,7 @@
   const visitorId=stored(localStorage,VISITOR_KEY)||makeId();
   const sessionId=stored(sessionStorage,SESSION_KEY)||makeId();
   save(localStorage,VISITOR_KEY,visitorId);save(sessionStorage,SESSION_KEY,sessionId);
-  const path=location.pathname+location.search;
+  const path=location.pathname;
   const slug=(new URLSearchParams(location.search).get("package")||location.pathname.split("/").pop().replace(/\.html?$/i,"")||"home").slice(0,100);
   let sb=null,ready=null;
   function initClient(){
@@ -39,7 +39,7 @@
     const label=(el.innerText||el.getAttribute("aria-label")||el.title||"").replace(/\s+/g," ").trim().slice(0,100);
     const href=el.href||el.getAttribute("href")||"";
     const isBooking=/booking\.html|book-now|book now|अभी बुक/i.test(href+" "+label);
-    track(isBooking?"booking_attempt":"click",{element_label:label,metadata:{target:href.slice(0,300)}});
+    track(isBooking?"booking_attempt":"click",{element_label:label,metadata:{target:(()=>{try{return new URL(href,location.href).pathname}catch(_){return ''}})()}});
   },true);
   document.addEventListener("submit",e=>{
     const form=e.target;if(form&&(/booking/i.test(form.id||"")||form.querySelector('[name*=booking i]')))track("booking_attempt",{element_label:(form.id||"booking form").slice(0,100)});
