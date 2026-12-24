@@ -1,9 +1,11 @@
-const CACHE='jktour24-pwa-v6';
+const CACHE='jktour24-pwa-v7';
 const SHELL=[
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/admin-bookings.html',
+  '/visitor-tracking.js',
+  '/visitor-analytics-admin.html',
   '/admin-manifest.webmanifest',
   '/tour-admin.html',
   '/tour-management-admin.html',

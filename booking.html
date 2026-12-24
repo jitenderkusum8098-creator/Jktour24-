@@ -351,7 +351,7 @@ document.getElementById("khatuConfirmBooking").addEventListener("click",()=>{
  try{
   const res=await fetch("https://whpsbuubyszcqtzwwinb.supabase.co/functions/v1/jktour24-bookings",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_hzgQGEVIMU5YKB1WXQaY5w_bsAgcm8S"},body:JSON.stringify({action:"create",booking}),signal:AbortSignal.timeout(25000)});
   let result;try{result=await res.json()}catch(parseError){throw new Error("बुकिंग सर्वर से सही जवाब नहीं मिला। कृपया बुकिंग स्टेटस जाँचें और दोबारा कोशिश करें।")};if(!res.ok||!result.booking)throw new Error(result.error||"बुकिंग सेव नहीं हो सकी");
-  const saved=result.booking;const statusUrl="https://jitenderkusum8098-creator.github.io/Jktour24-/booking-status.html?token="+encodeURIComponent(saved.status_token);try{localStorage.setItem("jktour24_status_token",String(saved.status_token||""));localStorage.setItem("jktour24_last_status_url",statusUrl);}catch(storageError){}
+  const saved=result.booking;window.JKTour24Track?.('booking_submitted',{package_slug:packageKey,metadata:{booking_created:true}});const statusUrl="https://jitenderkusum8098-creator.github.io/Jktour24-/booking-status.html?token="+encodeURIComponent(saved.status_token);try{localStorage.setItem("jktour24_status_token",String(saved.status_token||""));localStorage.setItem("jktour24_last_status_url",statusUrl);}catch(storageError){}
   const paymentPlan=plan.value,paymentMode=mode.value;
   if(booking.payment_method==="online"){
    const payAmountPlan=booking.payment_plan;
@@ -394,4 +394,4 @@ const loadJourneyPickupOptions=async()=>{const date=dateSelect.value;if(!date){s
 dateSelect.addEventListener("change",loadJourneyPickupOptions);
 setPickupOptions(pickups);
 }catch(e){console.warn("Shared trip settings could not be loaded",e)}})();
-</script></body></html>
+</script><script src="/visitor-tracking.js" defer></script></body></html>
